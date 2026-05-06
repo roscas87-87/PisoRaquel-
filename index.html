@@ -1493,8 +1493,8 @@ body.en [lc="en"]{display:revert}
           </div>
           <div class="stripe-secure">🔒 <span lc="es">Pago seguro con Stripe · Datos encriptados</span><span lc="en">Secure payment with Stripe · Encrypted data</span></div>
           <div style="margin-top:.75rem;padding:.75rem;background:#1a1409;border:1px solid rgba(201,168,76,.15);border-radius:2px;font-size:.72rem;color:var(--stone);line-height:1.7">
-            📱 <span lc="es">Tras confirmar, envía la <strong style="color:var(--gold)">fianza de 100€ por Bizum al +34 674 07 14 43</strong></span>
-            <span lc="en">After confirming, send the <strong style="color:var(--gold)">€100 deposit via Bizum to +34 674 07 14 43</strong></span>
+            📱 <span lc="es">Tras confirmar, envía la <strong style="color:var(--gold)">fianza de 100€ por Bizum al +34 674 07 14 43</strong> o entrégala <strong style="color:var(--ink)">en mano al check-in</strong>. Se devuelve en 7 días si no hay incidencias.</span>
+            <span lc="en">After confirming, send the <strong style="color:var(--gold)">€100 deposit via Bizum to +34 674 07 14 43</strong> or pay <strong style="color:var(--ink)">in person at check-in</strong>. Returned within 7 days if no issues.</span>
           </div>
           <button class="res-btn" id="pay-btn" onclick="openConfirmModal()" style="margin-top:1rem" lc="es">💳 Pagar y confirmar reserva</button>
           <button class="res-btn" id="pay-btn" onclick="openConfirmModal()" style="margin-top:1rem" lc="en">💳 Pay and confirm booking</button>
@@ -2074,9 +2074,14 @@ function initStripe(){
   try{
     stripe=Stripe(CONFIG.STRIPE_KEY);
     const elements=stripe.elements({
-      appearance:{theme:'night',variables:{colorPrimary:'#c9a84c',colorBackground:'#0e0c09',fontFamily:'DM Sans, sans-serif'}}
+      appearance:{theme:'night',variables:{colorPrimary:'#c9a84c',colorBackground:'#161209',colorText:'#e8dcc8',colorTextSecondary:'#7a6e5e',fontFamily:'DM Sans, sans-serif'}}
     });
-    cardElement=elements.create('card');
+    cardElement=elements.create('card',{
+      style:{
+        base:{color:'#e8dcc8',fontFamily:'DM Sans, sans-serif',fontSize:'16px','::placeholder':{color:'#4a3f32'}},
+        invalid:{color:'#ff6b6b'}
+      }
+    });
     document.getElementById('card-element').style.display='block';
     document.getElementById('stripe-placeholder').style.display='none';
     cardElement.mount('#card-element');
@@ -2094,7 +2099,7 @@ async function processPayment(){
   const co=document.getElementById('r-checkout').value;
   const g=document.getElementById('r-guests').value;
   const name=(document.getElementById('r-fname').value+' '+document.getElementById('r-lname').value).trim();
-  const amount=parseInt(document.getElementById('p-total').textContent)||0;
+  const amount=parseInt((document.getElementById('p-total').textContent||'0').replace(/[^0-9]/g,''))||0;
 
   if(!stripe||!cardElement){
     // Sin Stripe → WhatsApp fallback
