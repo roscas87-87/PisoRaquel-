@@ -1585,18 +1585,41 @@ body.en [lc="en"]{display:revert}
           <h3 lc="en">Booking confirmed!</h3>
           <p lc="es">Te hemos enviado un email de confirmación. Nos pondremos en contacto contigo antes de tu llegada con todos los detalles del check-in.</p>
           <p lc="en">We've sent you a confirmation email. We'll be in touch before your arrival with all check-in details.</p>
-          <div style="margin-top:1.5rem;padding:1rem;background:#161209;border-radius:2px;border:1px solid rgba(201,168,76,.15)">
-            <p style="font-size:.72rem;color:var(--stone);line-height:1.7" lc="es">📍 C/ Sevilla esq. C/ Alicante, Churriana de la Vega<br>📞 WhatsApp para cualquier duda</p>
-            <p style="font-size:.72rem;color:var(--stone);line-height:1.7" lc="en">📍 C/ Sevilla esq. C/ Alicante, Churriana de la Vega<br>📞 WhatsApp for any questions</p>
+
+          <!-- Resumen reserva -->
+          <div id="res-summary-box" style="margin-top:1.25rem;padding:1rem;background:#161209;border-radius:2px;border:1px solid rgba(201,168,76,.15);text-align:left;font-size:.8rem;color:var(--stone);line-height:2">
+            <!-- Se rellena por JS -->
           </div>
+
+          <!-- Check-in online -->
           <div style="margin-top:1.25rem;background:#1a1409;border:1px solid rgba(201,168,76,.2);border-radius:2px;padding:1.25rem;text-align:center">
-            <div style="font-size:1.2rem;margin-bottom:.4rem">📋</div>
-            <p style="font-size:.82rem;color:var(--ink);font-weight:500;margin-bottom:.3rem" lc="es">Completa tu check-in online</p>
-            <p style="font-size:.82rem;color:var(--ink);font-weight:500;margin-bottom:.3rem" lc="en">Complete your online check-in</p>
-            <p style="font-size:.72rem;color:var(--stone);line-height:1.7;margin-bottom:.85rem" lc="es">Puedes hacerlo ahora o cuando quieras, pero es <strong style="color:var(--ink)">obligatorio completarlo antes de tu llegada</strong>. Te recomendamos hacerlo con al menos <strong style="color:var(--ink)">48 horas de antelación</strong>.</p>
-            <p style="font-size:.72rem;color:var(--stone);line-height:1.7;margin-bottom:.85rem" lc="en">You can do it now or whenever you like, but it is <strong style="color:var(--ink)">mandatory before your arrival</strong>. We recommend completing it at least <strong style="color:var(--ink)">48 hours in advance</strong>.</p>
-            <a href="https://guest.chekin.com/f77AQHaySAqEGcXAFwH8kw-user" target="_blank" style="display:inline-block;background:var(--gold);color:#0e0c09;text-decoration:none;padding:.75rem 1.5rem;border-radius:2px;font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase" lc="es">✦ Hacer check-in online</a>
-            <a href="https://guest.chekin.com/f77AQHaySAqEGcXAFwH8kw-user" target="_blank" style="display:inline-block;background:var(--gold);color:#0e0c09;text-decoration:none;padding:.75rem 1.5rem;border-radius:2px;font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase" lc="en">✦ Complete online check-in</a>
+            <div style="font-size:1.4rem;margin-bottom:.5rem">📋</div>
+            <p style="font-size:.85rem;color:var(--ink);font-weight:500;margin-bottom:.4rem" lc="es">Check-in online obligatorio</p>
+            <p style="font-size:.85rem;color:var(--ink);font-weight:500;margin-bottom:.4rem" lc="en">Online check-in required</p>
+            <p style="font-size:.72rem;color:var(--stone);line-height:1.7;margin-bottom:1rem" lc="es">Es <strong style="color:var(--ink)">obligatorio</strong> completarlo antes de tu llegada. Puedes hacerlo ahora o más tarde — te recomendamos hacerlo con al menos <strong style="color:var(--ink)">48h de antelación</strong>.</p>
+            <p style="font-size:.72rem;color:var(--stone);line-height:1.7;margin-bottom:1rem" lc="en">It is <strong style="color:var(--ink)">mandatory</strong> to complete it before arrival. You can do it now or later — we recommend at least <strong style="color:var(--ink)">48h in advance</strong>.</p>
+
+            <!-- Botón hacer ahora -->
+            <a href="https://guest.chekin.com/f77AQHaySAqEGcXAFwH8kw-user" target="_blank"
+               style="display:block;background:var(--gold);color:#0e0c09;text-decoration:none;padding:.85rem 1.5rem;border-radius:2px;font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem"
+               lc="es">✦ Hacer check-in online ahora</a>
+            <a href="https://guest.chekin.com/f77AQHaySAqEGcXAFwH8kw-user" target="_blank"
+               style="display:block;background:var(--gold);color:#0e0c09;text-decoration:none;padding:.85rem 1.5rem;border-radius:2px;font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem"
+               lc="en">✦ Complete online check-in now</a>
+
+            <!-- Botón más tarde -->
+            <button onclick="closeResModal()"
+               style="display:block;width:100%;background:transparent;border:1px solid rgba(201,168,76,.25);color:var(--stone);padding:.75rem 1.5rem;border-radius:2px;font-family:'DM Sans',sans-serif;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.2s"
+               lc="es">Lo haré más tarde · Cerrar</button>
+            <button onclick="closeResModal()"
+               style="display:block;width:100%;background:transparent;border:1px solid rgba(201,168,76,.25);color:var(--stone);padding:.75rem 1.5rem;border-radius:2px;font-family:'DM Sans',sans-serif;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.2s"
+               lc="en">I'll do it later · Close</button>
+          </div>
+
+          <!-- Contacto -->
+          <div style="margin-top:1rem;text-align:center;font-size:.72rem;color:var(--stone)">
+            <span lc="es">💬 Cualquier duda: <a href="https://wa.me/34674071443" target="_blank" style="color:var(--gold);text-decoration:none">WhatsApp +34 674 07 14 43</a></span>
+            <span lc="en">💬 Any questions: <a href="https://wa.me/34674071443" target="_blank" style="color:var(--gold);text-decoration:none">WhatsApp +34 674 07 14 43</a></span>
           </div>
         </div>
       </div>
@@ -2180,8 +2203,66 @@ async function processPayment(){
       throw new Error(stripeError.message);
     }
 
-    // 3. Pago OK → enviar email y mostrar confirmación
+    // 3. Pago OK → bloquear fechas en Firebase, enviar email y mostrar confirmación
     goStep(4);
+
+    // Rellenar resumen en step 4
+    try {
+      const isEN = document.body.classList.contains('en');
+      const summaryBox = document.getElementById('res-summary-box');
+      if (summaryBox) {
+        summaryBox.innerHTML = isEN
+          ? `<strong style="color:var(--ink)">Name:</strong> ${name}<br>
+             <strong style="color:var(--ink)">Check-in:</strong> ${ci}<br>
+             <strong style="color:var(--ink)">Check-out:</strong> ${co}<br>
+             <strong style="color:var(--ink)">Guests:</strong> ${g}<br>
+             <strong style="color:var(--gold)">Total paid:</strong> <strong style="color:var(--gold)">${amount}€</strong>`
+          : `<strong style="color:var(--ink)">Nombre:</strong> ${name}<br>
+             <strong style="color:var(--ink)">Entrada:</strong> ${ci}<br>
+             <strong style="color:var(--ink)">Salida:</strong> ${co}<br>
+             <strong style="color:var(--ink)">Huéspedes:</strong> ${g}<br>
+             <strong style="color:var(--gold)">Total pagado:</strong> <strong style="color:var(--gold)">${amount}€</strong>`;
+      }
+    } catch(e) {}
+
+    // Bloquear días en Firebase
+    try {
+      const data = window.fbAdminData || JSON.parse(localStorage.getItem('vg_admin_data') || '{}');
+      const currentBlocked = data.blocked || [];
+
+      // Generar todos los días entre ci y co (sin incluir checkout)
+      const newDays = [];
+      const start = new Date(ci);
+      const end = new Date(co);
+      for (let d = new Date(start); d < end; d.setDate(d.getDate() + 1)) {
+        const dateStr = d.getFullYear() + '-' +
+          String(d.getMonth()+1).padStart(2,'0') + '-' +
+          String(d.getDate()).padStart(2,'0');
+        if (!currentBlocked.includes(dateStr)) newDays.push(dateStr);
+      }
+
+      const updatedBlocked = [...new Set([...currentBlocked, ...newDays])];
+      await firebase.database().ref('vegagranada/admin/blocked').set(updatedBlocked);
+
+      // Guardar también la reserva con sus datos
+      const reservaKey = `${ci}_${name.replace(/\s+/g,'_')}`;
+      await firebase.database().ref('vegagranada/admin/reservas/' + reservaKey).set({
+        nombre: name,
+        email: document.getElementById('r-email').value,
+        telefono: document.getElementById('r-phone').value,
+        checkin: ci,
+        checkout: co,
+        huespedes: g,
+        importe: amount,
+        metodo: 'tarjeta',
+        fecha_reserva: new Date().toISOString()
+      });
+
+      console.log('✅ Fechas bloqueadas en Firebase:', newDays);
+    } catch(fbErr) {
+      console.log('Firebase block error (no crítico):', fbErr);
+    }
+
     try {
       await emailjs.send('service_tyxjmnn', 'template_ay7jeim', {
         name: name,
