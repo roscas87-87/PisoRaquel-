@@ -1418,8 +1418,8 @@ body.en [lc="en"]{display:revert}
           <p class="price-note" lc="en">💳 <strong>Payment:</strong> The total stay amount is charged by card.<br>📱 <strong>€100 deposit:</strong> Paid via <strong style="color:var(--gold)">Bizum to +34 674 07 14 43</strong> or <strong>in person at check-in</strong>. Returned after checkout if no issues.</p>
         </div>
 
-        <button class="res-btn" onclick="goStep(2)" id="btn-step1" lc="es">Continuar →</button>
-        <button class="res-btn" onclick="goStep(2)" id="btn-step1" lc="en">Continue →</button>
+        <button class="res-btn" onclick="validateStep1()" id="btn-step1-es" lc="es">Continuar →</button>
+        <button class="res-btn" onclick="validateStep1()" id="btn-step1-en" lc="en">Continue →</button>
       </div>
 
       <!-- STEP 2: Datos del huésped -->
@@ -2003,6 +2003,28 @@ function selectPayMethod(method) {
     setTimeout(() => initStripe(), 100);
   }
   if (method === 'bizum') { updateBizumDisplay(); }
+}
+
+// Validación step 1
+function validateStep1() {
+  const ci = document.getElementById('r-checkin').value;
+  const co = document.getElementById('r-checkout').value;
+  const isEN = document.body.classList.contains('en');
+
+  if (!ci) {
+    alert(isEN ? 'Please select a check-in date.' : 'Por favor selecciona una fecha de entrada.');
+    return;
+  }
+  if (!co) {
+    alert(isEN ? 'Please select a check-out date.' : 'Por favor selecciona una fecha de salida.');
+    return;
+  }
+  const nights = Math.round((new Date(co) - new Date(ci)) / (1000*60*60*24));
+  if (nights < 1) {
+    alert(isEN ? 'Check-out must be after check-in.' : 'La fecha de salida debe ser posterior a la de entrada.');
+    return;
+  }
+  goStep(2);
 }
 
 // Validación step 2
