@@ -1428,28 +1428,27 @@ body.en [lc="en"]{display:revert}
         <p class="sec-lbl" style="margin-bottom:1rem" lc="en">Your details</p>
         <div class="frow2">
           <div class="rf">
-            <label class="rl" lc="es">Nombre</label><label class="rl" lc="en">First name</label>
-            <input type="text" id="r-fname" class="ri" >
+            <label class="rl" lc="es">Nombre <span style="color:#ff6b6b">*</span></label><label class="rl" lc="en">First name <span style="color:#ff6b6b">*</span></label>
+            <input type="text" id="r-fname" class="ri" placeholder="Tu nombre" autocomplete="given-name">
           </div>
           <div class="rf">
-            <label class="rl" lc="es">Apellidos</label><label class="rl" lc="en">Last name</label>
-            <input type="text" id="r-lname" class="ri" >
+            <label class="rl" lc="es">Apellidos <span style="color:#ff6b6b">*</span></label><label class="rl" lc="en">Last name <span style="color:#ff6b6b">*</span></label>
+            <input type="text" id="r-lname" class="ri" placeholder="Tus apellidos" autocomplete="family-name">
           </div>
         </div>
         <div class="rf">
-          <label class="rl">Email</label>
-          <input type="email" id="r-email" class="ri" >
+          <label class="rl">Email <span style="color:#ff6b6b">*</span></label>
+          <input type="email" id="r-email" class="ri" placeholder="correo@ejemplo.com" autocomplete="email">
         </div>
         <div class="rf">
-          <label class="rl" lc="es">Teléfono</label><label class="rl" lc="en">Phone</label>
-          <input type="tel" id="r-phone" class="ri" >
+          <label class="rl" lc="es">Teléfono <span style="color:#ff6b6b">*</span></label><label class="rl" lc="en">Phone <span style="color:#ff6b6b">*</span></label>
+          <input type="tel" id="r-phone" class="ri" placeholder="+34 600 000 000" autocomplete="tel">
         </div>
         <div class="rf">
           <label class="rl" lc="es">Mensaje (opcional)</label><label class="rl" lc="en">Message (optional)</label>
-          <input type="text" id="r-msg" class="ri" >
+          <input type="text" id="r-msg" class="ri" placeholder="¿Alguna petición especial?">
         </div>
-        <p style="font-size:.65rem;color:var(--stone);margin-bottom:.75rem" lc="es"><span style="color:#ff6b6b">*</span> Campos obligatorios</p>
-        <p style="font-size:.65rem;color:var(--stone);margin-bottom:.75rem" lc="en"><span style="color:#ff6b6b">*</span> Required fields</p>
+        <p style="font-size:.65rem;color:var(--stone);margin-bottom:.75rem"><span style="color:#ff6b6b">*</span> <span lc="es">Campos obligatorios</span><span lc="en">Required fields</span></p>
         <button class="res-btn" onclick="validateStep2('es')" lc="es">Continuar al pago →</button>
         <button class="res-btn" onclick="validateStep2('en')" lc="en">Continue to payment →</button>
         <button class="res-btn-back" onclick="goStep(1)" lc="es">← Volver</button>
@@ -1496,8 +1495,8 @@ body.en [lc="en"]{display:revert}
             📱 <span lc="es">Tras confirmar, envía la <strong style="color:var(--gold)">fianza de 100€ por Bizum al +34 674 07 14 43</strong> o entrégala <strong style="color:var(--ink)">en mano al check-in</strong>. Se devuelve en 7 días si no hay incidencias.</span>
             <span lc="en">After confirming, send the <strong style="color:var(--gold)">€100 deposit via Bizum to +34 674 07 14 43</strong> or pay <strong style="color:var(--ink)">in person at check-in</strong>. Returned within 7 days if no issues.</span>
           </div>
-          <button class="res-btn" id="pay-btn" onclick="openConfirmModal()" style="margin-top:1rem" lc="es">💳 Pagar y confirmar reserva</button>
-          <button class="res-btn" id="pay-btn" onclick="openConfirmModal()" style="margin-top:1rem" lc="en">💳 Pay and confirm booking</button>
+          <button class="res-btn pay-btn" id="pay-btn-es" onclick="openConfirmModal()" style="margin-top:1rem" lc="es">💳 Pagar y confirmar reserva</button>
+          <button class="res-btn pay-btn" id="pay-btn-en" onclick="openConfirmModal()" style="margin-top:1rem" lc="en">💳 Pay and confirm booking</button>
         </div>
 
         <!-- Panel Transferencia -->
@@ -2090,9 +2089,13 @@ function initStripe(){
 
 // Process payment via Netlify Function
 async function processPayment(){
-  const btn=document.getElementById('pay-btn');
-  btn.disabled=true;
-  btn.textContent='Procesando...';
+  // Buscar el botón visible (ES o EN)
+  const btn = document.getElementById('pay-btn-es') || document.getElementById('pay-btn-en');
+  const visibleBtn = (document.getElementById('pay-btn-es') && document.getElementById('pay-btn-es').offsetParent !== null)
+    ? document.getElementById('pay-btn-es')
+    : document.getElementById('pay-btn-en');
+  const activeBtn = visibleBtn || btn;
+  if (activeBtn) { activeBtn.disabled=true; activeBtn.textContent='Procesando...'; }
   document.getElementById('card-errors').textContent='';
 
   const ci=document.getElementById('r-checkin').value;
@@ -2105,8 +2108,7 @@ async function processPayment(){
     // Sin Stripe → WhatsApp fallback
     const msg=`Hola, quiero reservar el apartamento. Nombre: ${name}. Fechas: ${ci} al ${co}. Huéspedes: ${g}. Total: ${amount}€`;
     window.open(`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(msg)}`,'_blank');
-    btn.disabled=false;
-    btn.textContent='Pagar y confirmar reserva';
+    if (activeBtn) { activeBtn.disabled=false; activeBtn.textContent='Pagar y confirmar reserva'; }
     return;
   }
 
@@ -2154,8 +2156,7 @@ async function processPayment(){
 
   } catch(e){
     document.getElementById('card-errors').textContent=e.message;
-    btn.disabled=false;
-    btn.textContent='Pagar y confirmar reserva';
+    if (activeBtn) { activeBtn.disabled=false; activeBtn.textContent='Pagar y confirmar reserva'; }
   }
 }
 
