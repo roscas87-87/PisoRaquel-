@@ -1606,7 +1606,7 @@ body.en [lc="en"]{display:revert}
 </div><!-- /res-modal -->
 
 <!-- MODAL CONFIRMACIÓN PAGO -->
-<div id="confirmModal" style="display:none;position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.7);align-items:center;justify-content:center;padding:1.5rem">
+<div id="confirmModal" style="display:none;position:fixed;inset:0;z-index:800;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:1.5rem">
   <div style="background:#1e1810;border:1px solid rgba(201,168,76,.25);border-radius:4px;padding:2rem;width:100%;max-width:420px">
     <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold);margin-bottom:1.25rem">
       <span lc="es">✦ Confirmar reserva</span>
@@ -1988,7 +1988,6 @@ function updateBizumDisplay() {
 
 // Selector método de pago
 let payMethod = 'card';
-let stripeInitialized = false;
 function selectPayMethod(method) {
   payMethod = method;
   document.getElementById('panel-card').style.display = method === 'card' ? 'block' : 'none';
@@ -2000,9 +1999,8 @@ function selectPayMethod(method) {
     btn.style.border = method === m ? '2px solid var(--gold)' : '2px solid rgba(201,168,76,.2)';
     btn.style.background = method === m ? 'rgba(201,168,76,.1)' : 'transparent';
   });
-  // Init Stripe only when card panel is visible
-  if (method === 'card' && !stripeInitialized) {
-    setTimeout(() => { initStripe(); stripeInitialized = true; }, 100);
+  if (method === 'card') {
+    setTimeout(() => initStripe(), 100);
   }
   if (method === 'bizum') { updateBizumDisplay(); }
 }
@@ -2069,7 +2067,9 @@ function confirmAndPay() {
 // Stripe init (se activa cuando pegas tu clave)
 // Stripe init
 let stripe, cardElement;
+let stripeInitialized = false;
 function initStripe(){
+  if(stripeInitialized) return; // evitar doble montado
   try{
     stripe=Stripe(CONFIG.STRIPE_KEY);
     const elements=stripe.elements({
@@ -2084,17 +2084,16 @@ function initStripe(){
     document.getElementById('card-element').style.display='block';
     document.getElementById('stripe-placeholder').style.display='none';
     cardElement.mount('#card-element');
+    stripeInitialized = true;
   } catch(e){ console.log('Stripe error:', e) }
 }
 
 // Process payment via Netlify Function
 async function processPayment(){
   // Buscar el botón visible (ES o EN)
-  const btn = document.getElementById('pay-btn-es') || document.getElementById('pay-btn-en');
-  const visibleBtn = (document.getElementById('pay-btn-es') && document.getElementById('pay-btn-es').offsetParent !== null)
-    ? document.getElementById('pay-btn-es')
-    : document.getElementById('pay-btn-en');
-  const activeBtn = visibleBtn || btn;
+  const btnEs = document.getElementById('pay-btn-es');
+  const btnEn = document.getElementById('pay-btn-en');
+  const activeBtn = (btnEs && btnEs.offsetParent !== null) ? btnEs : (btnEn || btnEs);
   if (activeBtn) { activeBtn.disabled=true; activeBtn.textContent='Procesando...'; }
   document.getElementById('card-errors').textContent='';
 
@@ -2102,24 +2101,46 @@ async function processPayment(){
   const co=document.getElementById('r-checkout').value;
   const g=document.getElementById('r-guests').value;
   const name=(document.getElementById('r-fname').value+' '+document.getElementById('r-lname').value).trim();
-  const amount=parseInt((document.getElementById('p-total').textContent||'0').replace(/[^0-9]/g,''))||0;
+
+  // Leer importe: primero p-total-2 (visible en step 3), luego p-total (step 1)
+  const rawTotal2 = (document.getElementById('p-total-2').textContent || '').replace(/[^0-9]/g,'');
+  const rawTotal1 = (document.getElementById('p-total').textContent || '').replace(/[^0-9]/g,'');
+  const amount = parseInt(rawTotal2 || rawTotal1) || 0;
+
+  console.log('💰 Importe a cobrar:', amount, '€ →', amount*100, 'céntimos');
 
   if(!stripe||!cardElement){
     // Sin Stripe → WhatsApp fallback
+    console.warn('⚠️ Stripe no inicializado, redirigiendo a WhatsApp');
     const msg=`Hola, quiero reservar el apartamento. Nombre: ${name}. Fechas: ${ci} al ${co}. Huéspedes: ${g}. Total: ${amount}€`;
     window.open(`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(msg)}`,'_blank');
-    if (activeBtn) { activeBtn.disabled=false; activeBtn.textContent='Pagar y confirmar reserva'; }
+    if (activeBtn) { activeBtn.disabled=false; activeBtn.textContent='💳 Pagar y confirmar reserva'; }
+    return;
+  }
+
+  if(!amount || amount < 10){
+    document.getElementById('card-errors').textContent = '❌ Error: importe no calculado. Vuelve al paso 1 y selecciona fechas.';
+    if (activeBtn) { activeBtn.disabled=false; activeBtn.textContent='💳 Pagar y confirmar reserva'; }
     return;
   }
 
   try{
+    console.log('📡 Llamando a Netlify function con amount:', amount);
     // 1. Crear PaymentIntent en Netlify Function
     const res = await fetch('/.netlify/functions/create-payment-intent', {
       method: 'POST',
       headers: {'Content-Type':'application/json'},
       body: JSON.stringify({ amount, checkin:ci, checkout:co, guests:g, name })
     });
-    const {clientSecret, error} = await res.json();
+
+    if(!res.ok){
+      const errText = await res.text();
+      throw new Error(`Error del servidor (${res.status}): ${errText}`);
+    }
+
+    const responseData = await res.json();
+    console.log('📡 Respuesta Netlify:', responseData);
+    const {clientSecret, error} = responseData;
     if(error) throw new Error(error);
 
     // 2. Confirmar pago con Stripe
@@ -2155,8 +2176,9 @@ async function processPayment(){
     }
 
   } catch(e){
-    document.getElementById('card-errors').textContent=e.message;
-    if (activeBtn) { activeBtn.disabled=false; activeBtn.textContent='Pagar y confirmar reserva'; }
+    console.error('❌ Error en processPayment:', e);
+    document.getElementById('card-errors').textContent = '❌ ' + e.message;
+    if (activeBtn) { activeBtn.disabled=false; activeBtn.textContent='💳 Pagar y confirmar reserva'; }
   }
 }
 
