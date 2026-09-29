@@ -602,11 +602,11 @@ body.en [lc="en"]{display:revert}
         localStorage.setItem('vg_admin_data', JSON.stringify(window.fbAdminData));
         console.log('🔥 Precios sincronizados desde Firebase');
         // Recalculate if modal is open
-        if (document.getElementById('r-checkin') && document.getElementById('r-checkin').value) {
+        if (typeof calcPrice === 'function' && document.getElementById('r-checkin') && document.getElementById('r-checkin').value) {
           calcPrice();
         }
         // Check promo code visibility
-        checkShowPromo();
+        if (typeof checkShowPromo === 'function') checkShowPromo();
 
         // Render oferta banner
         const o = window.fbAdminData.oferta || {};
@@ -639,7 +639,7 @@ body.en [lc="en"]{display:revert}
           document.getElementById('price-baja').textContent = prices.baja;
 
         // Refresh availability calendar if visible
-        if (document.getElementById('avail-grid')) {
+        if (typeof renderAvailCal === 'function' && document.getElementById('avail-grid')) {
           renderAvailCal();
         }
       }
@@ -1841,54 +1841,68 @@ function goStep(n){
 // Price calculator con temporadas
 // fbAdminData is declared globally in <head> as window.fbAdminData
 
+// Convierte "YYYY-MM-DD" a fecha LOCAL (new Date("YYYY-MM-DD") es UTC y en
+// América da el día anterior, descuadrando los precios por día)
+function parseLocalDate(s) {
+  const [y, m, d] = s.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+function toDateStr(d) {
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
 function getDayPrice(dateStr) {
-  // Priority 1: Firebase real-time data
-  const data = window.fbAdminData || JSON.parse(localStorage.getItem('vg_admin_data') || '{}');
-  
-  if (data && data.dayPrices && data.dayPrices[dateStr]) {
-    return parseInt(data.dayPrices[dateStr]);
+  const data = window.fbAdminData || JSON.parse(localStorage.getItem('vg_admin_data') || '{}') || {};
+
+  // Prioridad 1: precio personalizado de ese día (calendario del admin)
+  const dp = data.dayPrices && data.dayPrices[dateStr];
+  if (dp !== undefined && dp !== null && dp !== '' && !isNaN(parseInt(dp))) {
+    return parseInt(dp);
   }
-  
-  // Priority 2: Season prices from Firebase
-  if (data && data.prices) {
-    const month = new Date(dateStr).getMonth() + 1;
-    const altaMonths = [4,7,8,12];
-    const mediaMonths = [5,6,9,10];
-    if (altaMonths.includes(month)) return data.prices.alta || CONFIG.PRECIOS.alta;
-    if (mediaMonths.includes(month)) return data.prices.media || CONFIG.PRECIOS.media;
-    return data.prices.baja || CONFIG.PRECIOS.baja;
+
+  const month = parseLocalDate(dateStr).getMonth() + 1;
+
+  // Prioridad 2: precios de temporada del admin (mismos meses que CONFIG)
+  if (data.prices) {
+    if (CONFIG.MESES_ALTA.includes(month))  return parseInt(data.prices.alta)  || CONFIG.PRECIOS.alta;
+    if (CONFIG.MESES_MEDIA.includes(month)) return parseInt(data.prices.media) || CONFIG.PRECIOS.media;
+    return parseInt(data.prices.baja) || CONFIG.PRECIOS.baja;
   }
-  
-  // Priority 3: Local CONFIG fallback
-  return getPrecioNoche(dateStr);
+
+  // Prioridad 3: CONFIG local
+  if (CONFIG.MESES_ALTA.includes(month))  return CONFIG.PRECIOS.alta;
+  if (CONFIG.MESES_MEDIA.includes(month)) return CONFIG.PRECIOS.media;
+  return CONFIG.PRECIOS.baja;
 }
 
 function calcPrice(){
   const ci=document.getElementById('r-checkin').value;
   const co=document.getElementById('r-checkout').value;
   if(!ci||!co) return;
-  const nights=Math.round((new Date(co)-new Date(ci))/(1000*60*60*24));
+  const nights=Math.round((parseLocalDate(co)-parseLocalDate(ci))/(1000*60*60*24));
   if(nights<1) return;
   
   // Check oferta activa
-  const fbData = window.fbAdminData || JSON.parse(localStorage.getItem('vg_admin_data') || '{}');
+  const fbData = window.fbAdminData || JSON.parse(localStorage.getItem('vg_admin_data') || '{}') || {};
   const oferta = fbData.oferta || {};
   const hasOferta = oferta.activa && oferta.precio && oferta.desde && oferta.hasta;
+  const dayPrices = fbData.dayPrices || {};
 
-  // Calculate total using day-by-day prices (or oferta price)
+  // Total noche a noche: precio del día > oferta > temporada
   let sub = 0;
   let priceBreakdown = [];
-  const start = new Date(ci);
+  const start = parseLocalDate(ci);
   for(let i=0; i<nights; i++){
     const d = new Date(start);
     d.setDate(d.getDate()+i);
-    const dateStr = d.getFullYear()+'-'+(d.getMonth()+1).toString().padStart(2,'0')+'-'+d.getDate().toString().padStart(2,'0');
-    // Use oferta price if date is within oferta range
+    const dateStr = toDateStr(d);
     let p;
-    if (hasOferta && dateStr >= oferta.desde && dateStr <= oferta.hasta) {
-      p = oferta.precio;
+    if (dayPrices[dateStr] !== undefined && !isNaN(parseInt(dayPrices[dateStr]))) {
+      p = parseInt(dayPrices[dateStr]);           // precio fijado a mano en el admin
+    } else if (hasOferta && dateStr >= oferta.desde && dateStr <= oferta.hasta) {
+      p = parseInt(oferta.precio);                // precio de oferta
     } else {
-      p = getDayPrice(dateStr);
+      p = getDayPrice(dateStr);                   // temporada
     }
     sub += p;
     priceBreakdown.push(p);
