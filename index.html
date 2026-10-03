@@ -1329,8 +1329,6 @@ body.en [lc="en"]{display:revert}
   </div>
 </section>
 
-<!-- Stripe JS -->
-<script src="https://js.stripe.com/v3/"></script>
 <!-- EmailJS -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 <script>emailjs.init("tPVquyxquTnPwO6R1");</script>
@@ -1411,11 +1409,11 @@ body.en [lc="en"]{display:revert}
           <div class="price-row"><span lc="es">Subtotal</span><span lc="en">Subtotal</span><span id="p-sub">—</span></div>
           <div class="price-row"><span lc="es">Fianza por Bizum</span><span lc="en">Deposit via Bizum</span><span id="p-dep" style="color:var(--gold)">100€</span></div>
           <div class="price-row total">
-            <span lc="es">Total a pagar ahora</span><span lc="en">Total to pay now</span>
+            <span lc="es">Total estancia</span><span lc="en">Stay total</span>
             <span id="p-total">—</span>
           </div>
-          <p class="price-note" lc="es">💳 <strong>Pago:</strong> El total de la estancia se cobra con tarjeta.<br>📱 <strong>Fianza 100€:</strong> Se paga por <strong style="color:var(--gold)">Bizum al +34 674 07 14 43</strong> o <strong>en mano al check-in</strong>. Se devuelve tras el checkout si no hay incidencias.</p>
-          <p class="price-note" lc="en">💳 <strong>Payment:</strong> The total stay amount is charged by card.<br>📱 <strong>€100 deposit:</strong> Paid via <strong style="color:var(--gold)">Bizum to +34 674 07 14 43</strong> or <strong>in person at check-in</strong>. Returned after checkout if no issues.</p>
+          <p class="price-note" lc="es">📱 <strong>Pago:</strong> Por <strong style="color:var(--gold)">Bizum</strong> o contactándonos por WhatsApp.<br>📱 <strong>Fianza 100€:</strong> Se paga por <strong style="color:var(--gold)">Bizum al +34 674 07 14 43</strong> o <strong>en mano al check-in</strong>. Se devuelve tras el checkout si no hay incidencias.</p>
+          <p class="price-note" lc="en">📱 <strong>Payment:</strong> Via <strong style="color:var(--gold)">Bizum</strong> or by contacting us on WhatsApp.<br>📱 <strong>€100 deposit:</strong> Paid via <strong style="color:var(--gold)">Bizum to +34 674 07 14 43</strong> or <strong>in person at check-in</strong>. Returned after checkout if no issues.</p>
         </div>
 
         <button class="res-btn" onclick="validateStep1()" id="btn-step1-es" lc="es">Continuar →</button>
@@ -1467,67 +1465,37 @@ body.en [lc="en"]{display:revert}
         </div>
 
         <!-- Selector método de pago -->
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem;margin-bottom:1.25rem">
-          <button onclick="selectPayMethod('card')" id="method-card" style="padding:1rem;border:2px solid var(--gold);border-radius:2px;background:rgba(201,168,76,.1);color:var(--ink);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:500;transition:.2s;text-align:center">
-            💳<br><span lc="es">Tarjeta</span><span lc="en">Card</span><br><span style="font-size:.6rem;color:var(--stone)" lc="es">Fianza por Bizum</span><span style="font-size:.6rem;color:var(--stone)" lc="en">Deposit via Bizum</span>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.25rem">
+          <button onclick="selectPayMethod('bizum')" id="method-bizum" style="padding:1rem;border:2px solid var(--gold);border-radius:2px;background:rgba(201,168,76,.1);color:var(--ink);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:500;transition:.2s;text-align:center">
+            📱<br>Bizum<br><span style="font-size:.6rem;color:var(--stone)" lc="es">Pago inmediato</span><span style="font-size:.6rem;color:var(--stone)" lc="en">Instant payment</span>
           </button>
-          <button onclick="selectPayMethod('bizum')" id="method-bizum" style="padding:1rem;border:2px solid rgba(201,168,76,.2);border-radius:2px;background:transparent;color:var(--ink);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:500;transition:.2s;text-align:center">
-            📱<br>Bizum<br><span style="font-size:.6rem;color:var(--stone)" lc="es">Todo por Bizum</span><span style="font-size:.6rem;color:var(--stone)" lc="en">Full via Bizum</span>
-          </button>
-          <button onclick="selectPayMethod('transferencia')" id="method-transferencia" style="padding:1rem;border:2px solid rgba(201,168,76,.2);border-radius:2px;background:transparent;color:var(--ink);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:500;transition:.2s;text-align:center">
-            🏦<br><span lc="es">Transfer.</span><span lc="en">Transfer</span><br><span style="font-size:.6rem;color:var(--stone)" lc="es">Fianza en mano</span><span style="font-size:.6rem;color:var(--stone)" lc="en">Deposit on arrival</span>
+          <button onclick="selectPayMethod('contacto')" id="method-contacto" style="padding:1rem;border:2px solid rgba(201,168,76,.2);border-radius:2px;background:transparent;color:var(--ink);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:500;transition:.2s;text-align:center">
+            💬<br><span lc="es">Contactar</span><span lc="en">Contact us</span><br><span style="font-size:.6rem;color:var(--stone)" lc="es">Otra forma de pago</span><span style="font-size:.6rem;color:var(--stone)" lc="en">Other payment method</span>
           </button>
         </div>
 
-        <!-- Panel tarjeta -->
-        <div id="panel-card">
-          <div class="stripe-wrap">
-            <div id="card-element" style="display:none"></div>
-            <div id="stripe-placeholder" class="stripe-placeholder">
-              <div class="sp-icon">💳</div>
-              <p lc="es">Cargando formulario de pago seguro...</p>
-              <p lc="en">Loading secure payment form...</p>
+        <!-- Panel Contactar para pagar -->
+        <div id="panel-contacto" style="display:none">
+          <div style="background:#1a1409;border:1px solid rgba(201,168,76,.2);border-radius:2px;padding:1.25rem;margin-bottom:.75rem">
+            <div style="font-size:.82rem;color:var(--stone);line-height:1.8" lc="es">
+              ¿Prefieres pagar de otra forma? Envíanos tu solicitud por WhatsApp con los datos de tu reserva y <strong style="color:var(--ink)">te indicaremos cómo realizar el pago</strong>. Tu reserva quedará confirmada en cuanto lo recibamos.
             </div>
-            <div id="card-errors"></div>
-          </div>
-          <div class="stripe-secure">🔒 <span lc="es">Pago seguro con Stripe · Datos encriptados</span><span lc="en">Secure payment with Stripe · Encrypted data</span></div>
-          <div style="margin-top:.75rem;padding:.75rem;background:#1a1409;border:1px solid rgba(201,168,76,.15);border-radius:2px;font-size:.72rem;color:var(--stone);line-height:1.7">
-            📱 <span lc="es">Tras confirmar, envía la <strong style="color:var(--gold)">fianza de 100€ por Bizum al +34 674 07 14 43</strong> o entrégala <strong style="color:var(--ink)">en mano al check-in</strong>. Se devuelve en 7 días si no hay incidencias.</span>
-            <span lc="en">After confirming, send the <strong style="color:var(--gold)">€100 deposit via Bizum to +34 674 07 14 43</strong> or pay <strong style="color:var(--ink)">in person at check-in</strong>. Returned within 7 days if no issues.</span>
-          </div>
-          <button class="res-btn pay-btn" id="pay-btn-es" onclick="openConfirmModal()" style="margin-top:1rem" lc="es">💳 Pagar y confirmar reserva</button>
-          <button class="res-btn pay-btn" id="pay-btn-en" onclick="openConfirmModal()" style="margin-top:1rem" lc="en">💳 Pay and confirm booking</button>
-        </div>
-
-        <!-- Panel Transferencia -->
-        <div id="panel-transferencia" style="display:none">
-          <div style="background:#1a1409;border:1px solid rgba(201,168,76,.2);border-radius:2px;padding:1.25rem;margin-bottom:1rem">
-            <div style="font-size:1.5rem;text-align:center;margin-bottom:.75rem">🏦</div>
-            <div style="font-size:.82rem;color:var(--stone);line-height:2">
-              <span lc="es">
-                <strong style="color:var(--ink)">Titular:</strong> Raquel Moreno Garrido<br>
-                <strong style="color:var(--ink)">IBAN:</strong> <span style="color:var(--gold);font-family:monospace;letter-spacing:.05em">ES41 2100 5760 4701 0039 7961</span><br>
-                <strong style="color:var(--ink)">Concepto:</strong> Vega Granada + tu nombre + fechas<br><br>
-                ⚠️ Envía el justificante por <strong style="color:var(--gold)">WhatsApp al +34 674 07 14 43</strong> para confirmar tu reserva.
-              </span>
-              <span lc="en">
-                <strong style="color:var(--ink)">Account holder:</strong> Raquel Moreno Garrido<br>
-                <strong style="color:var(--ink)">IBAN:</strong> <span style="color:var(--gold);font-family:monospace;letter-spacing:.05em">ES41 2100 5760 4701 0039 7961</span><br>
-                <strong style="color:var(--ink)">Reference:</strong> Vega Granada + your name + dates<br><br>
-                ⚠️ Send the receipt via <strong style="color:var(--gold)">WhatsApp to +34 674 07 14 43</strong> to confirm your booking.
-              </span>
+            <div style="font-size:.82rem;color:var(--stone);line-height:1.8" lc="en">
+              Prefer another payment method? Send us your request via WhatsApp with your booking details and <strong style="color:var(--ink)">we'll tell you how to pay</strong>. Your booking is confirmed as soon as we receive the payment.
+            </div>
+            <div style="margin-top:.75rem;font-size:.68rem;color:var(--stone);padding:.6rem;background:rgba(201,168,76,.06);border-radius:2px" lc="es">
+              💡 Fianza de 100€ por Bizum o <strong style="color:var(--ink)">en mano al check-in</strong>. Se devuelve en 7 días si no hay incidencias.
+            </div>
+            <div style="margin-top:.75rem;font-size:.68rem;color:var(--stone);padding:.6rem;background:rgba(201,168,76,.06);border-radius:2px" lc="en">
+              💡 €100 deposit via Bizum or <strong style="color:var(--ink)">in person at check-in</strong>. Returned within 7 days if no issues.
             </div>
           </div>
-          <div style="background:#1a1409;border:1px solid rgba(201,168,76,.15);border-radius:2px;padding:.85rem;font-size:.72rem;color:var(--stone);line-height:1.7;margin-bottom:1rem">
-            📋 <span lc="es">La <strong style="color:var(--ink)">fianza de 100€</strong> se puede entregar <strong style="color:var(--ink)">en mano al check-in</strong> o incluirla en la transferencia.</span>
-            <span lc="en">The <strong style="color:var(--ink)">€100 deposit</strong> can be paid <strong style="color:var(--ink)">in person at check-in</strong> or included in the transfer.</span>
-          </div>
-          <a href="https://wa.me/34674071443" target="_blank" class="res-btn" style="display:block;text-align:center;text-decoration:none;background:#25d366;margin-bottom:.5rem" lc="es">💬 Enviar justificante por WhatsApp</a>
-          <a href="https://wa.me/34674071443" target="_blank" class="res-btn" style="display:block;text-align:center;text-decoration:none;background:#25d366;margin-bottom:.5rem" lc="en">💬 Send receipt via WhatsApp</a>
+          <a href="https://wa.me/34674071443" target="_blank" onclick="return sendBookingWhatsApp('contacto')" style="display:block;text-align:center;text-decoration:none;background:#25d366;color:white;padding:.9rem;border-radius:2px;font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem" lc="es">💬 Enviar solicitud por WhatsApp</a>
+          <a href="https://wa.me/34674071443" target="_blank" onclick="return sendBookingWhatsApp('contacto')" style="display:block;text-align:center;text-decoration:none;background:#25d366;color:white;padding:.9rem;border-radius:2px;font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem" lc="en">💬 Send request via WhatsApp</a>
         </div>
 
         <!-- Panel Bizum -->
-        <div id="panel-bizum" style="display:none">
+        <div id="panel-bizum">
 
           <!-- Paso 1 -->
           <div style="background:#1a1409;border:1px solid rgba(201,168,76,.2);border-radius:2px;padding:1.25rem;margin-bottom:.75rem">
@@ -1569,8 +1537,8 @@ body.en [lc="en"]{display:revert}
             </div>
           </div>
 
-          <a href="https://wa.me/34674071443" target="_blank" style="display:block;text-align:center;text-decoration:none;background:#25d366;color:white;padding:.9rem;border-radius:2px;font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem" lc="es">💬 Enviar justificante por WhatsApp</a>
-          <a href="https://wa.me/34674071443" target="_blank" style="display:block;text-align:center;text-decoration:none;background:#25d366;color:white;padding:.9rem;border-radius:2px;font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem" lc="en">💬 Send receipt via WhatsApp</a>
+          <a href="https://wa.me/34674071443" target="_blank" onclick="return sendBookingWhatsApp('bizum')" style="display:block;text-align:center;text-decoration:none;background:#25d366;color:white;padding:.9rem;border-radius:2px;font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem" lc="es">💬 Enviar justificante por WhatsApp</a>
+          <a href="https://wa.me/34674071443" target="_blank" onclick="return sendBookingWhatsApp('bizum')" style="display:block;text-align:center;text-decoration:none;background:#25d366;color:white;padding:.9rem;border-radius:2px;font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem" lc="en">💬 Send receipt via WhatsApp</a>
         </div>
 
         <button class="res-btn-back" onclick="goStep(2)" lc="es">← Volver</button>
@@ -1814,8 +1782,6 @@ function getTemporada(fecha) {
 function openResModal(){
   document.getElementById('resModal').classList.add('open');
   document.body.style.overflow='hidden';
-  // Inicializar Stripe si la clave ya está configurada
-  initStripe();
 }
 function closeResModal(){
   document.getElementById('resModal').classList.remove('open');
@@ -2005,7 +1971,7 @@ function applyPromo() {
 
 // Update Bizum display when method selected
 function updateBizumDisplay() {
-  const total = parseInt(document.getElementById('p-total')?.textContent) || 0;
+  const total = parseInt((document.getElementById('p-total-2')?.textContent || document.getElementById('p-total')?.textContent || '').replace(/[^0-9]/g, '')) || 0;
   const ci = document.getElementById('r-checkin')?.value || '';
   const co = document.getElementById('r-checkout')?.value || '';
   const fname = document.getElementById('r-fname')?.value.trim() || '';
@@ -2023,23 +1989,64 @@ function updateBizumDisplay() {
   if (el4) el4.textContent = concepto;
 }
 
-// Selector método de pago
-let payMethod = 'card';
+// Selector método de pago (Bizum o Contactar)
+let payMethod = 'bizum';
 function selectPayMethod(method) {
   payMethod = method;
-  document.getElementById('panel-card').style.display = method === 'card' ? 'block' : 'none';
-  document.getElementById('panel-bizum').style.display = method === 'bizum' ? 'block' : 'none';
-  document.getElementById('panel-transferencia').style.display = method === 'transferencia' ? 'block' : 'none';
-  ['card','bizum','transferencia'].forEach(m => {
+  ['bizum','contacto'].forEach(m => {
+    const panel = document.getElementById('panel-' + m);
+    if (panel) panel.style.display = method === m ? 'block' : 'none';
     const btn = document.getElementById('method-' + m);
     if (!btn) return;
     btn.style.border = method === m ? '2px solid var(--gold)' : '2px solid rgba(201,168,76,.2)';
     btn.style.background = method === m ? 'rgba(201,168,76,.1)' : 'transparent';
   });
-  if (method === 'card') {
-    setTimeout(() => initStripe(), 100);
-  }
-  if (method === 'bizum') { updateBizumDisplay(); }
+  if (method === 'bizum') updateBizumDisplay();
+}
+
+// Abre WhatsApp con todos los datos de la reserva y guarda la solicitud como "pendiente"
+function sendBookingWhatsApp(method) {
+  const isEN = document.body.classList.contains('en');
+  const val = id => (document.getElementById(id)?.value || '').trim();
+  const ci = val('r-checkin'), co = val('r-checkout'), g = val('r-guests');
+  const name = (val('r-fname') + ' ' + val('r-lname')).trim();
+  const total = parseInt((document.getElementById('p-total-2')?.textContent || document.getElementById('p-total')?.textContent || '').replace(/[^0-9]/g, '')) || 0;
+  const nights = (ci && co) ? Math.round((parseLocalDate(co) - parseLocalDate(ci)) / 86400000) : '';
+
+  const lines = isEN ? [
+    'Hello! I would like to book Vega Granada:',
+    'Name: ' + name,
+    'Email: ' + val('r-email'),
+    'Phone: ' + val('r-phone'),
+    'Dates: ' + ci + ' → ' + co + ' (' + nights + ' nights)',
+    'Guests: ' + g,
+    'Stay total: ' + total + '€',
+    '',
+    method === 'bizum' ? "I've sent the Bizum, attaching the receipt." : 'How can I pay?'
+  ] : [
+    '¡Hola! Quiero reservar Vega Granada:',
+    'Nombre: ' + name,
+    'Email: ' + val('r-email'),
+    'Teléfono: ' + val('r-phone'),
+    'Fechas: ' + ci + ' → ' + co + ' (' + nights + ' noches)',
+    'Huéspedes: ' + g,
+    'Total estancia: ' + total + '€',
+    '',
+    method === 'bizum' ? 'He hecho el Bizum, te adjunto el justificante.' : '¿Cómo puedo realizar el pago?'
+  ];
+
+  // Registro de la solicitud (no bloquea fechas: se bloquean en el admin al recibir el pago)
+  try {
+    const key = (ci + '_' + name).replace(/[.#$\[\]\/\s]+/g, '_');
+    firebase.database().ref('vegagranada/admin/reservas/' + key).set({
+      nombre: name, email: val('r-email'), telefono: val('r-phone'),
+      checkin: ci, checkout: co, huespedes: g, importe: total,
+      metodo: method, estado: 'pendiente', fecha_reserva: new Date().toISOString()
+    }).catch(() => {});
+  } catch (e) {}
+
+  window.open('https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+  return false;
 }
 
 // Validación step 1
@@ -2084,6 +2091,7 @@ function validateStep2(lang) {
     return;
   }
   goStep(3);
+  selectPayMethod(payMethod);
 }
 
 // Confirmation modal
