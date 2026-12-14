@@ -600,6 +600,19 @@ body.en [lc="en"]{display:revert}
   .hn-home .steam.s2{animation-delay:1.2s}
   @keyframes steam{0%{opacity:0;transform:translateY(4px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-8px)}}
 }
+
+/* Intro animada (1 vez por visita) */
+#intro{position:fixed;inset:0;z-index:99999;background:#0e0c09;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .7s ease,visibility .7s}
+#intro.out{opacity:0;visibility:hidden}
+#intro{animation:introHide .7s ease 3.5s forwards}
+@keyframes introHide{to{opacity:0;visibility:hidden}}
+#intro img{width:min(260px,60vw);height:auto;opacity:0;animation:introLogo 1.3s cubic-bezier(.2,.7,.2,1) .2s forwards}
+#intro .il{width:0;height:1px;background:linear-gradient(90deg,transparent,#c9a84c,transparent);animation:introLine 1.2s ease .5s forwards}
+#intro p{margin:0;color:#c9a84c;font-family:'Cormorant Garamond',serif;letter-spacing:.3em;font-size:.85rem;text-transform:uppercase;opacity:0;animation:introTxt 1s ease 1s forwards}
+@keyframes introLogo{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+@keyframes introLine{to{width:min(240px,55vw)}}
+@keyframes introTxt{to{opacity:.9}}
+@media (prefers-reduced-motion:reduce){#intro{display:none}}
 </style>
 
   <!-- Firebase Realtime Database -->
@@ -743,6 +756,11 @@ body.en [lc="en"]{display:revert}
   <a href="#reservar" onclick="closeMenu()" class="m-book" lc="en">Book now</a>
 </div>
 
+<div id="intro" aria-hidden="true"><img src="img/logo.png" alt=""><div class="il"></div><p>Churriana de la Vega · Granada</p></div>
+<script>(function(){var i=document.getElementById('intro');if(!i)return;var seen=false;try{seen=sessionStorage.getItem('intro')==='1';sessionStorage.setItem('intro','1')}catch(e){}
+function close(){i.classList.add('out');setTimeout(function(){i.remove()},800)}
+if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches){i.remove();return}
+setTimeout(close,2200);i.addEventListener('click',close);})();</script>
 <!-- HERO -->
 <section class="hero-naz">
   <div class="hn-bg"></div>
