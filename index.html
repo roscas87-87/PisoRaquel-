@@ -567,6 +567,19 @@ body.en [lc="en"]{display:revert}
   .float-label{display:none}
   .float-icon{font-size:1.2rem}
 }
+
+/* Animaciones suaves (respetan "reducir movimiento") */
+@media (prefers-reduced-motion:no-preference){
+  html.anim .rvl{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  html.anim .rvl.in{opacity:1;transform:none}
+  .hero-naz{animation:heroFade 1.4s ease both}
+  @keyframes heroFade{from{opacity:0}to{opacity:1}}
+  button,.btn,a[class*="btn"]{transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+  button:hover,.btn:hover,a[class*="btn"]:hover{transform:translateY(-2px);filter:brightness(1.08)}
+  button:active,.btn:active{transform:translateY(0)}
+  img{transition:transform .6s ease}
+  .gal-section img:hover{transform:scale(1.04)}
+}
 </style>
 
   <!-- Firebase Realtime Database -->
@@ -2294,5 +2307,17 @@ window.addEventListener('load', initCookieBanner);
   </div>
 </div>
 
+<script>
+(function(){
+  try{
+    if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var els=document.querySelectorAll('section:not(.hero-naz)');
+    document.documentElement.classList.add('anim');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
+    els.forEach(function(el){el.classList.add('rvl');io.observe(el)});
+    setTimeout(function(){els.forEach(function(el){el.classList.add('in')})},6000);
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
