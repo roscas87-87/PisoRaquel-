@@ -586,10 +586,13 @@ body.en [lc="en"]{display:revert}
         databaseURL: "https://pisovegagranada-78a89-default-rtdb.firebaseio.com"
       });
     }
-    // Sync admin data in real-time
-    firebase.database().ref('vegagranada/admin').on('value', snap => {
-      if (snap.exists()) {
-        window.fbAdminData = snap.val();
+    // Sync en tiempo real SOLO de los datos públicos (precios, oferta, días ocupados).
+    // Las reservas y demás datos privados del admin no se leen desde la web pública.
+    const PUBLIC_KEYS = ['prices', 'oferta', 'dayPrices', 'blocked', 'icalBlocked'];
+    const pubData = {};
+    function applyAdminData() {
+      if (Object.keys(pubData).length) {
+        window.fbAdminData = Object.assign({}, pubData);
         localStorage.setItem('vg_admin_data', JSON.stringify(window.fbAdminData));
         console.log('🔥 Precios sincronizados desde Firebase');
         // Recalculate if modal is open
@@ -612,9 +615,29 @@ body.en [lc="en"]{display:revert}
           }
           document.getElementById('oferta-fechas').textContent = fechasText;
           const precioEl = document.getElementById('oferta-precio');
-          precioEl.innerHTML = o.precio ? `${o.precio}€<span style="font-size:.8rem;color:var(--stone)">/noche</span>${o.descuento ? `<span class="oferta-badge">-${o.descuento}%</span>` : ''}` : '';
+          precioEl.textContent = '';
+          if (o.precio) {
+            precioEl.append(document.createTextNode(o.precio + '€'));
+            const per = document.createElement('span');
+            per.style.cssText = 'font-size:.8rem;color:var(--stone)';
+            per.textContent = '/noche';
+            precioEl.append(per);
+            if (o.descuento) {
+              const badge = document.createElement('span');
+              badge.className = 'oferta-badge';
+              badge.textContent = '-' + o.descuento + '%';
+              precioEl.append(badge);
+            }
+          }
           document.getElementById('oferta-desc').textContent = o.desc || '';
-          document.getElementById('oferta-codigo').innerHTML = o.codigo ? `Código: <strong>${o.codigo}</strong>` : '';
+          const codEl = document.getElementById('oferta-codigo');
+          codEl.textContent = '';
+          if (o.codigo) {
+            codEl.append('Código: ');
+            const st = document.createElement('strong');
+            st.textContent = o.codigo;
+            codEl.append(st);
+          }
           banner.style.display = 'block';
         } else if (banner) {
           banner.style.display = 'none';
@@ -634,6 +657,12 @@ body.en [lc="en"]{display:revert}
           renderAvailCal();
         }
       }
+    }
+    PUBLIC_KEYS.forEach(k => {
+      firebase.database().ref('vegagranada/admin/' + k).on('value', snap => {
+        if (snap.exists()) pubData[k] = snap.val(); else delete pubData[k];
+        applyAdminData();
+      });
     });
   </script>
 </head>
@@ -1931,7 +1960,7 @@ function applyPromo() {
     promoDiscount = 0;
   } else {
     promoApplied = true;
-    promoDiscount = o.descuento || 0;
+    promoDiscount = Number(o.descuento) || 0;
     msg.style.color = 'var(--gold)';
     msg.textContent = `✅ Código aplicado — ${promoDiscount}% de descuento`;
   }

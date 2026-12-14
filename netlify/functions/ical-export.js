@@ -3,15 +3,18 @@
 
 exports.handler = async (event) => {
   try {
-    // Leer datos de Firebase via REST API (público con reglas de lectura)
-    const url = 'https://pisovegagranada-78a89-default-rtdb.firebaseio.com/vegagranada/admin.json';
-    const res = await fetch(url);
-    
-    if (!res.ok) throw new Error('Firebase error: ' + res.status);
-    
-    const data = await res.json() || {};
-    const blocked = data.blocked || [];
-    const icalBlocked = data.icalBlocked || [];
+    // Leer SOLO los días ocupados via REST API (no el nodo admin entero, que incluye reservas privadas)
+    const base = 'https://pisovegagranada-78a89-default-rtdb.firebaseio.com/vegagranada/admin/';
+    const [resB, resI] = await Promise.all([
+      fetch(base + 'blocked.json'),
+      fetch(base + 'icalBlocked.json'),
+    ]);
+
+    if (!resB.ok || !resI.ok) throw new Error('Firebase error: ' + resB.status + '/' + resI.status);
+
+    const toArray = v => Array.isArray(v) ? v.filter(Boolean) : (v && typeof v === 'object' ? Object.values(v) : []);
+    const blocked = toArray(await resB.json());
+    const icalBlocked = toArray(await resI.json());
     const allBlocked = [...new Set([...blocked, ...icalBlocked])];
 
     const groups = groupConsecutiveDates(allBlocked);
