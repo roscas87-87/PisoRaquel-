@@ -2,6 +2,14 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=5.0"/>
+<script>
+/* Registro de errores → Firebase (vegagranada/logs). Máx. 5 por visita, sin repetir. */
+(function(){var n=0,seen={},U='https://pisovegagranada-78a89-default-rtdb.firebaseio.com/vegagranada/logs.json';
+window.vgLog=function(src,msg){try{msg=String(msg&&msg.message||msg||'').slice(0,480);if(!msg||/^Script error\.?$/.test(msg))return;var k=src+'|'+msg;if(seen[k]||n>=5)return;seen[k]=1;n++;
+fetch(U,{method:'POST',keepalive:true,body:JSON.stringify({t:Date.now(),src:String(src).slice(0,40),msg:msg,page:(location.pathname+location.hash).slice(0,120),ua:navigator.userAgent.slice(0,200)})}).catch(function(){})}catch(e){}};
+window.addEventListener('error',function(e){var t=e.target;if(t&&t!==window&&(t.src||t.href)){vgLog('recurso','No carga: '+String(t.src||t.href).split('?')[0]);return}var f=e.filename||'';if(/extension:\/\//.test(f))return;vgLog('js',(e.message||'Error')+' @'+f.split('/').pop()+':'+(e.lineno||''))},true);
+window.addEventListener('unhandledrejection',function(e){var r=e.reason;vgLog('promesa',r&&(r.message||r))});})();
+</script>
 <title>Vega Granada · Apartamento Turístico en Churriana de la Vega, Granada</title>
 <meta name="description" content="Apartamento turístico de lujo en Churriana de la Vega, Granada. 3 habitaciones, 5 huéspedes, suelo radiante, parking gratis, WiFi fibra. A 20 min del centro de Granada. 9,8 Excepcional en Booking.">
 <meta name="keywords" content="apartamento turístico Granada, piso turístico Churriana de la Vega, alquiler vacacional Granada, alojamiento Granada, apartamento Granada familia">
@@ -1703,7 +1711,7 @@ setTimeout(close,2200);i.addEventListener('click',close);})();</script>
       firebase.database().ref('vegagranada/admin/' + k).on('value', snap => {
         if (snap.exists()) pubData[k] = snap.val(); else delete pubData[k];
         applyAdminData();
-      });
+      }, err => window.vgLog && vgLog('firebase', 'La web no puede leer ' + k + ': ' + err.message));
     });
   </script>
 <script>
@@ -2096,7 +2104,7 @@ function sendBookingWhatsApp(method) {
       nombre: name, email: val('r-email'), telefono: val('r-phone'),
       checkin: ci, checkout: co, huespedes: g, importe: total,
       metodo: method, estado: 'pendiente', fecha_reserva: new Date().toISOString()
-    }).catch(() => {});
+    }).catch(e => window.vgLog && vgLog('reserva', 'No se guardó una solicitud de reserva (' + ci + ' → ' + co + '): ' + (e && e.message)));
   } catch (e) {}
 
   window.open('https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(lines.join('\n')), '_blank');

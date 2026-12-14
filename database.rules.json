@@ -6,28 +6,87 @@
       "admin": {
         ".read": "auth != null",
         ".write": "auth != null",
-
-        "blocked":     { ".read": true },
-        "icalBlocked": { ".read": true },
-        "dayPrices":   { ".read": true },
-        "prices":      { ".read": true },
-        "oferta":      { ".read": true },
-
+        "blocked": {
+          ".read": true
+        },
+        "icalBlocked": {
+          ".read": true
+        },
+        "dayPrices": {
+          ".read": true
+        },
+        "prices": {
+          ".read": true
+        },
+        "oferta": {
+          ".read": true
+        },
         "reservas": {
           "$id": {
             ".write": "!data.exists() && newData.exists()",
             ".validate": "newData.hasChildren(['nombre','email','checkin','checkout','estado'])",
-            "nombre":        { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120" },
-            "email":         { ".validate": "newData.isString() && newData.val().length <= 160" },
-            "telefono":      { ".validate": "newData.isString() && newData.val().length <= 40" },
-            "checkin":       { ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/)" },
-            "checkout":      { ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/)" },
-            "huespedes":     { ".validate": "newData.isString() || newData.isNumber()" },
-            "importe":       { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 10000" },
-            "metodo":        { ".validate": "newData.val() === 'bizum' || newData.val() === 'contacto' || auth != null" },
-            "estado":        { ".validate": "newData.val() === 'pendiente' || auth != null" },
-            "fecha_reserva": { ".validate": "newData.isString() && newData.val().length <= 40" },
-            "$other":        { ".validate": "auth != null" }
+            "nombre": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+            },
+            "email": {
+              ".validate": "newData.isString() && newData.val().length <= 160"
+            },
+            "telefono": {
+              ".validate": "newData.isString() && newData.val().length <= 40"
+            },
+            "checkin": {
+              ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/)"
+            },
+            "checkout": {
+              ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/)"
+            },
+            "huespedes": {
+              ".validate": "newData.isString() || newData.isNumber()"
+            },
+            "importe": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 10000"
+            },
+            "metodo": {
+              ".validate": "newData.val() === 'bizum' || newData.val() === 'contacto' || auth != null"
+            },
+            "estado": {
+              ".validate": "newData.val() === 'pendiente' || auth != null"
+            },
+            "fecha_reserva": {
+              ".validate": "newData.isString() && newData.val().length <= 40"
+            },
+            "$other": {
+              ".validate": "auth != null"
+            }
+          }
+        }
+      },
+      "logs": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        ".indexOn": [
+          "t"
+        ],
+        "$id": {
+          ".write": "auth != null || (!data.exists() && newData.exists())",
+          ".validate": "newData.hasChildren(['t','src','msg'])",
+          "t": {
+            ".validate": "newData.isNumber() && newData.val() <= now + 60000"
+          },
+          "src": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          },
+          "msg": {
+            ".validate": "newData.isString() && newData.val().length <= 500"
+          },
+          "page": {
+            ".validate": "newData.isString() && newData.val().length <= 120"
+          },
+          "ua": {
+            ".validate": "newData.isString() && newData.val().length <= 200"
+          },
+          "$other": {
+            ".validate": false
           }
         }
       }

@@ -3,6 +3,14 @@
 <head>
 <meta name="robots" content="noindex,nofollow">
 <meta charset="UTF-8"/>
+<script>
+/* Registro de errores → Firebase (vegagranada/logs). Máx. 5 por visita, sin repetir. */
+(function(){var n=0,seen={},U='https://pisovegagranada-78a89-default-rtdb.firebaseio.com/vegagranada/logs.json';
+window.vgLog=function(src,msg){try{msg=String(msg&&msg.message||msg||'').slice(0,480);if(!msg||/^Script error\.?$/.test(msg))return;var k=src+'|'+msg;if(seen[k]||n>=5)return;seen[k]=1;n++;
+fetch(U,{method:'POST',keepalive:true,body:JSON.stringify({t:Date.now(),src:String(src).slice(0,40),msg:msg,page:(location.pathname+location.hash).slice(0,120),ua:navigator.userAgent.slice(0,200)})}).catch(function(){})}catch(e){}};
+window.addEventListener('error',function(e){var t=e.target;if(t&&t!==window&&(t.src||t.href)){vgLog('recurso','No carga: '+String(t.src||t.href).split('?')[0]);return}var f=e.filename||'';if(/extension:\/\//.test(f))return;vgLog('js',(e.message||'Error')+' @'+f.split('/').pop()+':'+(e.lineno||''))},true);
+window.addEventListener('unhandledrejection',function(e){var r=e.reason;vgLog('promesa',r&&(r.message||r))});})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0"/>
 <title>Vega Granada · Panel de Administración</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -213,6 +221,7 @@ html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--night);c
         return true;
       } catch(e) {
         console.error('❌ Error Firebase:', e);
+        window.vgLog && vgLog('admin', 'Error guardando en Firebase: ' + e.message);
         return false;
       }
     };
@@ -252,6 +261,7 @@ html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--night);c
       if (typeof window.onRemoteData === 'function') window.onRemoteData(first);
     }, err => {
       console.error('❌ Firebase listener:', err);
+      window.vgLog && vgLog('admin', 'Admin no puede leer los datos: ' + err.message);
       if (typeof showFirebaseStatus === 'function') showFirebaseStatus('⚠️ Sin permiso para leer Firebase (revisa las reglas)', 'error');
     });
     };
@@ -355,6 +365,7 @@ html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--night);c
       <button class="tab" id="tabReservasBtn" onclick="showTab('reservas')">📋 Reservas</button>
       <button class="tab" onclick="showTab('ical')">🔗 iCal / Sync</button>
       <button class="tab" onclick="showTab('ofertas')">🏷️ Ofertas</button>
+      <button class="tab" id="tabEstadoBtn" onclick="showTab('estado')">🩺 Estado</button>
     </div>
 
     <!-- ── TAB CALENDARIO ── -->
@@ -678,6 +689,26 @@ html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--night);c
       </div>
     </div>
 
+    <!-- ── TAB ESTADO ── -->
+    <div class="tab-content" id="tab-estado">
+      <div class="section-title">🩺 Estado y registro de errores</div>
+      <div class="section-sub">Aquí aparecen los fallos de la web, del admin y de la sincronización de calendarios. Si todo va bien, esta lista está vacía.</div>
+      <div class="card" style="margin-top:1.5rem">
+        <div class="card-title">Comprobaciones</div>
+        <div id="estadoChecks" style="font-size:.8rem;line-height:2"></div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+          <span>Últimos errores <span id="logCount" style="color:var(--stone)"></span></span>
+          <span>
+            <button onclick="loadLogs()" style="background:none;border:1px solid rgba(201,168,76,.3);color:var(--gold);padding:.35rem .8rem;border-radius:2px;cursor:pointer;font-size:.65rem">↻ Actualizar</button>
+            <button onclick="clearLogs()" style="background:none;border:1px solid rgba(224,85,85,.3);color:#ff9a9a;padding:.35rem .8rem;border-radius:2px;cursor:pointer;font-size:.65rem;margin-left:.4rem">🗑 Borrar todo</button>
+          </span>
+        </div>
+        <div id="logList" style="font-size:.75rem">Cargando…</div>
+      </div>
+    </div>
+
   </div>
 </div>
 
@@ -800,6 +831,7 @@ function showPanel() {
   const u = firebase.auth().currentUser;
   document.getElementById('sessionInfo').textContent = u ? `Conectado como ${u.email}` : '';
   window.fbStartListening();
+  startLogsListener();
   init();
 }
 
@@ -883,6 +915,67 @@ function showTab(id) {
   if (id === 'reservas') { renderSolicitudes(); renderReservations(); }
   if (id === 'precios') renderPrices();
   if (id === 'ical') renderIcal();
+  if (id === 'estado') { renderEstado(); markLogsSeen(); }
+}
+
+// ── ESTADO / REGISTRO DE ERRORES ──
+let logsCache = [];
+const logsRef = () => firebase.database().ref('vegagranada/logs');
+function startLogsListener() {
+  logsRef().orderByChild('t').limitToLast(50).on('value', snap => {
+    logsCache = [];
+    snap.forEach(c => { logsCache.push(Object.assign({ id: c.key }, c.val())); });
+    logsCache.reverse();
+    updateLogsBadge();
+    if (document.getElementById('tab-estado').classList.contains('active')) renderEstado();
+  }, err => {
+    document.getElementById('logList').textContent = 'No se puede leer el registro: ' + err.message + ' (¿están publicadas las reglas nuevas?)';
+  });
+}
+function loadLogs() { logsRef().off(); startLogsListener(); }
+function lastSeenLogs() { try { return +localStorage.getItem('vg_logs_seen') || 0; } catch(e) { return 0; } }
+function markLogsSeen() { try { localStorage.setItem('vg_logs_seen', Date.now()); } catch(e) {} updateLogsBadge(); }
+function updateLogsBadge() {
+  const nuevos = logsCache.filter(l => l.t > lastSeenLogs()).length;
+  const b = document.getElementById('tabEstadoBtn');
+  if (b) b.textContent = nuevos ? `🩺 Estado · ${nuevos} ⚠️` : '🩺 Estado';
+}
+function fmtFecha(t) {
+  const d = new Date(t);
+  return d.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+}
+function renderEstado() {
+  const data = getData();
+  const checks = [];
+  // Sincronización iCal (GitHub Actions, cada hora)
+  if (data.icalSyncDate) {
+    const h = (Date.now() - new Date(data.icalSyncDate)) / 3600000;
+    const txt = h < 1 ? 'hace menos de 1 hora' : `hace ${Math.round(h)} h`;
+    checks.push(h <= 3 ? `✅ Calendarios de Airbnb/Booking sincronizados ${txt}` : `⚠️ Los calendarios de Airbnb/Booking no se sincronizan desde ${txt}. Revisa GitHub → Actions.`);
+  } else checks.push('⚠️ No consta ninguna sincronización de calendarios.');
+  const pend = (typeof solicitudesPendientes === 'function') ? solicitudesPendientes().length : 0;
+  checks.push(pend ? `📋 ${pend} solicitud${pend > 1 ? 'es' : ''} de reserva pendiente${pend > 1 ? 's' : ''} de confirmar` : '✅ Sin solicitudes pendientes');
+  const dia = logsCache.filter(l => Date.now() - l.t < 86400000).length;
+  checks.push(dia ? `⚠️ ${dia} error${dia > 1 ? 'es' : ''} en las últimas 24 h` : '✅ Ningún error en las últimas 24 h');
+  document.getElementById('estadoChecks').innerHTML = checks.map(esc).join('<br>');
+  document.getElementById('logCount').textContent = logsCache.length ? `(${logsCache.length})` : '';
+  const list = document.getElementById('logList');
+  if (!logsCache.length) { list.innerHTML = '<span style="color:var(--stone)">Sin errores registrados. 👌</span>'; return; }
+  const nombres = { js: 'Error de la web', recurso: 'Archivo que no carga', promesa: 'Error de la web', reserva: 'Solicitud de reserva', firebase: 'Base de datos', admin: 'Panel admin', ical: 'Calendario iCal', sync: 'Sincronización iCal' };
+  list.innerHTML = logsCache.map(l => `
+    <div style="border-bottom:1px solid rgba(201,168,76,.08);padding:.6rem 0">
+      <div style="display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap">
+        <strong style="color:${l.src === 'reserva' || l.src === 'sync' ? '#ff9a9a' : 'var(--gold)'}">${esc(nombres[l.src] || l.src)}</strong>
+        <span style="color:var(--stone)">${esc(fmtFecha(l.t))} · ${esc(l.page || '')}</span>
+      </div>
+      <div style="color:var(--ink);margin-top:.2rem;word-break:break-word">${esc(l.msg)}</div>
+      ${l.ua ? `<div style="color:var(--stone);font-size:.62rem;margin-top:.15rem">${esc(/Mobile|Android|iPhone/.test(l.ua) ? '📱 Móvil' : '💻 Ordenador')}</div>` : ''}
+    </div>`).join('');
+}
+async function clearLogs() {
+  if (!logsCache.length) return;
+  if (!confirm('¿Borrar todo el registro de errores?')) return;
+  try { await logsRef().remove(); } catch (e) { alert('No se pudo borrar: ' + e.message); }
 }
 
 // ── CALENDARIO ──

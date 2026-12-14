@@ -57,6 +57,12 @@ exports.handler = async (event) => {
     };
 
   } catch (err) {
+    try {
+      await fetch('https://pisovegagranada-78a89-default-rtdb.firebaseio.com/vegagranada/logs.json', {
+        method: 'POST',
+        body: JSON.stringify({ t: Date.now(), src: 'ical', msg: ('El calendario iCal que leen Airbnb/Booking ha fallado: ' + err.message).slice(0, 480), page: '/ical-export' })
+      });
+    } catch (e) {}
     return { statusCode: 500, body: 'Error: ' + err.message };
   }
 };

@@ -63,8 +63,16 @@ async function fetchIcal(url, name) {
     return dates;
   } catch(e) {
     console.error(`❌ ${name}: ${e.message}`);
-    return [];
+    await logSync(`No se pudo leer el calendario de ${name}: ${e.message}. Se mantienen las fechas anteriores.`);
+    return null; // null = fallo (distinto de "sin reservas")
   }
+}
+
+// ── Registro de errores (se ve en admin → Estado) ──
+async function logSync(msg) {
+  try {
+    await db.ref('vegagranada/logs').push({ t: Date.now(), src: 'sync', msg: String(msg).slice(0, 480), page: 'GitHub Actions' });
+  } catch (e) { console.error('No se pudo registrar el error:', e.message); }
 }
 
 // ── Main ──
@@ -75,9 +83,19 @@ async function main() {
   const bookingUrl = process.env.ICAL_BOOKING;
 
   let allDates = [];
+  let fallo = false;
 
-  if (airbnbUrl)  allDates = allDates.concat(await fetchIcal(airbnbUrl,  'Airbnb'));
-  if (bookingUrl) allDates = allDates.concat(await fetchIcal(bookingUrl, 'Booking'));
+  for (const [url, name] of [[airbnbUrl, 'Airbnb'], [bookingUrl, 'Booking']]) {
+    if (!url) continue;
+    const d = await fetchIcal(url, name);
+    if (d === null) fallo = true; else allDates = allDates.concat(d);
+  }
+
+  // Si una plataforma falla, NO sobrescribimos: si no, se "liberarían" sus noches y habría riesgo de doble reserva
+  if (fallo) {
+    console.error('⚠️ Alguna plataforma ha fallado: se mantienen las fechas guardadas.');
+    process.exit(1);
+  }
 
   // Deduplicar
   const unique = [...new Set(allDates)].sort();
@@ -95,7 +113,8 @@ async function main() {
   process.exit(0);
 }
 
-main().catch(e => {
+main().catch(async e => {
   console.error('💥 Error fatal:', e);
+  await logSync('La sincronización de calendarios ha fallado: ' + (e && e.message));
   process.exit(1);
 });
