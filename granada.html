@@ -3,10 +3,12 @@
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Guía de Granada · Vega Granada</title>
-<meta name="description" content="Guía turística completa de Granada. Qué ver, dónde comer, cómo moverse. La Alhambra, el Albaicín, tapas gratuitas y más.">
+<meta name="description" content="Guía de Granada: qué ver, dónde comer y cómo moverse. Especial Navidad 2026: ruta de belenes, mercadillo de Bib-Rambla y alumbrado, con mapa.">
+<link rel="canonical" href="https://pisovegagranada.es/granada.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--cream:#0e0c09;--white:#161209;--warm:#1e1810;--gold:#c9a84c;--gold-lt:#e8c97a;--gold-dk:#a07830;--ink:#e8dcc8;--bark:#c8bfb0;--stone:#7a6e5e;--mist:#4a3f32}
@@ -135,6 +137,31 @@ footer{background:#161209;border-top:1px solid rgba(201,168,76,.12);color:rgba(2
 .f-links a:hover{color:var(--gold-lt)}
 .f-copy{font-size:.65rem;opacity:.4}
 
+
+/* NAVIDAD */
+.xmas{position:relative;background:linear-gradient(160deg,#1d150b,#120e08);border:1px solid rgba(201,168,76,.25);border-radius:2px;padding:2.5rem;overflow:hidden}
+.xmas::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 10%,rgba(232,201,106,.12),transparent 45%);pointer-events:none}
+.xmas-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.xmas-snow i{position:absolute;top:-10px;width:3px;height:3px;border-radius:50%;background:#e8c96a;opacity:.5}
+@media (prefers-reduced-motion:no-preference){.xmas-snow i{animation:fall linear infinite}}
+@keyframes fall{to{transform:translateY(900px)}}
+.xmas-note{font-size:.72rem;color:var(--stone);margin:.4rem 0 1.6rem;font-style:italic}
+.route{list-style:none;counter-reset:st;position:relative;margin:0 0 1.8rem}
+.route::before{content:"";position:absolute;left:17px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--gold),rgba(201,168,76,.15))}
+.route li{position:relative;padding:0 0 1.4rem 3.2rem}
+.route li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:0;width:35px;height:35px;border-radius:50%;background:#0e0c09;border:1px solid var(--gold);color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:1.1rem;display:flex;align-items:center;justify-content:center}
+.st-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--ink);margin-bottom:.2rem}
+.st-where{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem}
+.st-desc{font-size:.78rem;color:var(--stone);line-height:1.65}
+.st-hours{font-size:.72rem;color:var(--bark);margin-top:.35rem}
+.st-map{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-decoration:none;display:inline-block;margin-top:.4rem}
+.st-map:hover{color:var(--gold-lt)}
+.xmas-cta{display:inline-flex;align-items:center;gap:.5rem;background:var(--gold);color:#0e0c09;text-decoration:none;padding:.85rem 1.6rem;font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;border-radius:2px;transition:.2s}
+.xmas-cta:hover{background:var(--gold-lt)}
+.xmas-more{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.xmas-more .food-card{padding:1.2rem}
+@media(max-width:1100px){.xmas{padding:1.6rem}.xmas-more{grid-template-columns:1fr}}
+
 /* Reveal */
 .rv-a{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
 .rv-a.in{opacity:1;transform:none}
@@ -165,7 +192,7 @@ body.en [lc="en"]{display:revert}
 <nav>
   <div class="nav-inner">
     <a href="index.html" class="nav-logo">
-      <img src="img/header.png" onerror="this.src='img/logo.png'" alt="Vega Granada" style="height:64px;width:auto;max-width:320px;object-fit:contain;display:block">
+      <img src="img/header.webp" width="288" height="192" onerror="this.onerror=null;this.src='img/header.png'" alt="Vega Granada" style="height:64px;width:auto;max-width:320px;object-fit:contain;display:block">
     </a>
     <ul class="nav-links">
       <li><a href="index.html" lc="es">Inicio</a><a href="index.html" lc="en">Home</a></li>
@@ -224,6 +251,7 @@ body.en [lc="en"]{display:revert}
     <div class="toc">
       <div class="toc-title" lc="es">En esta guía</div>
       <div class="toc-title" lc="en">In this guide</div>
+      <a href="#navidad" class="toc-xmas"><span lc="es">🎄 Navidad: belenes y luces</span><span lc="en">🎄 Christmas: nativities &amp; lights</span></a>
       <a href="#monumentos"><span lc="es">🕌 Monumentos</span><span lc="en">🕌 Monuments</span></a>
       <a href="#barrios"><span lc="es">🏘️ Barrios</span><span lc="en">🏘️ Neighbourhoods</span></a>
       <a href="#tapas"><span lc="es">🍷 Tapas y gastronomía</span><span lc="en">🍷 Tapas & food</span></a>
@@ -239,6 +267,72 @@ body.en [lc="en"]{display:revert}
   <!-- CONTENT -->
   <div class="guide-content">
 
+    <!-- NAVIDAD (se oculta sola después de Reyes) -->
+    <div class="g-section" id="navidad" data-hasta="2027-01-11">
+      <p class="gs-label rv-a" lc="es">Navidad 2026 · Especial</p>
+      <p class="gs-label rv-a" lc="en">Christmas 2026 · Special</p>
+      <h2 class="gs-title rv-a"><span lc="es">Ruta de <em>belenes y luces</em> por Granada</span><span lc="en">A walk through Granada's <em>nativity scenes &amp; lights</em></span></h2>
+      <p class="gs-intro rv-a" lc="es">Un paseo de unos 20 minutos andando por el centro para ver los mejores belenes, el mercadillo navideño y el alumbrado. Empieza por la tarde en el Banco de España y termina de noche en Puerta Real, cuando se encienden las luces.</p>
+      <p class="gs-intro rv-a" lc="en">A walk of about 20 minutes through the centre to see the best nativity scenes, the Christmas market and the lights. Start in the afternoon at the old Bank of Spain and finish at night at Puerta Real, when the lights come on.</p>
+      <div class="xmas rv-a">
+        <div class="xmas-snow" aria-hidden="true"><i style="left:0%;animation-duration:9s;animation-delay:-0s"></i><i style="left:37%;animation-duration:16s;animation-delay:-3s"></i><i style="left:74%;animation-duration:15s;animation-delay:-6s"></i><i style="left:11%;animation-duration:14s;animation-delay:-0s"></i><i style="left:48%;animation-duration:13s;animation-delay:-3s"></i><i style="left:85%;animation-duration:12s;animation-delay:-6s"></i><i style="left:22%;animation-duration:11s;animation-delay:-0s"></i><i style="left:59%;animation-duration:10s;animation-delay:-3s"></i><i style="left:96%;animation-duration:9s;animation-delay:-6s"></i><i style="left:33%;animation-duration:16s;animation-delay:-0s"></i><i style="left:70%;animation-duration:15s;animation-delay:-3s"></i><i style="left:7%;animation-duration:14s;animation-delay:-6s"></i><i style="left:44%;animation-duration:13s;animation-delay:-0s"></i><i style="left:81%;animation-duration:12s;animation-delay:-3s"></i></div>
+        <ol class="route">
+        <li>
+          <div class="st-name"><span lc="es">Belén monumental del antiguo Banco de España</span><span lc="en">Monumental nativity scene at the old Bank of Spain</span></div>
+          <div class="st-where"><span lc="es">Gran Vía de Colón · junto a la Catedral</span><span lc="en">Gran Vía de Colón · next to the Cathedral</span></div>
+          <p class="st-desc" lc="es">La gran novedad de este año: un belén enorme con escenas del nacimiento y arquitectura de Granada y su provincia. Suele haber cola, ve temprano.</p><p class="st-desc" lc="en">This year's highlight: a huge nativity scene featuring Granada's architecture. Expect queues, go early.</p>
+          <div class="st-hours" lc="es">🕐 4 dic – 5 ene · 11:00–14:00 y 17:00–21:00 · cerrado 25 dic y 1 ene</div><div class="st-hours" lc="en">🕐 4 Dec – 5 Jan · 11:00–14:00 & 17:00–21:00 · closed 25 Dec & 1 Jan</div>
+          <a class="st-map" href="https://www.google.com/maps/search/?api=1&query=Antiguo+Banco+de+Espa%C3%B1a%2C+Gran+V%C3%ADa+de+Col%C3%B3n%2C+Granada" target="_blank" rel="noopener"><span lc="es">📍 Ver en el mapa →</span><span lc="en">📍 View on map →</span></a>
+        </li>
+        <li>
+          <div class="st-name"><span lc="es">Belén de luz de Plaza de las Pasiegas</span><span lc="en">Light nativity at Plaza de las Pasiegas</span></div>
+          <div class="st-where"><span lc="es">Frente a la Catedral</span><span lc="en">In front of the Cathedral</span></div>
+          <p class="st-desc" lc="es">Nueve figuras luminosas de hasta 4 metros a los pies de la Catedral. Al aire libre y gratis: lo mejor es verlo de noche.</p><p class="st-desc" lc="en">Nine illuminated figures up to 4 m tall at the foot of the Cathedral. Outdoors and free, best seen at night.</p>
+          <div class="st-hours" lc="es">🕐 Con el alumbrado, desde las 18:30</div><div class="st-hours" lc="en">🕐 With the Christmas lights, from 18:30</div>
+          <a class="st-map" href="https://www.google.com/maps/search/?api=1&query=Plaza+de+las+Pasiegas%2C+Granada" target="_blank" rel="noopener"><span lc="es">📍 Ver en el mapa →</span><span lc="en">📍 View on map →</span></a>
+        </li>
+        <li>
+          <div class="st-name"><span lc="es">Belén de la Fundación Unicaja</span><span lc="en">Fundación Unicaja nativity</span></div>
+          <div class="st-where"><span lc="es">Placeta de los Peregrinos</span><span lc="en">Placeta de los Peregrinos</span></div>
+          <p class="st-desc" lc="es">Belén artesanal centrado en el barro y la cerámica. Entrada gratuita.</p><p class="st-desc" lc="en">Handcrafted nativity focused on clay and ceramics. Free entry.</p>
+          <div class="st-hours" lc="es">🕐 Hasta el 10 ene · L–S 10:00–14:00 y 16:00–19:00 · domingos y festivos 10:00–14:00</div><div class="st-hours" lc="en">🕐 Until 10 Jan · Mon–Sat 10:00–14:00 & 16:00–19:00 · Sun & holidays 10:00–14:00</div>
+          <a class="st-map" href="https://www.google.com/maps/search/?api=1&query=Placeta+de+los+Peregrinos%2C+Granada" target="_blank" rel="noopener"><span lc="es">📍 Ver en el mapa →</span><span lc="en">📍 View on map →</span></a>
+        </li>
+        <li>
+          <div class="st-name"><span lc="es">Mercado navideño de Bib-Rambla</span><span lc="en">Bib-Rambla Christmas market</span></div>
+          <div class="st-where"><span lc="es">Plaza Bib-Rambla</span><span lc="en">Plaza Bib-Rambla</span></div>
+          <p class="st-desc" lc="es">El mercadillo de siempre: figuras de belén, musgo, adornos y dulces. Perfecto para llevarte un recuerdo de Granada.</p><p class="st-desc" lc="en">The traditional market for nativity figures, decorations and sweets. Perfect for a Granada souvenir.</p>
+          <div class="st-hours" lc="es">🕐 Hasta el 6 ene · 11:00–14:00 y 17:00–21:00</div><div class="st-hours" lc="en">🕐 Until 6 Jan · 11:00–14:00 & 17:00–21:00</div>
+          <a class="st-map" href="https://www.google.com/maps/search/?api=1&query=Plaza+Bib-Rambla%2C+Granada" target="_blank" rel="noopener"><span lc="es">📍 Ver en el mapa →</span><span lc="en">📍 View on map →</span></a>
+        </li>
+        <li>
+          <div class="st-name"><span lc="es">Belén municipal del Ayuntamiento</span><span lc="en">City Hall nativity</span></div>
+          <div class="st-where"><span lc="es">Patio del Ayuntamiento · Plaza del Carmen</span><span lc="en">City Hall courtyard · Plaza del Carmen</span></div>
+          <p class="st-desc" lc="es">Belén artesanal de la Asociación Granadina de Amigos del Belén, en el patio del Ayuntamiento.</p><p class="st-desc" lc="en">Handcrafted nativity by Granada's Nativity Association in the City Hall courtyard.</p>
+          <div class="st-hours" lc="es">🕐 11:00–14:00 y 17:30–21:00 · 24 dic hasta 19:30 · 31 dic solo mañana</div><div class="st-hours" lc="en">🕐 11:00–14:00 & 17:30–21:00 · 24 Dec until 19:30 · 31 Dec mornings only</div>
+          <a class="st-map" href="https://www.google.com/maps/search/?api=1&query=Ayuntamiento+de+Granada%2C+Plaza+del+Carmen" target="_blank" rel="noopener"><span lc="es">📍 Ver en el mapa →</span><span lc="en">📍 View on map →</span></a>
+        </li>
+        <li>
+          <div class="st-name"><span lc="es">Alumbrado de Puerta Real y Ganivet</span><span lc="en">Lights at Puerta Real & Ganivet</span></div>
+          <div class="st-where"><span lc="es">Puerta Real · Reyes Católicos · Ganivet</span><span lc="en">Puerta Real · Reyes Católicos · Ganivet</span></div>
+          <p class="st-desc" lc="es">Termina el paseo bajo las luces. En la zona de Puerta Real hay también espectáculo de videomapping en el edificio Zaida.</p><p class="st-desc" lc="en">End the walk under the lights. Around Puerta Real there is also a video-mapping show on the Zaida building.</p>
+          <div class="st-hours" lc="es">🕐 Luces cada día desde las 18:30 hasta el 6 ene</div><div class="st-hours" lc="en">🕐 Lights every day from 18:30 until 6 Jan</div>
+          <a class="st-map" href="https://www.google.com/maps/search/?api=1&query=Puerta+Real%2C+Granada" target="_blank" rel="noopener"><span lc="es">📍 Ver en el mapa →</span><span lc="en">📍 View on map →</span></a>
+        </li>
+        </ol>
+        <a class="xmas-cta" href="https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=Antiguo+Banco+de+Espa%C3%B1a%2C+Gran+V%C3%ADa+de+Col%C3%B3n%2C+Granada&destination=Puerta+Real%2C+Granada&waypoints=Plaza%20de%20las%20Pasiegas%2C%20Granada%7CPlaceta%20de%20los%20Peregrinos%2C%20Granada%7CPlaza%20Bib-Rambla%2C%20Granada%7CAyuntamiento%20de%20Granada%2C%20Plaza%20del%20Carmen" target="_blank" rel="noopener"><span lc="es">🗺️ Abrir la ruta completa en Google Maps</span><span lc="en">🗺️ Open the full route in Google Maps</span></a>
+        <p class="xmas-note" lc="es">Horarios según la programación publicada para la Navidad 2026-27. Pueden cambiar en festivos: confírmalos antes de ir.</p>
+        <p class="xmas-note" lc="en">Times based on the published Christmas 2026-27 programme. They may change on holidays, so check before you go.</p>
+      </div>
+      <div class="xmas-more">
+        <div class="food-card rv-a"><div class="fc-ico">⛸️</div><div class="fc-name"><span lc="es">Pista de hielo</span><span lc="en">Ice rink</span></div><p class="fc-desc" lc="es">Inverland, en el Paseo del Salón y el Violón, con atracciones infantiles. Del 2 dic al 7 ene. Pista: 9 €.</p><p class="fc-desc" lc="en">Inverland at Paseo del Salón and Violón, with children's rides. 2 Dec – 7 Jan. Ice rink: €9.</p></div>
+        <div class="food-card rv-a"><div class="fc-ico">👑</div><div class="fc-name"><span lc="es">Cabalgata de Reyes</span><span lc="en">Three Kings parade</span></div><p class="fc-desc" lc="es">Tarde del 5 de enero por el centro de Granada. La hora y el recorrido se anuncian unos días antes.</p><p class="fc-desc" lc="en">Evening of 5 January through central Granada. Time and route are announced a few days before.</p></div>
+        <div class="food-card rv-a"><div class="fc-ico">🎄</div><div class="fc-name"><span lc="es">Más belenes</span><span lc="en">More nativity scenes</span></div><p class="fc-desc" lc="es">Caja Rural (Av. Don Bosco, 2), Museo San Juan de Dios (Casa de los Pisa) y los conventos, como las Carmelitas Descalzas.</p><p class="fc-desc" lc="en">Caja Rural (Av. Don Bosco 2), San Juan de Dios Museum (Casa de los Pisa) and convents such as the Carmelitas Descalzas.</p></div>
+      </div>
+      <div class="pc-tip rv-a" style="margin-top:1.5rem" lc="es"><strong>Desde el apartamento:</strong> las tardes de diciembre el centro se llena. Mejor deja el coche en un parking público o ve en bus o taxi.</div>
+      <div class="pc-tip rv-a" style="margin-top:1.5rem" lc="en"><strong>From the apartment:</strong> the centre gets very busy on December evenings. Leave the car in a public car park or take the bus or a taxi.</div>
+    </div>
+
     <!-- MONUMENTOS -->
     <div class="g-section" id="monumentos">
       <p class="gs-label rv-a" lc="es">Imprescindibles</p>
@@ -248,7 +342,7 @@ body.en [lc="en"]{display:revert}
       <p class="gs-intro rv-a" lc="en">Granada holds one of Europe's most impressive historical heritages. From your apartment you can get there in minutes.</p>
       <div class="place-grid">
         <div class="place-card rv-a">
-          <div class="pc-img"><img src="https://raw.githubusercontent.com/roscas87-87/PisoRaquel-/main/img/Alhambra.jpg" alt="La Alhambra" loading="lazy" onerror="this.parentElement.innerHTML='<div class=pc-ph>🕌</div>'"></div>
+          <div class="pc-img"><img src="img/Alhambra.webp" alt="La Alhambra" loading="lazy" onerror="this.parentElement.innerHTML='<div class=pc-ph>🕌</div>'"></div>
           <div class="pc-body">
             <div class="pc-cat" lc="es">Patrimonio UNESCO · 12 min</div><div class="pc-cat" lc="en">UNESCO Heritage · 12 min</div>
             <div class="pc-name">La Alhambra</div>
@@ -260,7 +354,7 @@ body.en [lc="en"]{display:revert}
           </div>
         </div>
         <div class="place-card rv-a">
-          <div class="pc-img"><img src="https://raw.githubusercontent.com/roscas87-87/PisoRaquel-/main/img/albaicin.jpg" alt="El Albaicín" loading="lazy" onerror="this.parentElement.innerHTML='<div class=pc-ph>🕍</div>'"></div>
+          <div class="pc-img"><img src="img/albaicin.webp" alt="El Albaicín" loading="lazy" onerror="this.parentElement.innerHTML='<div class=pc-ph>🕍</div>'"></div>
           <div class="pc-body">
             <div class="pc-cat" lc="es">Barrio histórico · 10 min</div><div class="pc-cat" lc="en">Historic quarter · 10 min</div>
             <div class="pc-name">El Albaicín</div>
@@ -272,7 +366,7 @@ body.en [lc="en"]{display:revert}
           </div>
         </div>
         <div class="place-card rv-a">
-          <div class="pc-img"><img src="https://raw.githubusercontent.com/roscas87-87/PisoRaquel-/main/img/catedral.jpg" alt="Catedral" loading="lazy" onerror="this.parentElement.innerHTML='<div class=pc-ph>⛪</div>'"></div>
+          <div class="pc-img"><img src="img/catedral.webp" alt="Catedral" loading="lazy" onerror="this.parentElement.innerHTML='<div class=pc-ph>⛪</div>'"></div>
           <div class="pc-body">
             <div class="pc-cat" lc="es">Centro · 8 min</div><div class="pc-cat" lc="en">City centre · 8 min</div>
             <div class="pc-name" lc="es">Catedral y Capilla Real</div><div class="pc-name" lc="en">Cathedral & Royal Chapel</div>
@@ -284,7 +378,7 @@ body.en [lc="en"]{display:revert}
           </div>
         </div>
         <div class="place-card rv-a">
-          <div class="pc-img"><img src="https://raw.githubusercontent.com/roscas87-87/PisoRaquel-/main/img/sacromonte.jpg" alt="El Sacromonte" loading="lazy" onerror="this.parentElement.innerHTML='<div class=pc-ph>🎭</div>'"></div>
+          <div class="pc-img"><img src="img/sacromonte.jpg" alt="El Sacromonte" loading="lazy" onerror="this.parentElement.innerHTML='<div class=pc-ph>🎭</div>'"></div>
           <div class="pc-body">
             <div class="pc-cat" lc="es">Barrio histórico · 15 min</div><div class="pc-cat" lc="en">Historic quarter · 15 min</div>
             <div class="pc-name">El Sacromonte</div>
@@ -307,7 +401,7 @@ body.en [lc="en"]{display:revert}
       <p class="gs-intro rv-a" lc="en">Each Granada neighbourhood has its own personality. Getting lost in them without a map is one of the city's best experiences.</p>
       <div class="place-grid">
         <div class="place-card rv-a">
-          <div class="pc-img"><img src="https://raw.githubusercontent.com/roscas87-87/PisoRaquel-/main/img/centro.jpg" alt="Centro histórico" loading="lazy" onerror="this.parentElement.innerHTML='<div class=pc-ph>🛍️</div>'"></div>
+          <div class="pc-img"><img src="img/centro.webp" alt="Centro histórico" loading="lazy" onerror="this.parentElement.innerHTML='<div class=pc-ph>🛍️</div>'"></div>
           <div class="pc-body">
             <div class="pc-cat" lc="es">Compras y tapas</div><div class="pc-cat" lc="en">Shopping & tapas</div>
             <div class="pc-name" lc="es">Centro histórico</div><div class="pc-name" lc="en">Historic centre</div>
@@ -319,7 +413,7 @@ body.en [lc="en"]{display:revert}
         <div class="place-card rv-a">
           <div class="pc-body">
             <div class="pc-cat" lc="es">Relax y naturaleza</div><div class="pc-cat" lc="en">Relaxation & nature</div>
-            <div class="pc-img"><img src="https://raw.githubusercontent.com/roscas87-87/PisoRaquel-/main/img/paseosalon.jpg" alt="Paseo del Salón" loading="lazy" onerror="this.parentElement.innerHTML='<div class=pc-ph>🌿</div>'"></div>
+            <div class="pc-img"><img src="img/paseosalon.webp" alt="Paseo del Salón" loading="lazy" onerror="this.parentElement.innerHTML='<div class=pc-ph>🌿</div>'"></div>
             <div class="pc-name" lc="es">Paseo del Salón y Genil</div><div class="pc-name" lc="en">Paseo del Salón & Genil</div>
             <p class="pc-desc" lc="es">Paseo ribereño a orillas del Genil. Perfecto para correr, ir en bici o simplemente disfrutar de un vermut en las terrazas bajo los árboles.</p>
             <p class="pc-desc" lc="en">Riverside walk along the Genil. Perfect for running, cycling or simply enjoying a vermouth on the terraces under the trees.</p>
@@ -391,7 +485,7 @@ body.en [lc="en"]{display:revert}
       <p class="gs-intro rv-a" lc="en">Granada province offers a uniquely varied landscape: snow, beach and desert all in one day.</p>
       <div class="place-grid">
         <div class="place-card rv-a">
-          <div class="pc-img"><img src="https://raw.githubusercontent.com/roscas87-87/PisoRaquel-/main/img/sierranevada.jpg" alt="Sierra Nevada" loading="lazy" onerror="this.parentElement.innerHTML='<div class=pc-ph>⛷️</div>'"></div>
+          <div class="pc-img"><img src="img/sierranevada.webp" alt="Sierra Nevada" loading="lazy" onerror="this.parentElement.innerHTML='<div class=pc-ph>⛷️</div>'"></div>
           <div class="pc-body">
             <div class="pc-cat" lc="es">45 min en coche</div><div class="pc-cat" lc="en">45 min by car</div>
             <div class="pc-name">Sierra Nevada</div>
@@ -403,7 +497,7 @@ body.en [lc="en"]{display:revert}
           </div>
         </div>
         <div class="place-card rv-a">
-          <div class="pc-img"><img src="https://raw.githubusercontent.com/roscas87-87/PisoRaquel-/main/img/costa-tropical.jpg" alt="Costa Tropical" loading="lazy" onerror="this.parentElement.innerHTML='<div class=pc-ph>🏖️</div>'"></div>
+          <div class="pc-img"><img src="img/costa-tropical.webp" alt="Costa Tropical" loading="lazy" onerror="this.parentElement.innerHTML='<div class=pc-ph>🏖️</div>'"></div>
           <div class="pc-body">
             <div class="pc-cat" lc="es">60 min en coche</div><div class="pc-cat" lc="en">60 min by car</div>
             <div class="pc-name" lc="es">Costa Tropical</div><div class="pc-name" lc="en">Tropical Coast</div>
@@ -415,7 +509,7 @@ body.en [lc="en"]{display:revert}
           </div>
         </div>
         <div class="place-card rv-a">
-          <div class="pc-img"><img src="https://raw.githubusercontent.com/roscas87-87/PisoRaquel-/main/img/alpujarra.jpeg" alt="Las Alpujarras" loading="lazy" onerror="this.parentElement.innerHTML='<div class=pc-ph>🏘️</div>'"></div>
+          <div class="pc-img"><img src="img/alpujarra.webp" alt="Las Alpujarras" loading="lazy" onerror="this.parentElement.innerHTML='<div class=pc-ph>🏘️</div>'"></div>
           <div class="pc-body">
             <div class="pc-cat" lc="es">1h en coche</div><div class="pc-cat" lc="en">1h by car</div>
             <div class="pc-name" lc="es">Las Alpujarras</div><div class="pc-name" lc="en">The Alpujarras</div>
@@ -425,7 +519,7 @@ body.en [lc="en"]{display:revert}
           </div>
         </div>
         <div class="place-card rv-a">
-          <div class="pc-img"><img src="https://raw.githubusercontent.com/roscas87-87/PisoRaquel-/main/img/desierto.jpg" alt="Desierto de Tabernas" loading="lazy" onerror="this.parentElement.innerHTML='<div class=pc-ph>🌋</div>'"></div>
+          <div class="pc-img"><img src="img/desierto.webp" alt="Desierto de Tabernas" loading="lazy" onerror="this.parentElement.innerHTML='<div class=pc-ph>🌋</div>'"></div>
           <div class="pc-body">
             <div class="pc-cat" lc="es">1h 30min</div><div class="pc-cat" lc="en">1h 30min</div>
             <div class="pc-name" lc="es">Desierto de Tabernas</div><div class="pc-name" lc="en">Tabernas Desert</div>
@@ -485,6 +579,7 @@ function setLang(l){document.body.classList.toggle('en',l==='en');document.query
 const sl=localStorage.getItem('pvg_lang');if(sl)setLang(sl);
 function toggleMenu(){document.getElementById('ham').classList.toggle('open');document.getElementById('mobileMenu').classList.toggle('open');document.body.style.overflow=document.getElementById('mobileMenu').classList.contains('open')?'hidden':''}
 function closeMenu(){document.getElementById('ham').classList.remove('open');document.getElementById('mobileMenu').classList.remove('open');document.body.style.overflow=''}
+(function(){var n=document.getElementById('navidad');if(n&&new Date()>new Date(n.dataset.hasta)){n.remove();var t=document.querySelector('.toc-xmas');if(t)t.remove();}})();
 const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
 document.querySelectorAll('.rv-a').forEach(el=>obs.observe(el));
 </script>

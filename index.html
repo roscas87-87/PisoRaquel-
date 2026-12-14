@@ -82,7 +82,10 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="image" href="img/header.webp" fetchpriority="high">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -615,102 +618,6 @@ body.en [lc="en"]{display:revert}
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
 </style>
 
-  <!-- Firebase Realtime Database -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
-  <script>
-    // Global: declared here so Firebase listener and calcPrice() share the same reference
-    window.fbAdminData = null;
-    if (!firebase.apps.length) {
-      firebase.initializeApp({
-        apiKey: "AIzaSyB03DWUfiI33ic7ZNRjtOWMaUn_JqpINQo",
-        authDomain: "pisovegagranada-78a89.firebaseapp.com",
-        projectId: "pisovegagranada-78a89",
-        storageBucket: "pisovegagranada-78a89.firebasestorage.app",
-        messagingSenderId: "37253020298",
-        appId: "1:37253020298:web:413e46444952ac0ce6cb73",
-        databaseURL: "https://pisovegagranada-78a89-default-rtdb.firebaseio.com"
-      });
-    }
-    // Sync en tiempo real SOLO de los datos públicos (precios, oferta, días ocupados).
-    // Las reservas y demás datos privados del admin no se leen desde la web pública.
-    const PUBLIC_KEYS = ['prices', 'oferta', 'dayPrices', 'blocked', 'icalBlocked'];
-    const pubData = {};
-    function applyAdminData() {
-      if (Object.keys(pubData).length) {
-        window.fbAdminData = Object.assign({}, pubData);
-        localStorage.setItem('vg_admin_data', JSON.stringify(window.fbAdminData));
-        console.log('🔥 Precios sincronizados desde Firebase');
-        // Recalculate if modal is open
-        if (typeof calcPrice === 'function' && document.getElementById('r-checkin') && document.getElementById('r-checkin').value) {
-          calcPrice();
-        }
-        // Check promo code visibility
-        if (typeof checkShowPromo === 'function') checkShowPromo();
-
-        // Render oferta banner
-        const o = window.fbAdminData.oferta || {};
-        const banner = document.getElementById('oferta-banner');
-        if (o.activa && o.titulo && banner) {
-          document.getElementById('oferta-titulo').textContent = o.titulo;
-          // Format dates nicely if present
-          let fechasText = '';
-          if (o.desde && o.hasta) {
-            const fmtDate = s => { const d = new Date(s); return d.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}); };
-            fechasText = `📅 ${fmtDate(o.desde)} → ${fmtDate(o.hasta)}`;
-          }
-          document.getElementById('oferta-fechas').textContent = fechasText;
-          const precioEl = document.getElementById('oferta-precio');
-          precioEl.textContent = '';
-          if (o.precio) {
-            precioEl.append(document.createTextNode(o.precio + '€'));
-            const per = document.createElement('span');
-            per.style.cssText = 'font-size:.8rem;color:var(--stone)';
-            per.textContent = '/noche';
-            precioEl.append(per);
-            if (o.descuento) {
-              const badge = document.createElement('span');
-              badge.className = 'oferta-badge';
-              badge.textContent = '-' + o.descuento + '%';
-              precioEl.append(badge);
-            }
-          }
-          document.getElementById('oferta-desc').textContent = o.desc || '';
-          const codEl = document.getElementById('oferta-codigo');
-          codEl.textContent = '';
-          if (o.codigo) {
-            codEl.append('Código: ');
-            const st = document.createElement('strong');
-            st.textContent = o.codigo;
-            codEl.append(st);
-          }
-          banner.style.display = 'block';
-        } else if (banner) {
-          banner.style.display = 'none';
-        }
-
-        // Update season prices from Firebase
-        const prices = window.fbAdminData.prices || {};
-        if (prices.alta && document.getElementById('price-alta')) 
-          document.getElementById('price-alta').textContent = prices.alta;
-        if (prices.media && document.getElementById('price-media'))
-          document.getElementById('price-media').textContent = prices.media;
-        if (prices.baja && document.getElementById('price-baja'))
-          document.getElementById('price-baja').textContent = prices.baja;
-
-        // Refresh availability calendar if visible
-        if (typeof renderAvailCal === 'function' && document.getElementById('avail-grid')) {
-          renderAvailCal();
-        }
-      }
-    }
-    PUBLIC_KEYS.forEach(k => {
-      firebase.database().ref('vegagranada/admin/' + k).on('value', snap => {
-        if (snap.exists()) pubData[k] = snap.val(); else delete pubData[k];
-        applyAdminData();
-      });
-    });
-  </script>
 </head>
 <body>
 
@@ -718,7 +625,7 @@ body.en [lc="en"]{display:revert}
 <nav>
   <div class="nav-inner">
     <a href="index.html" class="nav-logo">
-      <img src="img/header.png" alt="Vega Granada" class="nav-logo-img" onerror="this.src='img/logo.png'">
+      <img src="img/header.webp" alt="Vega Granada" class="nav-logo-img" width="288" height="192" fetchpriority="high" onerror="this.onerror=null;this.src='img/header.png'">
     </a>
     <ul class="nav-links">
       <li><a href="#galeria" lc="es">Galería</a><a href="#galeria" lc="en">Gallery</a></li>
@@ -756,7 +663,7 @@ body.en [lc="en"]{display:revert}
   <a href="#reservar" onclick="closeMenu()" class="m-book" lc="en">Book now</a>
 </div>
 
-<div id="intro" aria-hidden="true"><img src="img/logo.png" alt=""><div class="il"></div><p>Churriana de la Vega · Granada</p></div>
+<div id="intro" aria-hidden="true"><img src="img/logo.webp" alt="" width="600" height="250"><div class="il"></div><p>Churriana de la Vega · Granada</p></div>
 <script>(function(){var i=document.getElementById('intro');if(!i)return;var seen=false;try{seen=sessionStorage.getItem('intro')==='1';sessionStorage.setItem('intro','1')}catch(e){}
 function close(){i.classList.add('out');setTimeout(function(){i.remove()},800)}
 if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches){i.remove();return}
@@ -811,7 +718,7 @@ setTimeout(close,2200);i.addEventListener('click',close);})();</script>
   <div class="gm-carousel">
     <button class="gm-arrow gm-prev" onclick="galPrev()">‹</button>
     <div class="gm-slide">
-      <img id="gm-current" src="img/01-salon-cocina.jpg" alt="Salón" style="max-width:100%;max-height:72vh;object-fit:contain;border-radius:2px">
+      <img id="gm-current" src="img/01-salon-cocina.webp" alt="Salón" style="max-width:100%;max-height:72vh;object-fit:contain;border-radius:2px">
     </div>
     <button class="gm-arrow gm-next" onclick="galNext()">›</button>
   </div>
@@ -844,7 +751,7 @@ setTimeout(close,2200);i.addEventListener('click',close);})();</script>
     <h2 class="sec-h"><span lc="es">Diseño moderno, alma <em>andaluza</em></span><span lc="en">Modern design, <em>Andalusian</em> soul</span></h2>
   </div>
   <div class="gal-single" onclick="openGalModal()">
-    <img src="img/01-salon-cocina.jpg" alt="Salón y cocina">
+    <img src="img/01-salon-cocina.webp" alt="Salón y cocina" loading="lazy" decoding="async">
     <div class="gal-single-overlay">
       <div class="gal-single-text">
         <h3 lc="es">Salón · Cocina abierta</h3>
@@ -890,7 +797,7 @@ setTimeout(close,2200);i.addEventListener('click',close);})();</script>
 
 <!-- SIERRA NEVADA BANNER -->
 <div class="sierra-banner">
-  <img src="img/15-vistas-sierra.jpg" alt="Vistas Sierra Nevada desde el apartamento">
+  <img src="img/15-vistas-sierra.webp" alt="Vistas Sierra Nevada desde el apartamento" loading="lazy" decoding="async">
   <div class="sierra-overlay">
     <div class="sierra-text">
       <p class="sierra-kicker rv-a" lc="es">Las vistas desde el apartamento</p>
@@ -1405,8 +1312,6 @@ setTimeout(close,2200);i.addEventListener('click',close);})();</script>
 </section>
 
 <!-- EmailJS -->
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-<script>emailjs.init("tPVquyxquTnPwO6R1");</script>
 
 <!-- MODAL RESERVA -->
 <div class="res-modal" id="resModal">
@@ -1705,6 +1610,102 @@ setTimeout(close,2200);i.addEventListener('click',close);})();</script>
   <div class="f-copy">© 2026 Piso Turístico Vega Granada · Churriana de la Vega<br><span style="font-size:.55rem;opacity:.6">Nº Registro Turístico: ESPCTU00001802200123417700000000000000000000000000008</span></div>
 </footer>
 
+  <!-- Firebase Realtime Database -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+  <script>
+    // Global: declared here so Firebase listener and calcPrice() share the same reference
+    window.fbAdminData = null;
+    if (!firebase.apps.length) {
+      firebase.initializeApp({
+        apiKey: "AIzaSyB03DWUfiI33ic7ZNRjtOWMaUn_JqpINQo",
+        authDomain: "pisovegagranada-78a89.firebaseapp.com",
+        projectId: "pisovegagranada-78a89",
+        storageBucket: "pisovegagranada-78a89.firebasestorage.app",
+        messagingSenderId: "37253020298",
+        appId: "1:37253020298:web:413e46444952ac0ce6cb73",
+        databaseURL: "https://pisovegagranada-78a89-default-rtdb.firebaseio.com"
+      });
+    }
+    // Sync en tiempo real SOLO de los datos públicos (precios, oferta, días ocupados).
+    // Las reservas y demás datos privados del admin no se leen desde la web pública.
+    const PUBLIC_KEYS = ['prices', 'oferta', 'dayPrices', 'blocked', 'icalBlocked'];
+    const pubData = {};
+    function applyAdminData() {
+      if (Object.keys(pubData).length) {
+        window.fbAdminData = Object.assign({}, pubData);
+        localStorage.setItem('vg_admin_data', JSON.stringify(window.fbAdminData));
+        console.log('🔥 Precios sincronizados desde Firebase');
+        // Recalculate if modal is open
+        if (typeof calcPrice === 'function' && document.getElementById('r-checkin') && document.getElementById('r-checkin').value) {
+          calcPrice();
+        }
+        // Check promo code visibility
+        if (typeof checkShowPromo === 'function') checkShowPromo();
+
+        // Render oferta banner
+        const o = window.fbAdminData.oferta || {};
+        const banner = document.getElementById('oferta-banner');
+        if (o.activa && o.titulo && banner) {
+          document.getElementById('oferta-titulo').textContent = o.titulo;
+          // Format dates nicely if present
+          let fechasText = '';
+          if (o.desde && o.hasta) {
+            const fmtDate = s => { const d = new Date(s); return d.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}); };
+            fechasText = `📅 ${fmtDate(o.desde)} → ${fmtDate(o.hasta)}`;
+          }
+          document.getElementById('oferta-fechas').textContent = fechasText;
+          const precioEl = document.getElementById('oferta-precio');
+          precioEl.textContent = '';
+          if (o.precio) {
+            precioEl.append(document.createTextNode(o.precio + '€'));
+            const per = document.createElement('span');
+            per.style.cssText = 'font-size:.8rem;color:var(--stone)';
+            per.textContent = '/noche';
+            precioEl.append(per);
+            if (o.descuento) {
+              const badge = document.createElement('span');
+              badge.className = 'oferta-badge';
+              badge.textContent = '-' + o.descuento + '%';
+              precioEl.append(badge);
+            }
+          }
+          document.getElementById('oferta-desc').textContent = o.desc || '';
+          const codEl = document.getElementById('oferta-codigo');
+          codEl.textContent = '';
+          if (o.codigo) {
+            codEl.append('Código: ');
+            const st = document.createElement('strong');
+            st.textContent = o.codigo;
+            codEl.append(st);
+          }
+          banner.style.display = 'block';
+        } else if (banner) {
+          banner.style.display = 'none';
+        }
+
+        // Update season prices from Firebase
+        const prices = window.fbAdminData.prices || {};
+        if (prices.alta && document.getElementById('price-alta')) 
+          document.getElementById('price-alta').textContent = prices.alta;
+        if (prices.media && document.getElementById('price-media'))
+          document.getElementById('price-media').textContent = prices.media;
+        if (prices.baja && document.getElementById('price-baja'))
+          document.getElementById('price-baja').textContent = prices.baja;
+
+        // Refresh availability calendar if visible
+        if (typeof renderAvailCal === 'function' && document.getElementById('avail-grid')) {
+          renderAvailCal();
+        }
+      }
+    }
+    PUBLIC_KEYS.forEach(k => {
+      firebase.database().ref('vegagranada/admin/' + k).on('value', snap => {
+        if (snap.exists()) pubData[k] = snap.val(); else delete pubData[k];
+        applyAdminData();
+      });
+    });
+  </script>
 <script>
 // Lang
 function setLang(l){
@@ -1729,21 +1730,21 @@ function closeMenu(){
 // Gallery modal carousel
 let galIdx = 0;
 const galImgs = [
-  {src:'img/01-salon-cocina.jpg', es:'Salón · Cocina abierta', en:'Living room · Open kitchen'},
-  {src:'img/14-habitacion1.jpg', es:'Habitación principal', en:'Master bedroom'},
-  {src:'img/10-bano1.jpg', es:'Baño principal', en:'Main bathroom'},
-  {src:'img/15-vistas-sierra.jpg', es:'Vistas Sierra Nevada', en:'Sierra Nevada views'},
-  {src:'img/05-cocina-completa.jpg', es:'Cocina equipada', en:'Equipped kitchen'},
-  {src:'img/02-cocina.jpg', es:'Cocina · Mesa alta', en:'Kitchen · High table'},
-  {src:'img/03-suelo-radiante.jpg', es:'Suelo radiante', en:'Underfloor heating'},
-  {src:'img/04-salon-vista.jpg', es:'Salón · Vista completa', en:'Living room · Full view'},
-  {src:'img/12-habitacion2.jpg', es:'Habitación 2', en:'Bedroom 2'},
-  {src:'img/11-habitacion3.jpg', es:'Habitación 3', en:'Bedroom 3'},
-  {src:'img/09-bano2.jpg', es:'Baño · Vista 2', en:'Bathroom · View 2'},
-  {src:'img/13-vestidor.jpg', es:'Vestidor', en:'Walk-in wardrobe'},
-  {src:'img/06-lavadero.jpg', es:'Lavandería', en:'Laundry room'},
-  {src:'img/07-cocina-noche.jpg', es:'Cocina · Noche', en:'Kitchen · Evening'},
-  {src:'img/08-salon-tv.jpg', es:'Salón · Smart TV', en:'Living · Smart TV'},
+  {src:'img/01-salon-cocina.webp', es:'Salón · Cocina abierta', en:'Living room · Open kitchen'},
+  {src:'img/14-habitacion1.webp', es:'Habitación principal', en:'Master bedroom'},
+  {src:'img/10-bano1.webp', es:'Baño principal', en:'Main bathroom'},
+  {src:'img/15-vistas-sierra.webp', es:'Vistas Sierra Nevada', en:'Sierra Nevada views'},
+  {src:'img/05-cocina-completa.webp', es:'Cocina equipada', en:'Equipped kitchen'},
+  {src:'img/02-cocina.webp', es:'Cocina · Mesa alta', en:'Kitchen · High table'},
+  {src:'img/03-suelo-radiante.webp', es:'Suelo radiante', en:'Underfloor heating'},
+  {src:'img/04-salon-vista.webp', es:'Salón · Vista completa', en:'Living room · Full view'},
+  {src:'img/12-habitacion2.webp', es:'Habitación 2', en:'Bedroom 2'},
+  {src:'img/11-habitacion3.webp', es:'Habitación 3', en:'Bedroom 3'},
+  {src:'img/09-bano2.webp', es:'Baño · Vista 2', en:'Bathroom · View 2'},
+  {src:'img/13-vestidor.webp', es:'Vestidor', en:'Walk-in wardrobe'},
+  {src:'img/06-lavadero.webp', es:'Lavandería', en:'Laundry room'},
+  {src:'img/07-cocina-noche.webp', es:'Cocina · Noche', en:'Kitchen · Evening'},
+  {src:'img/08-salon-tv.webp', es:'Salón · Smart TV', en:'Living · Smart TV'},
 ];
 
 function updateGal() {
@@ -1772,11 +1773,11 @@ function closeGalModal() {
 
 // Lightbox
 const lbImgs=[
-  'img/01-salon-cocina.jpg','img/14-habitacion1.jpg','img/10-bano1.jpg',
-  'img/15-vistas-sierra.jpg','img/05-cocina-completa.jpg','img/02-cocina.jpg',
-  'img/03-suelo-radiante.jpg','img/04-salon-vista.jpg','img/12-habitacion2.jpg',
-  'img/11-habitacion3.jpg','img/09-bano2.jpg','img/13-vestidor.jpg',
-  'img/06-lavadero.jpg','img/07-cocina-noche.jpg','img/08-salon-tv.jpg'
+  'img/01-salon-cocina.webp','img/14-habitacion1.webp','img/10-bano1.webp',
+  'img/15-vistas-sierra.webp','img/05-cocina-completa.webp','img/02-cocina.webp',
+  'img/03-suelo-radiante.webp','img/04-salon-vista.webp','img/12-habitacion2.webp',
+  'img/11-habitacion3.webp','img/09-bano2.webp','img/13-vestidor.webp',
+  'img/06-lavadero.webp','img/07-cocina-noche.webp','img/08-salon-tv.webp'
 ];
 let lbIdx=0;
 function openLb(i){
