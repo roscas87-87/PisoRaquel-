@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=5.0"/>
 <title>Vega Granada · Apartamento Turístico en Churriana de la Vega, Granada</title>
 <meta name="description" content="Apartamento turístico de lujo en Churriana de la Vega, Granada. 3 habitaciones, 5 huéspedes, suelo radiante, parking gratis, WiFi fibra. A 5 min de Granada. 9,8 Excepcional en Booking.">
-<meta name="keywords" content="apartamento turístico Granada, piso turístico Churriana de la Vega, alquiler vacacional Granada, alojamiento Granada, apartamento Granada familia, casa rural Granada">
+<meta name="keywords" content="apartamento turístico Granada, piso turístico Churriana de la Vega, alquiler vacacional Granada, alojamiento Granada, apartamento Granada familia">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Vega Granada">
 <link rel="canonical" href="https://pisovegagranada.es/">
@@ -398,15 +398,6 @@ footer{background:#161209;border-top:1px solid rgba(201,168,76,.12);color:rgba(2
 .price-row.total span:last-child{color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:1.3rem}
 .price-note{font-size:.65rem;color:var(--stone);margin-top:.6rem;line-height:1.55}
 .price-note strong{color:var(--gold-dk)}
-/* Stripe */
-.stripe-wrap{background:#161209;border:1px solid rgba(201,168,76,.12);border-radius:2px;padding:1.5rem;margin-bottom:1.5rem}
-.stripe-placeholder{text-align:center;color:var(--stone)}
-.stripe-placeholder .sp-icon{font-size:1.75rem;margin-bottom:.5rem}
-.stripe-placeholder p{font-size:.75rem;line-height:1.6}
-.stripe-placeholder code{background:rgba(201,168,76,.1);color:var(--gold);padding:.2rem .5rem;border-radius:2px;font-size:.7rem}
-#card-element{background:#0e0c09;border:1px solid rgba(201,168,76,.25);border-radius:2px;padding:1rem;min-height:46px}
-#card-errors{color:#e57373;font-size:.75rem;margin-top:.5rem;min-height:1rem}
-.stripe-secure{display:flex;align-items:center;gap:.5rem;font-size:.65rem;color:var(--stone);margin-top:.75rem}
 /* Buttons */
 .res-btn{width:100%;background:var(--gold);color:#0e0c09;border:none;padding:1rem;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:.2s;margin-top:.5rem}
 .res-btn:hover{background:var(--gold-lt)}
@@ -660,7 +651,7 @@ body.en [lc="en"]{display:revert}
       <li><a href="#ubicacion" lc="es">Ubicación</a><a href="#ubicacion" lc="en">Location</a></li>
       <li><a href="#precios" lc="es">Precios</a><a href="#precios" lc="en">Rates</a></li>
       <li><a href="granada.html" lc="es">Guía Granada</a><a href="granada.html" lc="en">Granada Guide</a></li>
-      <li><a onclick="openResModal()" class="nav-book" href="#" lc="es">Reservar</a><a onclick="openResModal()" class="nav-book" href="#" lc="en">Book Now</a></li>
+      <li><a onclick="openResModal();return false" class="nav-book" href="#" lc="es">Reservar</a><a onclick="openResModal();return false" class="nav-book" href="#" lc="en">Book Now</a></li>
     </ul>
     <div class="nav-right">
       <div class="lang-toggle">
@@ -856,7 +847,7 @@ body.en [lc="en"]{display:revert}
   <p class="sec-lbl rv-a" lc="en">Rates</p>
   <h2 class="sec-h rv-a"><span lc="es">Precios por <em>temporada</em></span><span lc="en">Seasonal <em>rates</em></span></h2>
   <p class="sec-p rv-a" lc="es">El precio se calcula automáticamente según tus fechas al reservar. Fianza de 100€ pagadera por Bizum o en mano al check-in.</p>
-  <p class="sec-p rv-a" lc="en">Price is calculated automatically based on your dates when booking. €150 deposit held on card and returned after checkout.</p>
+  <p class="sec-p rv-a" lc="en">Price is calculated automatically based on your dates when booking. €100 deposit payable via Bizum or in person at check-in.</p>
 
   <!-- Tarjetas de precio -->
   <div class="price-cards rv-a">
@@ -1042,7 +1033,7 @@ body.en [lc="en"]{display:revert}
       <div class="rv-q">"</div>
       <div class="rv-stars">★★★★★</div>
       <p class="rv-txt">Nos hemos sentido como en casa. El piso es muy amplio y está nuevo. Todo muy limpio y ordenado, la calefacción en el suelo es perfecta para los días fríos. Raquel ha sido muy amable y respondía muy rápido. Nos encantará volver.</p>
-      <div class="rv-aut">— Laura · 🇪🇸 España · Airbnb · hace 2 semanas</div>
+      <div class="rv-aut">— Laura · 🇪🇸 España · Airbnb</div>
     </div>
     <div class="rv rv-a">
       <div class="rv-q">"</div>
@@ -1596,25 +1587,6 @@ body.en [lc="en"]{display:revert}
   </div><!-- /res-box -->
 </div><!-- /res-modal -->
 
-<!-- MODAL CONFIRMACIÓN PAGO -->
-<div id="confirmModal" style="display:none;position:fixed;inset:0;z-index:800;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:1.5rem">
-  <div style="background:#1e1810;border:1px solid rgba(201,168,76,.25);border-radius:4px;padding:2rem;width:100%;max-width:420px">
-    <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold);margin-bottom:1.25rem">
-      <span lc="es">✦ Confirmar reserva</span>
-      <span lc="en">✦ Confirm booking</span>
-    </div>
-    <div id="confirm-summary" style="background:#161209;border:1px solid rgba(201,168,76,.12);border-radius:2px;padding:1rem;margin-bottom:1.25rem;font-size:.82rem;color:var(--stone);line-height:2"></div>
-    <p style="font-size:.72rem;color:var(--stone);margin-bottom:1.25rem;line-height:1.6" lc="es">⚠️ Al confirmar se realizará el cargo de la estancia en tu tarjeta. Recuerda enviar la fianza de <strong style="color:var(--gold)">100€ por Bizum al +34 674 07 14 43</strong> antes del check-in.</p>
-    <p style="font-size:.72rem;color:var(--stone);margin-bottom:1.25rem;line-height:1.6" lc="en">⚠️ By confirming, your card will be charged for the stay. Remember to send the <strong style="color:var(--gold)">€100 deposit via Bizum to +34 674 07 14 43</strong> before check-in.</p>
-    <div style="display:flex;gap:.75rem">
-      <button onclick="closeConfirmModal()" style="flex:1;background:none;border:1px solid rgba(201,168,76,.2);color:var(--stone);padding:.85rem;border-radius:2px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;transition:.2s" lc="es">← Cancelar</button>
-      <button onclick="closeConfirmModal()" style="flex:1;background:none;border:1px solid rgba(201,168,76,.2);color:var(--stone);padding:.85rem;border-radius:2px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;transition:.2s" lc="en">← Cancel</button>
-      <button onclick="confirmAndPay()" style="flex:2;background:var(--gold);color:#0e0c09;border:none;padding:.85rem;border-radius:2px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;transition:.2s" lc="es">💳 Pagar ahora</button>
-      <button onclick="confirmAndPay()" style="flex:2;background:var(--gold);color:#0e0c09;border:none;padding:.85rem;border-radius:2px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;transition:.2s" lc="en">💳 Pay now</button>
-    </div>
-  </div>
-</div>
-
 <!-- BOTONES FLOTANTES -->
 <div class="float-btns">
   <button class="float-btn float-btn-reservar" onclick="openResModal()">
@@ -1736,30 +1708,27 @@ function lbNav(d){lbIdx=(lbIdx+d+lbImgs.length)%lbImgs.length;document.getElemen
 // CONFIGURACIÓN — RELLENA TUS DATOS AQUÍ
 // ═══════════════════════════════════════════════════════
 const CONFIG = {
-  // 1. Tu clave pública de Stripe
-  STRIPE_KEY: 'pk_live_51TRdsY2KNNgdpNy0BCXbHnJnEVnRENroKP6MhC7oHJajG6RJ9utJx6kyd5owA1UzDE5ssqiuyDd361nFQr1GxLCl00tqibRp9A',
-
-  // 2. Precios por temporada (€/noche)
+  // 1. Precios por temporada (€/noche)
   PRECIOS: {
     alta:   90,  // Jul, Ago, Semana Santa, Navidad
     media:  70,  // Abr, May, Jun, Sep, Oct
     baja:   50,  // Ene, Feb, Mar, Nov, Dic
   },
 
-  // 3. Meses de temporada alta (1=Ene ... 12=Dic)
+  // 2. Meses de temporada alta (1=Ene ... 12=Dic)
   MESES_ALTA:  [4, 7, 8, 12],   // Semana Santa(abr), Jul, Ago, Dic(Navidad)
   MESES_MEDIA: [5, 6, 9, 10],   // May, Jun, Sep, Oct
 
-  // 4. Fianza retenida (no se cobra)
+  // 3. Fianza retenida (no se cobra)
   FIANZA: 0,
 
-  // 5. Tu email
+  // 4. Tu email
   EMAIL_ANFITRION: 'pisovegagranada@gmail.com',
 
-  // 6. WhatsApp
+  // 5. WhatsApp
   WHATSAPP: '34674071443',
 
-  // 7. Instagram
+  // 6. Instagram
   INSTAGRAM: 'pisovegagranada'
 };
 // ═══════════════════════════════════════════════════════
@@ -2094,219 +2063,6 @@ function validateStep2(lang) {
   selectPayMethod(payMethod);
 }
 
-// Confirmation modal
-function openConfirmModal() {
-  const ci = document.getElementById('r-checkin').value;
-  const co = document.getElementById('r-checkout').value;
-  const guests = document.getElementById('r-guests').value;
-  const fname = document.getElementById('r-fname').value.trim();
-  const lname = document.getElementById('r-lname').value.trim();
-  const total = document.getElementById('p-total-2').textContent;
-  const isEN = document.body.classList.contains('en');
-
-  const summary = isEN
-    ? `<strong style="color:var(--ink)">Name:</strong> ${fname} ${lname}<br>
-       <strong style="color:var(--ink)">Check-in:</strong> ${ci}<br>
-       <strong style="color:var(--ink)">Check-out:</strong> ${co}<br>
-       <strong style="color:var(--ink)">Guests:</strong> ${guests}<br>
-       <strong style="color:var(--gold)">Total:</strong> <strong style="color:var(--gold)">${total}</strong>`
-    : `<strong style="color:var(--ink)">Nombre:</strong> ${fname} ${lname}<br>
-       <strong style="color:var(--ink)">Llegada:</strong> ${ci}<br>
-       <strong style="color:var(--ink)">Salida:</strong> ${co}<br>
-       <strong style="color:var(--ink)">Huéspedes:</strong> ${guests}<br>
-       <strong style="color:var(--gold)">Total:</strong> <strong style="color:var(--gold)">${total}</strong>`;
-
-  document.getElementById('confirm-summary').innerHTML = summary;
-  document.getElementById('confirmModal').style.display = 'flex';
-  document.body.style.overflow = 'hidden';
-}
-
-function closeConfirmModal() {
-  document.getElementById('confirmModal').style.display = 'none';
-  document.body.style.overflow = 'hidden'; // keep resModal scroll locked
-}
-
-function confirmAndPay() {
-  closeConfirmModal();
-  processPayment();
-}
-
-// Stripe init (se activa cuando pegas tu clave)
-// Stripe init
-let stripe, cardElement;
-let stripeInitialized = false;
-function initStripe(){
-  if(stripeInitialized) return; // evitar doble montado
-  try{
-    stripe=Stripe(CONFIG.STRIPE_KEY);
-    const elements=stripe.elements({
-      appearance:{theme:'night',variables:{colorPrimary:'#c9a84c',colorBackground:'#161209',colorText:'#e8dcc8',colorTextSecondary:'#7a6e5e',fontFamily:'DM Sans, sans-serif'}}
-    });
-    cardElement=elements.create('card',{
-      style:{
-        base:{color:'#e8dcc8',fontFamily:'DM Sans, sans-serif',fontSize:'16px','::placeholder':{color:'#4a3f32'}},
-        invalid:{color:'#ff6b6b'}
-      }
-    });
-    document.getElementById('card-element').style.display='block';
-    document.getElementById('stripe-placeholder').style.display='none';
-    cardElement.mount('#card-element');
-    stripeInitialized = true;
-  } catch(e){ console.log('Stripe error:', e) }
-}
-
-// Process payment via Netlify Function
-async function processPayment(){
-  // Buscar el botón visible (ES o EN)
-  const btnEs = document.getElementById('pay-btn-es');
-  const btnEn = document.getElementById('pay-btn-en');
-  const activeBtn = (btnEs && btnEs.offsetParent !== null) ? btnEs : (btnEn || btnEs);
-  if (activeBtn) { activeBtn.disabled=true; activeBtn.textContent='Procesando...'; }
-  document.getElementById('card-errors').textContent='';
-
-  const ci=document.getElementById('r-checkin').value;
-  const co=document.getElementById('r-checkout').value;
-  const g=document.getElementById('r-guests').value;
-  const name=(document.getElementById('r-fname').value+' '+document.getElementById('r-lname').value).trim();
-
-  // Leer importe: primero p-total-2 (visible en step 3), luego p-total (step 1)
-  const rawTotal2 = (document.getElementById('p-total-2').textContent || '').replace(/[^0-9]/g,'');
-  const rawTotal1 = (document.getElementById('p-total').textContent || '').replace(/[^0-9]/g,'');
-  const amount = parseInt(rawTotal2 || rawTotal1) || 0;
-
-  console.log('💰 Importe a cobrar:', amount, '€ →', amount*100, 'céntimos');
-
-  if(!stripe||!cardElement){
-    // Sin Stripe → WhatsApp fallback
-    console.warn('⚠️ Stripe no inicializado, redirigiendo a WhatsApp');
-    const msg=`Hola, quiero reservar el apartamento. Nombre: ${name}. Fechas: ${ci} al ${co}. Huéspedes: ${g}. Total: ${amount}€`;
-    window.open(`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(msg)}`,'_blank');
-    if (activeBtn) { activeBtn.disabled=false; activeBtn.textContent='💳 Pagar y confirmar reserva'; }
-    return;
-  }
-
-  if(!amount || amount < 10){
-    document.getElementById('card-errors').textContent = '❌ Error: importe no calculado. Vuelve al paso 1 y selecciona fechas.';
-    if (activeBtn) { activeBtn.disabled=false; activeBtn.textContent='💳 Pagar y confirmar reserva'; }
-    return;
-  }
-
-  try{
-    console.log('📡 Llamando a Netlify function con amount:', amount);
-    // 1. Crear PaymentIntent en Netlify Function
-    const res = await fetch('/.netlify/functions/create-payment-intent', {
-      method: 'POST',
-      headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({ amount, checkin:ci, checkout:co, guests:g, name })
-    });
-
-    if(!res.ok){
-      const errText = await res.text();
-      throw new Error(`Error del servidor (${res.status}): ${errText}`);
-    }
-
-    const responseData = await res.json();
-    console.log('📡 Respuesta Netlify:', responseData);
-    const {clientSecret, error} = responseData;
-    if(error) throw new Error(error);
-
-    // 2. Confirmar pago con Stripe
-    const {error: stripeError} = await stripe.confirmCardPayment(clientSecret, {
-      payment_method: {
-        card: cardElement,
-        billing_details: {
-          name,
-          email: document.getElementById('r-email').value
-        }
-      }
-    });
-
-    if(stripeError){
-      throw new Error(stripeError.message);
-    }
-
-    // 3. Pago OK → bloquear fechas en Firebase, enviar email y mostrar confirmación
-    goStep(4);
-
-    // Rellenar resumen en step 4
-    try {
-      const isEN = document.body.classList.contains('en');
-      const summaryBox = document.getElementById('res-summary-box');
-      if (summaryBox) {
-        summaryBox.innerHTML = isEN
-          ? `<strong style="color:var(--ink)">Name:</strong> ${name}<br>
-             <strong style="color:var(--ink)">Check-in:</strong> ${ci}<br>
-             <strong style="color:var(--ink)">Check-out:</strong> ${co}<br>
-             <strong style="color:var(--ink)">Guests:</strong> ${g}<br>
-             <strong style="color:var(--gold)">Total paid:</strong> <strong style="color:var(--gold)">${amount}€</strong>`
-          : `<strong style="color:var(--ink)">Nombre:</strong> ${name}<br>
-             <strong style="color:var(--ink)">Entrada:</strong> ${ci}<br>
-             <strong style="color:var(--ink)">Salida:</strong> ${co}<br>
-             <strong style="color:var(--ink)">Huéspedes:</strong> ${g}<br>
-             <strong style="color:var(--gold)">Total pagado:</strong> <strong style="color:var(--gold)">${amount}€</strong>`;
-      }
-    } catch(e) {}
-
-    // Bloquear días en Firebase
-    try {
-      const data = window.fbAdminData || JSON.parse(localStorage.getItem('vg_admin_data') || '{}');
-      const currentBlocked = data.blocked || [];
-
-      // Generar todos los días entre ci y co (sin incluir checkout)
-      const newDays = [];
-      const start = new Date(ci);
-      const end = new Date(co);
-      for (let d = new Date(start); d < end; d.setDate(d.getDate() + 1)) {
-        const dateStr = d.getFullYear() + '-' +
-          String(d.getMonth()+1).padStart(2,'0') + '-' +
-          String(d.getDate()).padStart(2,'0');
-        if (!currentBlocked.includes(dateStr)) newDays.push(dateStr);
-      }
-
-      const updatedBlocked = [...new Set([...currentBlocked, ...newDays])];
-      await firebase.database().ref('vegagranada/admin/blocked').set(updatedBlocked);
-
-      // Guardar también la reserva con sus datos
-      const reservaKey = `${ci}_${name.replace(/\s+/g,'_')}`;
-      await firebase.database().ref('vegagranada/admin/reservas/' + reservaKey).set({
-        nombre: name,
-        email: document.getElementById('r-email').value,
-        telefono: document.getElementById('r-phone').value,
-        checkin: ci,
-        checkout: co,
-        huespedes: g,
-        importe: amount,
-        metodo: 'tarjeta',
-        fecha_reserva: new Date().toISOString()
-      });
-
-      console.log('✅ Fechas bloqueadas en Firebase:', newDays);
-    } catch(fbErr) {
-      console.log('Firebase block error (no crítico):', fbErr);
-    }
-
-    try {
-      await emailjs.send('service_tyxjmnn', 'template_ay7jeim', {
-        name: name,
-        email: document.getElementById('r-email').value,
-        phone: document.getElementById('r-phone').value,
-        checkin: ci,
-        checkout: co,
-        guests: g,
-        amount: amount
-      });
-      console.log('✅ Email enviado');
-    } catch(emailErr) {
-      console.log('Email error (no crítico):', emailErr);
-    }
-
-  } catch(e){
-    console.error('❌ Error en processPayment:', e);
-    document.getElementById('card-errors').textContent = '❌ ' + e.message;
-    if (activeBtn) { activeBtn.disabled=false; activeBtn.textContent='💳 Pagar y confirmar reserva'; }
-  }
-}
-
 // Swipe support for gallery
 let touchStartX = 0;
 document.getElementById('galModal').addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
@@ -2491,8 +2247,8 @@ window.addEventListener('load', initCookieBanner);
     <div class="cookie-text">
       <p class="cookie-title" lc="es">🍪 Usamos cookies</p>
       <p class="cookie-title" lc="en">🍪 We use cookies</p>
-      <p class="cookie-desc" lc="es">Utilizamos cookies propias y de terceros (Google Maps, Google Fonts, Stripe) para mejorar tu experiencia. Puedes aceptarlas o rechazar las no esenciales.</p>
-      <p class="cookie-desc" lc="en">We use our own and third-party cookies (Google Maps, Google Fonts, Stripe) to improve your experience. You can accept or reject non-essential cookies.</p>
+      <p class="cookie-desc" lc="es">Utilizamos cookies propias y de terceros (Google Maps, Google Fonts) para mejorar tu experiencia. Puedes aceptarlas o rechazar las no esenciales.</p>
+      <p class="cookie-desc" lc="en">We use our own and third-party cookies (Google Maps, Google Fonts) to improve your experience. You can accept or reject non-essential cookies.</p>
     </div>
     <div class="cookie-btns">
       <button class="cookie-btn-accept" onclick="acceptCookies()">

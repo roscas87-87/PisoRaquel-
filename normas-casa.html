@@ -8,187 +8,145 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 
-/* ── PANTALLA ── */
 body{
-  background:#2a2a2a;
+  background:#1a1a1a;
   display:flex;flex-direction:column;
   align-items:center;justify-content:flex-start;
-  min-height:100vh;padding:1rem;
+  min-height:100vh;padding:2rem 1rem;
   font-family:'DM Sans',sans-serif
 }
-.screen-ui{
-  display:flex;flex-direction:column;
-  align-items:center;gap:.5rem;margin-bottom:1.5rem
-}
-.screen-note{color:#aaa;font-size:.8rem;text-align:center}
+.screen-ui{display:flex;flex-direction:column;align-items:center;gap:.6rem;margin-bottom:2rem}
+.screen-note{color:#999;font-size:.85rem;text-align:center}
 .print-btn{
   background:#c9a84c;color:#0e0c09;border:none;
-  padding:.75rem 2rem;font-size:.8rem;font-weight:500;
-  letter-spacing:.1em;text-transform:uppercase;
-  cursor:pointer;border-radius:4px;transition:.2s
+  padding:.85rem 2.5rem;font-size:.85rem;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;
+  cursor:pointer;border-radius:4px;
+  box-shadow:0 2px 12px rgba(201,168,76,.3)
 }
 .print-btn:hover{background:#e8c97a}
 
 /* ── POSTER A4 ── */
 .poster{
-  width:210mm;min-height:297mm;
+  width:210mm;height:297mm;
   background:#0e0c09;
-  border:1px solid #c9a84c;
   display:flex;flex-direction:column;
   padding:7mm 9mm 6mm;
   position:relative;overflow:hidden;
-  gap:0
 }
-
-/* Patrón nazarí */
 .poster::before{
   content:'';position:absolute;inset:0;
-  background-image:url("data:image/svg+xml,%3Csvg width='50' height='50' viewBox='0 0 50 50' xmlns='http://www.w3.org/2000/svg'%3E%3Cg stroke='%23c9a84c' stroke-width='0.3' fill='none' opacity='0.09'%3E%3Cpolygon points='25,1 49,25 25,49 1,25'/%3E%3Cpolygon points='25,10 40,25 25,40 10,25'/%3E%3Crect x='15' y='15' width='20' height='20'/%3E%3C/g%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg stroke='%23c9a84c' stroke-width='0.4' fill='none' opacity='0.07'%3E%3Cpolygon points='30,2 58,30 30,58 2,30'/%3E%3Cpolygon points='30,12 48,30 30,48 12,30'/%3E%3Crect x='18' y='18' width='24' height='24'/%3E%3C/g%3E%3C/svg%3E");
   pointer-events:none;z-index:0
 }
+.deco-line{width:55%;height:1px;background:linear-gradient(to right,transparent,#c9a84c,transparent);margin:0 auto}
 
-.deco-line{
-  width:50%;height:1px;
-  background:linear-gradient(to right,transparent,#c9a84c,transparent);
-  margin:1.5mm auto
-}
-
-/* ── HEADER ── */
+/* HEADER */
 .poster-header{
-  position:relative;z-index:1;
-  text-align:center;
-  margin-bottom:3mm;
-  padding-bottom:3mm;
-  border-bottom:1px solid rgba(201,168,76,.25)
+  position:relative;z-index:1;text-align:center;
+  padding-bottom:3.5mm;border-bottom:1px solid rgba(201,168,76,.3);
+  margin-bottom:3.5mm;flex-shrink:0
 }
 .header-logo{
   font-family:'Cormorant Garamond',serif;
-  font-size:8mm;font-weight:600;
-  color:#c9a84c;letter-spacing:.05em;line-height:1
+  font-size:11mm;font-weight:600;
+  color:#c9a84c;letter-spacing:.06em;line-height:1;margin-bottom:1.5mm
 }
-.header-sub{
-  font-size:2.6mm;letter-spacing:.18em;
-  text-transform:uppercase;color:#7a6e5e;
-  margin-top:.7mm;margin-bottom:1.5mm
-}
-.header-tagline{
-  font-family:'Cormorant Garamond',serif;
-  font-size:3.5mm;font-style:italic;
-  color:#e8dcc8;opacity:.8
-}
+.header-sub{font-size:3.2mm;letter-spacing:.2em;text-transform:uppercase;color:#7a6e5e;margin-bottom:1.8mm}
+.header-tagline{font-family:'Cormorant Garamond',serif;font-size:4.2mm;font-style:italic;color:#e8dcc8;opacity:.75}
 
-/* ── COLUMN HEADERS ── */
+/* COLUMN HEADERS */
 .cols-header{
   display:grid;grid-template-columns:1fr 1fr;
-  gap:4mm;margin-bottom:2.5mm;
-  position:relative;z-index:1
+  gap:4mm;margin-bottom:3mm;
+  position:relative;z-index:1;flex-shrink:0
 }
 .col-title{
-  text-align:center;font-size:2.8mm;font-weight:500;
-  letter-spacing:.18em;text-transform:uppercase;
-  padding:1.2mm 0;border-radius:2px
+  text-align:center;font-size:3.8mm;font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;
+  padding:2mm 0;border-radius:2px
 }
-.col-title.es{
-  background:rgba(201,168,76,.15);color:#c9a84c;
-  border:1px solid rgba(201,168,76,.3)
-}
-.col-title.en{
-  background:rgba(232,220,200,.06);color:#e8dcc8;
-  border:1px solid rgba(232,220,200,.15)
-}
+.col-title.es{background:rgba(201,168,76,.15);color:#c9a84c;border:1px solid rgba(201,168,76,.35)}
+.col-title.en{background:rgba(232,220,200,.06);color:#e8dcc8;border:1px solid rgba(232,220,200,.18)}
 
-/* ── RULES GRID ── */
+/* RULES — el bloque más importante, el más grande */
 .rules{
   display:grid;grid-template-columns:1fr 1fr;
-  gap:2mm 3mm;
-  position:relative;z-index:1;flex:1
+  gap:3mm 4mm;
+  position:relative;z-index:1;
+  flex:1;align-content:start
 }
 .rule{
-  display:flex;align-items:flex-start;gap:1.5mm;
-  padding:2mm;
-  background:rgba(201,168,76,.04);
-  border:1px solid rgba(201,168,76,.1);
+  display:flex;align-items:flex-start;gap:2.5mm;
+  padding:3mm 3.5mm;
+  background:rgba(201,168,76,.05);
+  border:1px solid rgba(201,168,76,.14);
   border-radius:2px
 }
-.rule-icon{font-size:4.5mm;flex-shrink:0;line-height:1;margin-top:.2mm}
-.rule-title{font-size:2.9mm;font-weight:500;color:#e8dcc8;line-height:1.2;margin-bottom:.5mm}
+.rule-icon{font-size:6mm;flex-shrink:0;line-height:1;margin-top:.3mm}
+.rule-title{font-size:4mm;font-weight:500;color:#e8dcc8;line-height:1.2;margin-bottom:.7mm}
 .rule-title.es{color:#c9a84c}
-.rule-desc{font-size:2.3mm;color:#7a6e5e;line-height:1.45}
+.rule-desc{font-size:3.2mm;color:#7a6e5e;line-height:1.55}
 
-/* ── DIVIDER ── */
+/* DIVIDER */
 .divider{
   height:1px;
-  background:linear-gradient(to right,transparent,rgba(201,168,76,.3),transparent);
-  margin:2.5mm 0;
-  position:relative;z-index:1
+  background:linear-gradient(to right,transparent,rgba(201,168,76,.35),transparent);
+  margin:3mm 0;position:relative;z-index:1;flex-shrink:0
 }
 
-/* ── BOTTOM INFO ── */
+/* BOTTOM INFO — más compacto para dar espacio a las normas */
 .bottom-grid{
   display:grid;grid-template-columns:1fr 1fr 1fr;
-  gap:2.5mm;
-  position:relative;z-index:1;
-  margin-top:1mm
+  gap:2.5mm;position:relative;z-index:1;flex-shrink:0
 }
 .info-card{
   background:rgba(201,168,76,.06);
-  border:1px solid rgba(201,168,76,.15);
+  border:1px solid rgba(201,168,76,.18);
   border-radius:2px;padding:2mm;text-align:center
 }
-.info-icon{font-size:4.5mm;margin-bottom:.7mm}
-.info-title{
-  font-size:2.4mm;font-weight:500;
-  letter-spacing:.1em;text-transform:uppercase;
-  color:#c9a84c;margin-bottom:1mm
-}
-.info-val{
-  font-size:2.8mm;color:#e8dcc8;
-  line-height:1.5;font-family:'Cormorant Garamond',serif
-}
-.info-sub{font-size:2mm;color:#7a6e5e;margin-top:.4mm;line-height:1.3}
+.info-icon{font-size:4.5mm;margin-bottom:.7mm;display:block}
+.info-title{font-size:2.5mm;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#c9a84c;margin-bottom:.8mm}
+.info-val{font-size:2.8mm;color:#e8dcc8;line-height:1.5;font-family:'Cormorant Garamond',serif;font-weight:600}
+.info-sub{font-size:2mm;color:#7a6e5e;margin-top:.4mm;line-height:1.35}
 
-/* ── FOOTER ── */
+/* FOOTER */
 .poster-footer{
-  position:relative;z-index:1;
-  text-align:center;
+  position:relative;z-index:1;text-align:center;
   margin-top:2.5mm;padding-top:2.5mm;
-  border-top:1px solid rgba(201,168,76,.2)
+  border-top:1px solid rgba(201,168,76,.22);flex-shrink:0
 }
-.footer-thanks-es{
-  font-family:'Cormorant Garamond',serif;
-  font-size:4mm;color:#e8dcc8;margin-bottom:.6mm
-}
-.footer-thanks-en{
-  font-family:'Cormorant Garamond',serif;
-  font-size:3mm;font-style:italic;
-  color:#7a6e5e;margin-bottom:1.5mm
-}
-.footer-contact{font-size:2.5mm;color:#7a6e5e}
+.footer-thanks-es{font-family:'Cormorant Garamond',serif;font-size:4.2mm;color:#e8dcc8;margin-bottom:.5mm}
+.footer-thanks-en{font-family:'Cormorant Garamond',serif;font-size:3.2mm;font-style:italic;color:#7a6e5e;margin-bottom:1.2mm}
+.footer-contact{font-size:2.6mm;color:#7a6e5e}
 .footer-contact span{color:#c9a84c;font-weight:500}
 
-/* ── PRINT ── */
+/* SCREEN PREVIEW */
 @media screen{
   .poster{
-    transform:scale(0.33);
+    transform:scale(0.55);
     transform-origin:top center;
-    margin-bottom:-198mm
+    margin-bottom:-132mm;
+    box-shadow:0 8px 40px rgba(0,0,0,.7);
+    border:1px solid #c9a84c
   }
 }
+
+/* PRINT */
 @media print{
-  body{
+  html,body{
+    width:210mm;height:297mm;
     background:#0e0c09!important;
-    padding:0;margin:0;display:block;
+    padding:0;margin:0;
     -webkit-print-color-adjust:exact;
     print-color-adjust:exact
   }
   .screen-ui{display:none!important}
   .poster{
     width:210mm;height:297mm;
-    max-height:297mm;overflow:hidden;
-    margin:0;
-    border:.5pt solid #c9a84c;
-    page-break-after:avoid;
-    transform:none!important;
+    margin:0;padding:7mm 9mm 6mm;
+    border:none;transform:none!important;
+    box-shadow:none;page-break-after:avoid;
     -webkit-print-color-adjust:exact;
     print-color-adjust:exact
   }
@@ -198,30 +156,26 @@ body{
 <body>
 
 <div class="screen-ui">
-  <p class="screen-note">Imprime en A4 y coloca en el portadocumentos del apartamento</p>
-  <button class="print-btn" onclick="window.print()">🖨️ Imprimir normas</button>
+  <p class="screen-note">Vista previa al 55% — imprime en A4 y activa "Gráficos de fondo"</p>
+  <button class="print-btn" onclick="window.print()">🖨️ &nbsp;Imprimir normas A4</button>
 </div>
 
 <div class="poster">
 
-  <!-- HEADER -->
   <div class="poster-header">
     <div class="header-logo">VegaGranada</div>
     <div class="header-sub">Apartamento Turístico · Churriana de la Vega · Granada</div>
-    <div class="deco-line"></div>
-    <div class="header-tagline">Gracias por cuidar nuestro hogar · Thank you for taking care of our home</div>
+    <div class="deco-line" style="margin-bottom:1.8mm"></div>
+    <div class="header-tagline">Gracias por cuidar nuestro hogar &nbsp;·&nbsp; Thank you for taking care of our home</div>
   </div>
 
-  <!-- COLUMN TITLES -->
   <div class="cols-header">
-    <div class="col-title es">🇪🇸 Normas de la casa</div>
-    <div class="col-title en">🇬🇧 House Rules</div>
+    <div class="col-title es">🇪🇸 &nbsp;Normas de la casa</div>
+    <div class="col-title en">🇬🇧 &nbsp;House Rules</div>
   </div>
 
-  <!-- RULES -->
   <div class="rules">
 
-    <!-- 1 -->
     <div class="rule">
       <div class="rule-icon">🚫</div>
       <div>
@@ -233,11 +187,10 @@ body{
       <div class="rule-icon">🚫</div>
       <div>
         <div class="rule-title">1. No parties</div>
-        <div class="rule-desc">Parties and events are not allowed. Quiet hours from midnight to 9:00 AM. Non-compliance may result in loss of the deposit.</div>
+        <div class="rule-desc">Parties and events are not allowed. Quiet hours midnight–9:00 AM. Non-compliance may result in loss of the deposit.</div>
       </div>
     </div>
 
-    <!-- 2 -->
     <div class="rule">
       <div class="rule-icon">🚬</div>
       <div>
@@ -253,7 +206,6 @@ body{
       </div>
     </div>
 
-    <!-- 3 -->
     <div class="rule">
       <div class="rule-icon">🔇</div>
       <div>
@@ -269,7 +221,6 @@ body{
       </div>
     </div>
 
-    <!-- 4 -->
     <div class="rule">
       <div class="rule-icon">👥</div>
       <div>
@@ -285,23 +236,21 @@ body{
       </div>
     </div>
 
-    <!-- 5 -->
     <div class="rule">
       <div class="rule-icon">🧹</div>
       <div>
         <div class="rule-title es">5. Deja el alojamiento en orden</div>
-        <div class="rule-desc">Deja el piso limpio y ordenado al salir. Recoge la basura, lava los platos y deja todo en su lugar.</div>
+        <div class="rule-desc">Deja el piso limpio al salir. Recoge la basura, lava los platos y deja todo en su lugar.</div>
       </div>
     </div>
     <div class="rule">
       <div class="rule-icon">🧹</div>
       <div>
         <div class="rule-title">5. Leave the property tidy</div>
-        <div class="rule-desc">Please leave the flat clean and tidy. Take out the rubbish, wash the dishes and leave everything in its place.</div>
+        <div class="rule-desc">Leave the flat clean. Take out the rubbish, wash the dishes and leave everything in its place.</div>
       </div>
     </div>
 
-    <!-- 6 -->
     <div class="rule">
       <div class="rule-icon">🔑</div>
       <div>
@@ -317,7 +266,6 @@ body{
       </div>
     </div>
 
-    <!-- 7 -->
     <div class="rule">
       <div class="rule-icon">🐾</div>
       <div>
@@ -329,63 +277,59 @@ body{
       <div class="rule-icon">🐾</div>
       <div>
         <div class="rule-title">7. Pets</div>
-        <div class="rule-desc">Pets are not allowed. Please check with the host before arrival if you have a special case.</div>
+        <div class="rule-desc">Pets are not allowed. Please check with the host before your arrival if you have a special case.</div>
       </div>
     </div>
 
-    <!-- 8 -->
     <div class="rule">
       <div class="rule-icon">♻️</div>
       <div>
         <div class="rule-title es">8. Reciclaje</div>
-        <div class="rule-desc">Por favor, separa los residuos: contenedor amarillo (plásticos), azul (papel), verde (vidrio), gris (resto).</div>
+        <div class="rule-desc">Separa: amarillo (plásticos), azul (papel), verde (vidrio), gris (resto).</div>
       </div>
     </div>
     <div class="rule">
       <div class="rule-icon">♻️</div>
       <div>
         <div class="rule-title">8. Recycling</div>
-        <div class="rule-desc">Please separate waste: yellow bin (plastics), blue (paper), green (glass), grey (general waste).</div>
+        <div class="rule-desc">Separate: yellow (plastics), blue (paper), green (glass), grey (general waste).</div>
       </div>
     </div>
 
-  </div><!-- /rules -->
+  </div>
 
   <div class="divider"></div>
 
-  <!-- BOTTOM INFO — datos actualizados del index.html -->
   <div class="bottom-grid">
     <div class="info-card">
-      <div class="info-icon">📶</div>
+      <span class="info-icon">📶</span>
       <div class="info-title">WiFi</div>
       <div class="info-val">Livebox6-F309</div>
       <div class="info-sub">Contraseña · Password<br><strong style="color:#e8dcc8">nP9xeH5nD7tX</strong></div>
     </div>
     <div class="info-card">
-      <div class="info-icon">🛡️</div>
+      <span class="info-icon">🛡️</span>
       <div class="info-title">Fianza · Deposit</div>
       <div class="info-val">100 €</div>
-      <div class="info-sub">Bizum o en mano al check-in<br>Bizum or in person at check-in<br><strong style="color:#e8dcc8">Se devuelve en 7 días · Returned in 7 days</strong></div>
+      <div class="info-sub">Bizum o en mano · Bizum or cash<br><strong style="color:#c9a84c">Se devuelve en 7 días</strong></div>
     </div>
     <div class="info-card">
-      <div class="info-icon">🕐</div>
+      <span class="info-icon">🕐</span>
       <div class="info-title">Horarios · Schedule</div>
-      <div class="info-val">Check-in 16:00h<br>Check-out 11:00h</div>
-      <div class="info-sub">Check-in tardío disponible<br>Late check-in available</div>
+      <div class="info-val">Check-in 16:30–22:00h<br>Check-out 8:00–11:00h</div>
+      <div class="info-sub">Check-in tardío bajo petición<br>Late check-in on request</div>
     </div>
   </div>
 
-  <!-- FOOTER -->
   <div class="poster-footer">
-    <div class="deco-line"></div>
+    <div class="deco-line" style="margin-bottom:1.8mm"></div>
     <div class="footer-thanks-es">¡Disfruta tu estancia y gracias por alojarte con nosotros!</div>
     <div class="footer-thanks-en">Enjoy your stay and thank you for choosing us!</div>
     <div class="footer-contact">
-      💬 WhatsApp <span>+34 674 07 14 43</span> · 🌐 <span>pisovegagranada.es</span>
+      💬 WhatsApp <span>+34 674 07 14 43</span> &nbsp;·&nbsp; 🌐 <span>pisovegagranada.es</span>
     </div>
   </div>
 
 </div>
-
 </body>
 </html>
