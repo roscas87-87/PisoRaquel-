@@ -1370,31 +1370,16 @@ async function syncIcal() {
   status.style.color = 'var(--stone)';
   status.textContent = 'Conectando con los calendarios...';
 
-  // Try multiple proxies in order
+  // Descarga a través de nuestra función de Netlify (sin proxies externos: las URLs iCal son privadas)
   async function fetchWithProxy(url) {
-    const proxies = [
-      `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
-      `https://corsproxy.io/?${encodeURIComponent(url)}`,
-      `https://thingproxy.freeboard.io/fetch/${url}`,
-      `https://proxy.cors.sh/${url}`,
-    ];
-    for (const proxyUrl of proxies) {
-      try {
-        const res = await fetch(proxyUrl, {
-          signal: AbortSignal.timeout(10000),
-          headers: {
-            'Accept': 'text/calendar,*/*',
-            'x-requested-with': 'XMLHttpRequest'
-          }
-        });
-        if (res.ok) {
-          const text = await res.text();
-          if (text.includes('VCALENDAR') || text.includes('BEGIN:')) return text;
-        }
-        console.log('Proxy failed:', proxyUrl, res.status);
-      } catch(e) { console.log('Proxy error:', proxyUrl, e.message); }
-    }
-    throw new Error('Todos los proxies fallaron — las URLs pueden haber caducado');
+    const res = await fetch('/.netlify/functions/ical-proxy', {
+      method: 'POST',
+      body: JSON.stringify({ url }),
+      signal: AbortSignal.timeout(20000)
+    });
+    const text = await res.text();
+    if (!res.ok) throw new Error(text.slice(0, 200) || ('HTTP ' + res.status));
+    return text;
   }
   let icalDates = [];
   let log = [];
@@ -1406,8 +1391,9 @@ async function syncIcal() {
       log.push(`✅ ${name}: ${dates.length} fechas importadas`);
       return dates;
     } catch(e) {
-      log.push(`❌ ${name}: Error al conectar (${e.message})`);
-      return [];
+      log.push(`❌ ${name}: ${e.message}`);
+      window.vgLog && vgLog('sync', `Sincronización manual: no se pudo leer ${name}: ${e.message}`);
+      return null; // null = fallo
     }
   }
 
@@ -1438,13 +1424,21 @@ async function syncIcal() {
     );
   }
 
-  if (airbnbUrl) {
-    const d = await fetchIcal(airbnbUrl, 'Airbnb');
-    icalDates = icalDates.concat(d);
+  let fallo = false;
+  for (const [url, name] of [[airbnbUrl, 'Airbnb'], [bookingUrl, 'Booking']]) {
+    if (!url) continue;
+    const d = await fetchIcal(url, name);
+    if (d === null) fallo = true; else icalDates = icalDates.concat(d);
   }
-  if (bookingUrl) {
-    const d = await fetchIcal(bookingUrl, 'Booking');
-    icalDates = icalDates.concat(d);
+
+  // Si alguna plataforma falla NO guardamos nada: se mantienen las fechas anteriores
+  if (fallo) {
+    log.push('⚠️ No se ha guardado nada: se mantienen las fechas ocupadas anteriores para evitar dobles reservas.');
+    status.innerHTML = log.map(esc).join('<br>');
+    status.style.color = '#ff9a9a';
+    btn.disabled = false;
+    btn.textContent = '🔄 Sincronizar Airbnb + Booking';
+    return;
   }
 
   // Deduplicate
