@@ -580,6 +580,26 @@ body.en [lc="en"]{display:revert}
   img{transition:transform .6s ease}
   .gal-section img:hover{transform:scale(1.04)}
 }
+
+/* Logo: destello dorado */
+.nav-logo{position:relative;overflow:hidden}
+.nav-logo::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(232,201,106,.45),transparent);transform:skewX(-20deg);pointer-events:none}
+/* Insignia "como en casa" */
+.hn-home{display:flex;align-items:center;gap:10px;justify-content:center;margin:14px 0 4px;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:1.05rem;letter-spacing:.06em}
+.hn-home svg{width:34px;height:34px;overflow:visible}
+.hn-home .win{fill:#e8c96a}
+.hn-home .steam{stroke:#e8c96a;fill:none;stroke-linecap:round;opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .nav-logo::after{animation:glint 6s ease-in-out 1.5s infinite}
+  @keyframes glint{0%,70%{left:-60%}100%{left:130%}}
+  .nav-logo-img{animation:logoIn 1.2s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes logoIn{from{opacity:0;transform:translateY(-8px) scale(.96)}to{opacity:1;transform:none}}
+  .hn-home .win{animation:glow 3.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+  @keyframes glow{0%,100%{opacity:.55;filter:drop-shadow(0 0 1px #e8c96a)}50%{opacity:1;filter:drop-shadow(0 0 5px #e8c96a)}}
+  .hn-home .steam{animation:steam 3s ease-in-out infinite}
+  .hn-home .steam.s2{animation-delay:1.2s}
+  @keyframes steam{0%{opacity:0;transform:translateY(4px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-8px)}}
+}
 </style>
 
   <!-- Firebase Realtime Database -->
@@ -736,6 +756,10 @@ body.en [lc="en"]{display:revert}
     <p class="hn-sub" lc="es">Apartamento turístico · Tierra de la Alhambra</p>
     <p class="hn-sub" lc="en">Holiday apartment · Land of the Alhambra</p>
     <div class="hn-score">9,8 Booking &nbsp;·&nbsp; 4,95★ Airbnb &nbsp;·&nbsp; 🏅 <span lc="es">Superanfitrión</span><span lc="en">Superhost</span></div>
+    <div class="hn-home" aria-hidden="true">
+      <svg viewBox="0 0 40 40"><path d="M5 20 20 7l15 13v15H5z" fill="none" stroke="#c9a84c" stroke-width="1.8" stroke-linejoin="round"/><rect class="win" x="15" y="23" width="10" height="8" rx="1"/><path class="steam" d="M17 4q-2-3 0-5" stroke-width="1.5"/><path class="steam s2" d="M23 4q-2-3 0-5" stroke-width="1.5"/></svg>
+      <span lc="es">Siéntete como en casa</span><span lc="en">Feel at home</span>
+    </div>
     <div class="hn-btns">
       <button onclick="openResModal()" class="btn-primary" lc="es">✦ Reservar ahora</button>
       <button onclick="openResModal()" class="btn-primary" lc="en">✦ Book now</button>
