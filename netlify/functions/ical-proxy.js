@@ -4,7 +4,11 @@
 const ALLOWED = /^([a-z0-9-]+\.)*(airbnb\.(com|es|fr|de|it|pt|ie|nl|be|ch|at|ca|co\.uk|com\.mx|com\.ar|com\.au)|booking\.com)$/i;
 
 exports.handler = async (event) => {
-  const headers = { 'Cache-Control': 'no-store', 'Content-Type': 'text/plain; charset=utf-8' };
+  const origin = (event.headers && (event.headers.origin || event.headers.Origin)) || '';
+  const okOrigin = /^https:\/\/(www\.)?pisovegagranada\.es$/.test(origin) ? origin : 'https://pisovegagranada.es';
+  const headers = { 'Cache-Control': 'no-store', 'Content-Type': 'text/plain; charset=utf-8',
+    'Access-Control-Allow-Origin': okOrigin, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Vary': 'Origin' };
+  if (event.httpMethod === 'OPTIONS') return { statusCode: 204, headers, body: '' };
   try {
     if (event.httpMethod !== 'POST') return { statusCode: 405, headers, body: 'Usa POST' };
     let url;
