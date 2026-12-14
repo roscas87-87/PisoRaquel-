@@ -1,7 +1,7 @@
 // netlify/functions/ical-proxy.js
 // Descarga un calendario iCal de Airbnb o Booking desde el servidor (sin CORS ni proxies externos).
 // Solo acepta dominios de Airbnb y Booking para no ser un proxy abierto.
-const ALLOWED = /(^|\.)airbnb\.[a-z.]+$|(^|\.)booking\.com$/i;
+const ALLOWED = /^([a-z0-9-]+\.)*(airbnb\.(com|es|fr|de|it|pt|ie|nl|be|ch|at|ca|co\.uk|com\.mx|com\.ar|com\.au)|booking\.com)$/i;
 
 exports.handler = async (event) => {
   const headers = { 'Cache-Control': 'no-store', 'Content-Type': 'text/plain; charset=utf-8' };
