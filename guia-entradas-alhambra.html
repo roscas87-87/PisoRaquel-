@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<script>
+/* Registro de errores → Firebase (vegagranada/logs). Máx. 5 por visita, sin repetir. */
+(function(){var n=0,seen={},U='https://pisovegagranada-78a89-default-rtdb.firebaseio.com/vegagranada/logs.json';
+window.vgLog=function(src,msg){try{msg=String(msg&&msg.message||msg||'').slice(0,480);if(!msg||/^Script error\.?$/.test(msg))return;var k=src+'|'+msg;if(seen[k]||n>=5)return;seen[k]=1;n++;
+fetch(U,{method:'POST',keepalive:true,body:JSON.stringify({t:Date.now(),src:String(src).slice(0,40),msg:msg,page:(location.pathname+location.hash).slice(0,120),ua:navigator.userAgent.slice(0,200)})}).catch(function(){})}catch(e){}};
+window.addEventListener('error',function(e){var t=e.target;if(t&&t!==window&&(t.src||t.href)){var u=String(t.src||t.href).split('?')[0].split('#')[0];if(!u||u===location.href.split('?')[0].split('#')[0]||u===location.origin+'/')return;vgLog('recurso','No carga: '+u);return}var f=e.filename||'';if(/extension:\/\//.test(f))return;vgLog('js',(e.message||'Error')+' @'+f.split('/').pop()+':'+(e.lineno||''))},true);
+window.addEventListener('unhandledrejection',function(e){var r=e.reason;vgLog('promesa',r&&(r.message||r))});})();
+</script>
+<title>Entradas para la Alhambra 2026-2027: precios, cómo comprar y qué hacer si se agotan</title>
+<meta name="description" content="Guía práctica de las entradas de la Alhambra: qué incluye la entrada general, precios, horarios, niños gratis, visita nocturna y alternativas si están agotadas. Con consejos para llegar desde Churriana.">
+<link rel="canonical" href="https://pisovegagranada.es/guia-entradas-alhambra.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://pisovegagranada.es/guia-entradas-alhambra.html">
+<meta property="og:title" content="Entradas para la Alhambra 2026-2027: precios, cómo comprar y qué hacer si se agotan">
+<meta property="og:description" content="Guía práctica de las entradas de la Alhambra: qué incluye la entrada general, precios, horarios, niños gratis, visita nocturna y alternativas si están agotadas. Con consejos para llegar desde Churriana.">
+<meta property="og:image" content="https://pisovegagranada.es/img/Alhambra.webp">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.webp">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://pisovegagranada.es/guia-entradas-alhambra.html#article",
+   "headline": "Entradas para la Alhambra",
+   "description": "Guía práctica de las entradas de la Alhambra: qué incluye la entrada general, precios, horarios, niños gratis, visita nocturna y alternativas si están agotadas. Con consejos para llegar desde Churriana.",
+   "image": "https://pisovegagranada.es/img/Alhambra.webp",
+   "datePublished": "2026-12-15",
+   "dateModified": "2026-12-15",
+   "inLanguage": "es-ES",
+   "author": {
+    "@type": "Organization",
+    "name": "Vega Granada",
+    "url": "https://pisovegagranada.es/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Vega Granada",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://pisovegagranada.es/img/logo.webp"
+    }
+   },
+   "mainEntityOfPage": "https://pisovegagranada.es/guia-entradas-alhambra.html",
+   "about": {
+    "@id": "https://pisovegagranada.es/#lodging"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Vega Granada",
+     "item": "https://pisovegagranada.es/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guía de Granada",
+     "item": "https://pisovegagranada.es/granada.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Entradas para la Alhambra",
+     "item": "https://pisovegagranada.es/guia-entradas-alhambra.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "¿Dónde se compran las entradas oficiales?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "En la web oficial del Patronato de la Alhambra (tickets.alhambra-patronato.es) o en las taquillas. Desconfía de webs que se parecen a la oficial y cobran mucho más."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Los niños pagan?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Los menores de 12 años entran gratis, pero hay que añadirlos a la reserva. De 12 a 15 años tienen precio reducido."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Qué pasa si llego tarde a los Palacios Nazaríes?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Tu entrada indica una hora exacta para los Palacios Nazaríes. Llega con margen: el resto del recinto lo puedes ver antes o después, pero esa hora hay que respetarla."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Se puede devolver o cambiar la entrada?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. La web oficial indica que no se admiten devoluciones ni cambios, así que revisa bien fecha y hora antes de pagar."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cuánto se tarda desde el apartamento?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Unos 20 minutos en coche hasta el aparcamiento de la Alhambra, por la A-395 y la Ronda Sur, sin cruzar el centro."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--cream:#0e0c09;--white:#161209;--warm:#1e1810;--gold:#c9a84c;--gold-lt:#e8c97a;--gold-dk:#a07830;--ink:#e8dcc8;--bark:#c8bfb0;--stone:#7a6e5e;--mist:#4a3f32}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+
+/* NAV — same as index */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;background:rgba(14,12,9,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,168,76,.18)}
+.nav-inner{max-width:1400px;margin:0 auto;padding:0 3rem;height:68px;display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.nav-logo{text-decoration:none;line-height:1.15}
+.nav-logo-main{display:block;font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;color:var(--ink);letter-spacing:.05em}
+.nav-logo-sub{display:block;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--stone)}
+.nav-links{display:flex;align-items:center;gap:2.5rem;list-style:none}
+.nav-links a{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--bark);text-decoration:none;opacity:.7;transition:.2s}
+.nav-links a:hover,.nav-links a.active{opacity:1;color:var(--gold)}
+.nav-book{background:var(--gold)!important;color:white!important;opacity:1!important;padding:.48rem 1.2rem;border-radius:2px}
+.nav-book:hover{background:var(--gold-dk)!important}
+.nav-right{display:flex;align-items:center;gap:1.5rem}
+.lang-toggle{display:flex;align-items:center;gap:.3rem}
+.lang-btn{background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.68rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);padding:.25rem .45rem;border-radius:2px;transition:.2s}
+.lang-btn.active{color:var(--gold);background:rgba(184,145,58,.12)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.5rem;background:none;border:none}
+.hamburger span{display:block;width:22px;height:2px;background:var(--bark);transition:.3s;transform-origin:center}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;top:68px;left:0;right:0;bottom:0;background:#0e0c09;z-index:299;flex-direction:column;padding:2.5rem 2rem;gap:2rem;overflow-y:auto}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(184,145,58,.15);padding-bottom:1rem}
+.mobile-menu a:hover{color:var(--gold)}
+.mobile-menu .m-book{background:var(--gold);color:white;padding:1rem 2rem;text-align:center;font-size:1rem;font-family:'DM Sans',sans-serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-top:.5rem}
+
+/* HERO */
+.guide-hero{padding-top:68px;background:var(--ink);position:relative;overflow:hidden;min-height:440px;display:flex;align-items:center}
+.gh-bg{position:absolute;inset:0;background:url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Alhambra_palace.jpg/1280px-Alhambra_palace.jpg') center/cover no-repeat;opacity:.22;filter:sepia(.3)}
+.gh-pattern{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='50' height='50' viewBox='0 0 50 50' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolygon points='25,2 48,25 25,48 2,25' stroke='%23b8913a' stroke-width='.4' fill='none' opacity='.15'/%3E%3C/svg%3E");opacity:1}
+.gh-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(28,23,16,.6),rgba(28,23,16,.8))}
+.gh-content{position:relative;z-index:2;max-width:1400px;margin:0 auto;padding:5rem 6rem;width:100%}
+.gh-back{display:inline-flex;align-items:center;gap:.5rem;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-lt);text-decoration:none;margin-bottom:2rem;opacity:.8;transition:.2s}
+.gh-back:hover{opacity:1}
+.gh-tag{font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;display:flex;align-items:center;gap:.7rem}
+.gh-tag::before{content:'';width:24px;height:1px;background:var(--gold)}
+.gh-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,6vw,5rem);font-weight:300;color:white;line-height:1;margin-bottom:.8rem}
+.gh-title em{font-style:italic;color:var(--gold)}
+.gh-sub{font-size:.9rem;color:rgba(250,246,239,.6);max-width:540px;line-height:1.7}
+
+/* INTRO STRIP */
+.intro-strip{background:var(--gold);color:#0e0c09;padding:1.2rem 4rem;display:flex;align-items:center;justify-content:center;gap:3rem;flex-wrap:wrap}
+.is-item{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;display:flex;align-items:center;gap:.5rem}
+
+/* LAYOUT */
+.guide-body{max-width:1400px;margin:0 auto;padding:5rem 6rem;display:grid;grid-template-columns:1fr 3fr;gap:4rem;align-items:start;background:#0e0c09}
+.sidebar{position:sticky;top:90px}
+.toc{background:#231d13;border:1px solid rgba(201,168,76,.15);border-radius:2px;padding:1.5rem;margin-bottom:1.5rem}
+.toc-title{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+.toc-title::before{content:'';width:16px;height:1px;background:var(--gold)}
+.toc a{display:block;font-size:.78rem;color:var(--stone);text-decoration:none;padding:.4rem 0;border-bottom:1px solid rgba(184,145,58,.08);transition:.2s}
+.toc a:last-child{border-bottom:none}
+.toc a:hover{color:var(--gold)}
+.back-card{background:var(--gold);padding:1.5rem;border-radius:2px;text-align:center}
+.back-card p{font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.8);margin-bottom:.7rem}
+.back-card a{display:block;background:white;color:var(--gold-dk);text-decoration:none;padding:.7rem 1rem;font-size:.7rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;border-radius:2px;transition:.2s}
+.back-card a:hover{background:var(--ink);color:var(--gold-lt)}
+
+/* CONTENT */
+.guide-content{}
+.g-section{margin-bottom:4.5rem;padding-bottom:4.5rem;border-bottom:1px solid rgba(184,145,58,.12)}
+.g-section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.gs-label{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem;display:flex;align-items:center;gap:.6rem}
+.gs-label::before{content:'';width:18px;height:1px;background:var(--gold)}
+.gs-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:300;color:var(--ink);margin-bottom:1.2rem;line-height:1.1}
+.gs-title em{font-style:italic;color:var(--gold)}
+.gs-intro{font-size:.9rem;color:var(--stone);line-height:1.85;margin-bottom:2rem;max-width:660px}
+.place-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.place-card{background:#231d13;border:1px solid rgba(201,168,76,.1);border-radius:2px;overflow:hidden;transition:.25s}
+.place-card:hover{border-color:rgba(201,168,76,.35);transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.pc-img{height:180px;overflow:hidden;background:var(--warm)}
+.pc-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.place-card:hover .pc-img img{transform:scale(1.05)}
+.pc-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;background:linear-gradient(135deg,var(--warm),var(--cream))}
+.pc-body{padding:1.4rem}
+.pc-cat{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem}
+.pc-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;color:var(--ink);margin-bottom:.5rem}
+.pc-desc{font-size:.78rem;color:var(--stone);line-height:1.65;margin-bottom:.8rem}
+.pc-tip{font-size:.72rem;color:var(--bark);background:rgba(184,145,58,.08);border-left:2px solid var(--gold);padding:.5rem .75rem;margin-top:.5rem}
+.pc-tip strong{color:var(--gold-dk)}
+.pc-link{display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-decoration:none;transition:.2s}
+.pc-link:hover{color:var(--gold-dk)}
+
+/* Food section */
+.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.food-card{background:#231d13;border:1px solid rgba(201,168,76,.1);padding:1.5rem;border-radius:2px;transition:.25s}
+.food-card:hover{border-color:rgba(201,168,76,.35);transform:translateY(-2px)}
+.fc-ico{font-size:1.8rem;margin-bottom:.7rem}
+.fc-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--ink);margin-bottom:.4rem}
+.fc-desc{font-size:.75rem;color:var(--stone);line-height:1.6}
+.fc-tip{font-size:.7rem;color:var(--gold-dk);margin-top:.5rem;font-style:italic}
+
+/* Tips section */
+.tips-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.tip-card{background:#231d13;border:1px solid rgba(201,168,76,.1);padding:1.5rem 1.75rem;border-radius:2px;display:flex;gap:1rem;align-items:flex-start;transition:.2s}
+.tip-card:hover{border-color:rgba(201,168,76,.3)}
+.tip-ico{font-size:1.6rem;flex-shrink:0;margin-top:.1rem}
+.tip-body{}
+.tip-title{font-size:.8rem;font-weight:500;color:var(--ink);margin-bottom:.35rem}
+.tip-desc{font-size:.75rem;color:var(--stone);line-height:1.6}
+
+/* CTA banner */
+.cta-banner{background:#231d13;border:1px solid rgba(201,168,76,.2);color:var(--ink);padding:3.5rem;border-radius:2px;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;margin-top:3rem}
+.cta-text{}
+.cta-kicker{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.cta-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--ink)}
+.cta-title em{font-style:italic;color:var(--gold)}
+.cta-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.cta-btn{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;padding:.82rem 1.8rem;font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;border-radius:2px;transition:.2s}
+.cta-btn-gold{background:var(--gold);color:var(--ink)}
+.cta-btn-gold:hover{background:var(--gold-lt)}
+.cta-btn-outline{background:transparent;color:rgba(250,246,239,.7);border:1px solid rgba(250,246,239,.3)}
+.cta-btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+
+/* Footer */
+footer{background:#161209;border-top:1px solid rgba(201,168,76,.12);color:rgba(232,220,200,.5);padding:2.5rem 6rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem}
+.f-logo{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold-lt)}
+.f-links{display:flex;gap:2rem;flex-wrap:wrap}
+.f-links a{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(250,246,239,.45);text-decoration:none;transition:.2s}
+.f-links a:hover{color:var(--gold-lt)}
+.f-copy{font-size:.65rem;opacity:.4}
+
+
+/* NAVIDAD */
+.xmas{position:relative;background:linear-gradient(160deg,#1d150b,#120e08);border:1px solid rgba(201,168,76,.25);border-radius:2px;padding:2.5rem;overflow:hidden}
+.xmas::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 10%,rgba(232,201,106,.12),transparent 45%);pointer-events:none}
+.xmas-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.xmas-snow i{position:absolute;top:-10px;width:3px;height:3px;border-radius:50%;background:#e8c96a;opacity:.5}
+@media (prefers-reduced-motion:no-preference){.xmas-snow i{animation:fall linear infinite}}
+@keyframes fall{to{transform:translateY(900px)}}
+.xmas-note{font-size:.72rem;color:var(--stone);margin:.4rem 0 1.6rem;font-style:italic}
+.route{list-style:none;counter-reset:st;position:relative;margin:0 0 1.8rem}
+.route::before{content:"";position:absolute;left:17px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--gold),rgba(201,168,76,.15))}
+.route li{position:relative;padding:0 0 1.4rem 3.2rem}
+.route li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:0;width:35px;height:35px;border-radius:50%;background:#0e0c09;border:1px solid var(--gold);color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:1.1rem;display:flex;align-items:center;justify-content:center}
+.st-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--ink);margin-bottom:.2rem}
+.st-where{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem}
+.st-desc{font-size:.78rem;color:var(--stone);line-height:1.65}
+.st-hours{font-size:.72rem;color:var(--bark);margin-top:.35rem}
+.st-map{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-decoration:none;display:inline-block;margin-top:.4rem}
+.st-map:hover{color:var(--gold-lt)}
+.xmas-cta{display:inline-flex;align-items:center;gap:.5rem;background:var(--gold);color:#0e0c09;text-decoration:none;padding:.85rem 1.6rem;font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;border-radius:2px;transition:.2s}
+.xmas-cta:hover{background:var(--gold-lt)}
+.xmas-more{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.xmas-more .food-card{padding:1.2rem}
+@media(max-width:1100px){.xmas{padding:1.6rem}.xmas-more{grid-template-columns:1fr}}
+
+/* Reveal */
+.rv-a{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.rv-a.in{opacity:1;transform:none}
+
+/* Lang */
+[lc="en"]{display:none}
+body.en [lc="es"]{display:none}
+body.en [lc="en"]{display:revert}
+
+/* Responsive */
+@media(max-width:1100px){
+  .nav-links{display:none}.hamburger{display:flex}.nav-inner{padding:0 1.5rem}
+  .gh-content{padding:3.5rem 1.8rem}
+  .guide-body{grid-template-columns:1fr;padding:3rem 1.8rem;gap:2.5rem}
+  .sidebar{position:static}
+  .place-grid,.tips-grid{grid-template-columns:1fr}
+  .food-grid{grid-template-columns:1fr 1fr}
+  .intro-strip{padding:1.2rem 1.8rem;gap:1.5rem}
+  footer{padding:2rem 1.8rem;flex-direction:column;text-align:center}
+  .cta-banner{flex-direction:column}
+}
+@media(max-width:600px){.food-grid{grid-template-columns:1fr}}
+
+/* SEO pages */
+.seo-body{max-width:1000px;margin:0 auto;padding:4.5rem 2rem;background:#0e0c09}
+.seo-body .g-section{margin-bottom:3.5rem;padding-bottom:3.5rem}
+.seo-p{font-size:.92rem;color:var(--bark);line-height:1.9;margin-bottom:1.1rem;max-width:760px}
+.seo-p strong{color:var(--ink);font-weight:500}
+.seo-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1.5rem;margin:1.2rem 0 0}
+.seo-list li{font-size:.85rem;color:var(--bark);line-height:1.6;padding-left:1.6rem;position:relative}
+.seo-list li::before{content:"✦";position:absolute;left:0;color:var(--gold);font-size:.75rem;top:.15rem}
+.seo-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.5rem}
+.seo-photos figure{margin:0;overflow:hidden;border-radius:2px;background:#231d13}
+.seo-photos img{width:100%;height:210px;object-fit:cover;display:block;transition:transform .6s}
+.seo-photos figure:hover img{transform:scale(1.04)}
+.seo-photos figcaption{font-size:.68rem;color:var(--stone);padding:.5rem .7rem;letter-spacing:.04em}
+.dist-table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.85rem}
+.dist-table th,.dist-table td{text-align:left;padding:.75rem .6rem;border-bottom:1px solid rgba(201,168,76,.12);color:var(--bark)}
+.dist-table th{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.dist-table td:first-child{color:var(--ink)}
+.seo-faq details{background:#231d13;border:1px solid rgba(201,168,76,.12);border-radius:2px;margin-bottom:.6rem}
+.seo-faq summary{cursor:pointer;padding:1rem 1.2rem;font-size:.88rem;color:var(--ink);list-style:none}
+.seo-faq summary::-webkit-details-marker{display:none}
+.seo-faq summary::after{content:"+";float:right;color:var(--gold)}
+.seo-faq details[open] summary::after{content:"–"}
+.seo-faq details p{padding:0 1.2rem 1.1rem;font-size:.83rem;color:var(--stone);line-height:1.75}
+.related{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.related a{display:block;background:#231d13;border:1px solid rgba(201,168,76,.12);padding:1.2rem;border-radius:2px;text-decoration:none;transition:.2s}
+.related a:hover{border-color:rgba(201,168,76,.4);transform:translateY(-2px)}
+.related .r-k{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem}
+.related .r-t{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--ink)}
+.score-row{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem}
+.score{background:#231d13;border:1px solid rgba(201,168,76,.15);padding:1rem 1.3rem;border-radius:2px;min-width:150px}
+.score b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:var(--gold);font-weight:400}
+.score span{font-size:.7rem;color:var(--stone);letter-spacing:.06em}
+@media(max-width:800px){.seo-body{padding:3rem 1.2rem}.seo-list{grid-template-columns:1fr}.seo-photos{grid-template-columns:1fr 1fr}.seo-photos img{height:150px}.related{grid-template-columns:1fr}.gh-content{padding:3.5rem 1.4rem}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="img/header.webp" width="288" height="192" onerror="this.onerror=null;this.src='img/header.png'" alt="Vega Granada" style="height:64px;width:auto;max-width:320px;object-fit:contain;display:block">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" lc="es">Inicio</a><a href="index.html" lc="en">Home</a></li>
+      <li><a href="index.html#galeria" lc="es">Galería</a><a href="index.html#galeria" lc="en">Gallery</a></li>
+      <li><a href="index.html#comodidades" lc="es">Comodidades</a><a href="index.html#comodidades" lc="en">Amenities</a></li>
+      <li><a href="granada.html" lc="es">Guía Granada</a><a href="granada.html" lc="en">Granada Guide</a></li>
+      <li><a href="index.html#reservar" class="nav-book" lc="es">Reservar</a><a href="index.html#reservar" class="nav-book" lc="en">Book Now</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLang('es')">ES</button>
+        <span style="color:var(--mist);font-size:.7rem">|</span>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+      </div>
+      <button class="hamburger" id="ham" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="closeMenu()" lc="es">Inicio</a><a href="index.html" onclick="closeMenu()" lc="en">Home</a>
+  <a href="index.html#galeria" onclick="closeMenu()" lc="es">Galería</a><a href="index.html#galeria" onclick="closeMenu()" lc="en">Gallery</a>
+  <a href="granada.html" onclick="closeMenu()" lc="es">Guía de Granada</a><a href="granada.html" onclick="closeMenu()" lc="en">Granada Guide</a>
+  <a href="index.html#reservar" onclick="closeMenu()" class="m-book" lc="es">Reservar ahora</a><a href="index.html#reservar" onclick="closeMenu()" class="m-book" lc="en">Book now</a>
+</div>
+
+<!-- HERO -->
+<div class="guide-hero">
+  <div class="gh-bg" style="background-image:url('img/Alhambra.webp');opacity:.3"></div>
+  <div class="gh-pattern"></div>
+  <div class="gh-overlay"></div>
+  <div class="gh-content">
+    <a href="granada.html" class="gh-back">← <span lc="es">Guía de Granada</span><span lc="en">Granada guide</span></a>
+    <p class="gh-tag"><span lc="es">Actualizado en diciembre de 2026</span><span lc="en">Updated December 2026</span></p>
+    <h1 class="gh-title"><span lc="es">Entradas para la <em>Alhambra</em></span><span lc="en"><em>Alhambra</em> tickets</span></h1>
+    <p class="gh-sub" lc="es">Qué incluye cada entrada, cuánto cuesta, cómo comprarla en la web oficial y qué hacer si están agotadas.</p><p class="gh-sub" lc="en">What each ticket includes, how much it costs, how to buy it officially and what to do if sold out.</p>
+  </div>
+</div>
+<div class="intro-strip"><div class="is-item">🎟️ <span lc="es">Desde 21 €</span><span lc="en">From €21</span></div><div class="is-item">👶 <span lc="es">Gratis menores de 12</span><span lc="en">Free under 12</span></div><div class="is-item">🌙 <span lc="es">Visita nocturna</span><span lc="en">Night visit</span></div><div class="is-item">🚗 <span lc="es">A 20 min del apartamento</span><span lc="en">20 min from the apartment</span></div></div>
+<main class="seo-body">
+    <div class="g-section">
+      <p class="gs-label rv-a" lc="es">Lo esencial</p><p class="gs-label rv-a" lc="en">The essentials</p>
+      <h2 class="gs-title rv-a"><span lc="es">Qué incluye la <em>entrada general</em></span><span lc="en">What the <em>general ticket</em> includes</span></h2>
+      <p class="seo-p rv-a" lc="es">La entrada <strong>Alhambra General</strong> es la que quiere casi todo el mundo: incluye los <strong>Palacios Nazaríes</strong> (Mexuar, Comares, Leones), la <strong>Alcazaba</strong>, el <strong>Partal</strong> y el <strong>Generalife</strong> con sus jardines.</p><p class="seo-p rv-a" lc="en">The <strong>Alhambra General</strong> ticket is the one almost everyone wants: it includes the <strong>Nasrid Palaces</strong> (Mexuar, Comares, Lions), the <strong>Alcazaba</strong>, the <strong>Partal</strong> and the <strong>Generalife</strong> and its gardens.</p><p class="seo-p rv-a" lc="es">Los Palacios Nazaríes tienen <strong>hora fija</strong>, la que aparece en tu entrada. El resto del conjunto se puede recorrer desde las 8:30 hasta el cierre. Lleva tu <strong>documento de identidad original</strong>: lo piden en el acceso.</p><p class="seo-p rv-a" lc="en">The Nasrid Palaces have a <strong>fixed time slot</strong> shown on your ticket. The rest can be visited from 8:30 until closing. Bring your <strong>original ID</strong>: it is checked at the entrance.</p><table class="dist-table rv-a"><thead><tr><th><span lc="es">Entrada</span><span lc="en">Ticket</span></th><th><span lc="es">Precio aprox.</span><span lc="en">Approx. price</span></th></tr></thead><tbody><tr><td><span lc="es">Alhambra General (adulto)</span><span lc="en">Alhambra General (adult)</span></td><td>21 € taquilla · ~22 € online</td></tr><tr><td><span lc="es">Reducida (12–15 años, +65 UE, Carné Joven…)</span><span lc="en">Reduced (ages 12–15, EU 65+, Youth Card…)</span></td><td>~15 €</td></tr><tr><td><span lc="es">Menores de 12 años</span><span lc="en">Under 12s</span></td><td><span lc="es">Gratis</span><span lc="en">Free</span></td></tr><tr><td><span lc="es">Jardines, Generalife y Alcazaba (sin Palacios)</span><span lc="en">Gardens, Generalife & Alcazaba (no Palaces)</span></td><td>12 € · ~13 € online</td></tr><tr><td><span lc="es">Visita nocturna Palacios Nazaríes (vie y sáb)</span><span lc="en">Night visit Nasrid Palaces (Fri & Sat)</span></td><td>12 € · ~13 € online</td></tr></tbody></table><p class="seo-p rv-a" lc="es"><span style="font-size:.75rem;color:var(--stone)">Horario: de 8:30 a 18:00 del 15 de octubre al 31 de marzo, y de 8:30 a 20:00 del 1 de abril al 14 de octubre.</span></p><p class="seo-p rv-a" lc="en"><span style="font-size:.75rem;color:var(--stone)">Opening hours: 8:30–18:00 from 15 October to 31 March, and 8:30–20:00 from 1 April to 14 October.</span></p>
+    </div>
+    <div class="g-section">
+      <p class="gs-label rv-a" lc="es">Cómo comprar</p><p class="gs-label rv-a" lc="en">How to buy</p>
+      <h2 class="gs-title rv-a"><span lc="es">Compra <em>con antelación</em></span><span lc="en">Buy <em>in advance</em></span></h2>
+      <p class="seo-p rv-a" lc="es">Las entradas son limitadas y en temporada alta, puentes y fines de semana se agotan con semanas de antelación. En cuanto tengas las fechas de tu viaje, <strong>compra las entradas</strong>: es lo primero que deberías reservar después del alojamiento.</p><p class="seo-p rv-a" lc="en">Tickets are limited and in high season, long weekends and weekends they sell out weeks in advance. As soon as you know your dates, <strong>buy your tickets</strong>: it is the first thing to book after your accommodation.</p><ul class="seo-list rv-a"><li><span lc="es">Compra solo en la web oficial o en taquilla</span><span lc="en">Buy only on the official website or at the ticket office</span></li><li><span lc="es">Elige una hora de Palacios que te deje tiempo para llegar</span><span lc="en">Choose a Palaces time that leaves you time to get there</span></li><li><span lc="es">Revisa fecha y hora: no hay cambios ni devoluciones</span><span lc="en">Check date and time: no changes or refunds</span></li><li><span lc="es">Añade a los niños menores de 12 aunque sean gratis</span><span lc="en">Add children under 12 even though they are free</span></li></ul>
+    </div>
+    <div class="g-section">
+      <p class="gs-label rv-a" lc="es">Si no quedan</p><p class="gs-label rv-a" lc="en">Sold out?</p>
+      <h2 class="gs-title rv-a"><span lc="es">Qué hacer si están <em>agotadas</em></span><span lc="en">What to do if they are <em>sold out</em></span></h2>
+      <ul class="seo-list rv-a"><li><span lc="es">Mira otros días u horas: a veces se liberan plazas</span><span lc="en">Check other days or times: places are sometimes released</span></li><li><span lc="es">Visita nocturna de los Palacios Nazaríes (viernes y sábados)</span><span lc="en">Night visit to the Nasrid Palaces (Fridays and Saturdays)</span></li><li><span lc="es">Entrada de Jardines, Generalife y Alcazaba</span><span lc="en">Gardens, Generalife and Alcazaba ticket</span></li><li><span lc="es">Granada Card o entradas combinadas como la Dobla de Oro</span><span lc="en">Granada Card or combined tickets such as the Dobla de Oro</span></li><li><span lc="es">Visitas guiadas oficiales, que tienen su propio cupo</span><span lc="en">Official guided tours, which have their own quota</span></li></ul>
+    </div>
+    <div class="g-section">
+      <p class="gs-label rv-a" lc="es">Desde el apartamento</p><p class="gs-label rv-a" lc="en">From the apartment</p>
+      <h2 class="gs-title rv-a"><span lc="es">Cómo llegar desde <em>Churriana</em></span><span lc="en">Getting there from <em>Churriana</em></span></h2>
+      <p class="seo-p rv-a" lc="es">Desde Vega Granada se llega en <strong>unos 20 minutos</strong> en coche al <strong>aparcamiento oficial de la Alhambra</strong> (abierto 24 h y vigilado), por la A-395 y la Ronda Sur, sin entrar en el centro ni en las zonas de acceso restringido. Sal con margen para no ir justo a tu hora de Palacios.</p><p class="seo-p rv-a" lc="en">From Vega Granada it takes <strong>about 20 minutes</strong> by car to the <strong>official Alhambra car park</strong> (open 24 h, supervised), via the A-395 and Ronda Sur, without entering the centre or restricted zones. Leave early so you are not rushing for your Palaces slot.</p><div class="seo-photos rv-a"><figure><img src="img/Alhambra.webp" alt="La Alhambra" loading="lazy" decoding="async" width="1600" height="1200"><figcaption><span lc="es">La Alhambra</span><span lc="en">The Alhambra</span></figcaption></figure><figure><img src="img/albaicin.webp" alt="La Alhambra desde el Albaicín" loading="lazy" decoding="async" width="1600" height="1200"><figcaption><span lc="es">La Alhambra desde el Albaicín</span><span lc="en">The Alhambra from the Albaicín</span></figcaption></figure><figure><img src="img/centro.webp" alt="Granada" loading="lazy" decoding="async" width="1600" height="1200"><figcaption><span lc="es">Granada</span><span lc="en">Granada</span></figcaption></figure></div>
+    </div>
+    <div class="g-section">
+      <p class="gs-label rv-a" lc="es">Preguntas frecuentes</p><p class="gs-label rv-a" lc="en">FAQ</p>
+      <h2 class="gs-title rv-a"><span lc="es">Dudas <em>habituales</em></span><span lc="en">Common <em>questions</em></span></h2>
+      <div class="seo-faq rv-a"><details><summary><span lc="es">¿Dónde se compran las entradas oficiales?</span><span lc="en">Where do I buy official tickets?</span></summary><p lc="es">En la web oficial del Patronato de la Alhambra (tickets.alhambra-patronato.es) o en las taquillas. Desconfía de webs que se parecen a la oficial y cobran mucho más.</p><p lc="en">On the official Alhambra Trust website (tickets.alhambra-patronato.es) or at the ticket office. Be wary of look-alike websites that charge much more.</p></details><details><summary><span lc="es">¿Los niños pagan?</span><span lc="en">Do children pay?</span></summary><p lc="es">Los menores de 12 años entran gratis, pero hay que añadirlos a la reserva. De 12 a 15 años tienen precio reducido.</p><p lc="en">Children under 12 are free, but they must be added to the booking. Ages 12 to 15 pay a reduced price.</p></details><details><summary><span lc="es">¿Qué pasa si llego tarde a los Palacios Nazaríes?</span><span lc="en">What if I am late for the Nasrid Palaces?</span></summary><p lc="es">Tu entrada indica una hora exacta para los Palacios Nazaríes. Llega con margen: el resto del recinto lo puedes ver antes o después, pero esa hora hay que respetarla.</p><p lc="en">Your ticket shows an exact time for the Nasrid Palaces. Arrive with time to spare: you can see the rest before or after, but that slot must be respected.</p></details><details><summary><span lc="es">¿Se puede devolver o cambiar la entrada?</span><span lc="en">Can I return or change the ticket?</span></summary><p lc="es">No. La web oficial indica que no se admiten devoluciones ni cambios, así que revisa bien fecha y hora antes de pagar.</p><p lc="en">No. The official site says there are no refunds or changes, so check the date and time carefully before paying.</p></details><details><summary><span lc="es">¿Cuánto se tarda desde el apartamento?</span><span lc="en">How long from the apartment?</span></summary><p lc="es">Unos 20 minutos en coche hasta el aparcamiento de la Alhambra, por la A-395 y la Ronda Sur, sin cruzar el centro.</p><p lc="en">About 20 minutes by car to the Alhambra car park, via the A-395 and Ronda Sur, without crossing the centre.</p></details></div>
+    </div><p class="seo-p rv-a" lc="es"><span style="font-size:.75rem;color:var(--stone)">Precios, horarios y normas pueden cambiar. Confírmalos siempre en las webs oficiales antes de tu visita.</span></p><p class="seo-p rv-a" lc="en"><span style="font-size:.75rem;color:var(--stone)">Prices, opening times and rules can change. Always check the official websites before your visit.</span></p>
+    <div class="cta-banner rv-a">
+      <div class="cta-text">
+        <div class="cta-kicker"><span lc="es">Reserva directa · mejor precio</span><span lc="en">Book direct · best price</span></div>
+        <div class="cta-title"><span lc="es">¿Te alojas con <em>nosotros</em>?</span><span lc="en">Stay <em>with us</em>?</span></div>
+      </div>
+      <div class="cta-btns">
+        <a href="index.html#reservar" class="cta-btn cta-btn-gold"><span lc="es">✦ Ver disponibilidad</span><span lc="en">✦ Check availability</span></a>
+        <a href="https://wa.me/34674071443" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">WhatsApp</a>
+      </div>
+    </div>
+    <div class="g-section">
+      <p class="gs-label rv-a" lc="es">Más guías</p><p class="gs-label rv-a" lc="en">More guides</p>
+      <div class="related rv-a"><a href="guia-granada-en-2-dias.html"><div class="r-k">🗓️ Guía</div><div class="r-t"><span lc="es">Qué ver en Granada en 2 días</span><span lc="en">Granada in 2 days</span></div></a><a href="guia-aparcar-en-granada.html"><div class="r-k">🅿️ Guía</div><div class="r-t"><span lc="es">Dónde aparcar en Granada</span><span lc="en">Where to park in Granada</span></div></a><a href="guia-granada-con-ninos.html"><div class="r-k">👨‍👩‍👧 Guía</div><div class="r-t"><span lc="es">Granada con niños</span><span lc="en">Granada with kids</span></div></a><a href="guia-sierra-nevada-esqui.html"><div class="r-k">⛷️ Guía</div><div class="r-t"><span lc="es">Esquiar en Sierra Nevada</span><span lc="en">Skiing in Sierra Nevada</span></div></a><a href="guia-tapas-granada.html"><div class="r-k">🍷 Guía</div><div class="r-t"><span lc="es">Tapas en Granada</span><span lc="en">Tapas in Granada</span></div></a><a href="granada.html"><div class="r-k">📚 Guía</div><div class="r-t"><span lc="es">Toda la guía de Granada</span><span lc="en">The full Granada guide</span></div></a></div>
+    </div>
+</main>
+
+<footer>
+  <div class="f-logo">Vega Granada ✦</div>
+  <div class="f-links">
+    <a href="index.html" lc="es">Inicio</a><a href="index.html" lc="en">Home</a>
+    <a href="index.html#galeria" lc="es">Galería</a><a href="index.html#galeria" lc="en">Gallery</a>
+    <a href="index.html#reservar" lc="es">Reservar</a><a href="index.html#reservar" lc="en">Book</a>
+  </div>
+  <div class="f-copy">© 2026 Piso Turístico Vega Granada · Churriana de la Vega</div>
+</footer>
+
+<script>
+function setLang(l){document.body.classList.toggle('en',l==='en');document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.textContent.trim().toLowerCase()===l));localStorage.setItem('pvg_lang',l)}
+const sl=localStorage.getItem('pvg_lang');if(sl)setLang(sl);
+function toggleMenu(){document.getElementById('ham').classList.toggle('open');document.getElementById('mobileMenu').classList.toggle('open');document.body.style.overflow=document.getElementById('mobileMenu').classList.contains('open')?'hidden':''}
+function closeMenu(){document.getElementById('ham').classList.remove('open');document.getElementById('mobileMenu').classList.remove('open');document.body.style.overflow=''}
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
+document.querySelectorAll('.rv-a').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

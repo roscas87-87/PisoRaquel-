@@ -170,6 +170,28 @@ footer{background:#161209;border-top:1px solid rgba(201,168,76,.12);color:rgba(2
 .xmas-more .food-card{padding:1.2rem}
 @media(max-width:1100px){.xmas{padding:1.6rem}.xmas-more{grid-template-columns:1fr}}
 
+
+.pc-map{display:inline-block;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);text-decoration:none;margin:-.2rem 0 .6rem;opacity:.85}
+.pc-map:hover{opacity:1;color:var(--gold-lt)}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.blog-card{display:block;background:#231d13;border:1px solid rgba(201,168,76,.12);border-radius:2px;overflow:hidden;text-decoration:none;transition:.25s}
+.blog-card:hover{border-color:rgba(201,168,76,.4);transform:translateY(-3px)}
+.blog-card img{width:100%;height:130px;object-fit:cover;display:block}
+.blog-card .bc-body{padding:1rem 1.1rem 1.2rem}
+.blog-card .bc-k{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem}
+.blog-card .bc-t{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--ink);line-height:1.2}
+.blog-card .bc-d{font-size:.72rem;color:var(--stone);line-height:1.55;margin-top:.4rem}
+.agenda{display:grid;gap:.8rem}
+.ag-item{display:flex;gap:1rem;align-items:flex-start;background:#231d13;border:1px solid rgba(201,168,76,.12);border-left:2px solid var(--gold);padding:1rem 1.2rem;border-radius:2px}
+.ag-ico{font-size:1.5rem}
+.ag-when{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.2rem}
+.ag-when b{background:var(--gold);color:#0e0c09;padding:.1rem .4rem;border-radius:2px;margin-right:.4rem;font-weight:500}
+.ag-t{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--ink)}
+.ag-d{font-size:.76rem;color:var(--stone);line-height:1.6;margin-top:.2rem}
+.ag-d a{color:var(--gold)}
+@media(max-width:1100px){.blog-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.blog-grid{grid-template-columns:1fr}}
+
 /* Reveal */
 .rv-a{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
 .rv-a.in{opacity:1;transform:none}
@@ -260,6 +282,8 @@ body.en [lc="en"]{display:revert}
       <div class="toc-title" lc="es">En esta guía</div>
       <div class="toc-title" lc="en">In this guide</div>
       <a href="#navidad" class="toc-xmas"><span lc="es">🎄 Navidad: belenes y luces</span><span lc="en">🎄 Christmas: nativities &amp; lights</span></a>
+      <a href="#guias"><span lc="es">📚 Guías prácticas</span><span lc="en">📚 Practical guides</span></a>
+      <a href="#agenda"><span lc="es">📅 Agenda</span><span lc="en">📅 What's on</span></a>
       <a href="#monumentos"><span lc="es">🕌 Monumentos</span><span lc="en">🕌 Monuments</span></a>
       <a href="#barrios"><span lc="es">🏘️ Barrios</span><span lc="en">🏘️ Neighbourhoods</span></a>
       <a href="#tapas"><span lc="es">🍷 Tapas y gastronomía</span><span lc="en">🍷 Tapas & food</span></a>
@@ -343,6 +367,35 @@ body.en [lc="en"]{display:revert}
       <div class="pc-tip rv-a" style="margin-top:1.5rem" lc="en"><strong>From the apartment:</strong> the centre gets very busy on December evenings. Leave the car in a public car park or take the bus or a taxi.</div>
     </div>
 
+
+    <!-- GUÍAS PRÁCTICAS (blog) -->
+    <div class="g-section" id="guias">
+      <p class="gs-label rv-a" lc="es">Blog</p><p class="gs-label rv-a" lc="en">Blog</p>
+      <h2 class="gs-title rv-a"><span lc="es">Guías <em>prácticas</em></span><span lc="en">Practical <em>guides</em></span></h2>
+      <p class="gs-intro rv-a" lc="es">Todo lo que nos preguntan nuestros huéspedes, explicado paso a paso.</p>
+      <p class="gs-intro rv-a" lc="en">Everything our guests ask us, explained step by step.</p>
+      <div class="blog-grid">
+        <a class="blog-card rv-a" href="guia-entradas-alhambra.html"><img src="img/Alhambra.webp" alt="Entradas para la Alhambra" loading="lazy" decoding="async"><div class="bc-body"><div class="bc-k"><span lc="es">🕌 Imprescindible</span><span lc="en">🕌 Must-see</span></div><div class="bc-t"><span lc="es">Entradas para la Alhambra</span><span lc="en">Alhambra tickets</span></div><div class="bc-d"><span lc="es">Precios, cómo comprar y qué hacer si se agotan.</span><span lc="en">Prices, how to buy and what to do if sold out.</span></div></div></a>
+        <a class="blog-card rv-a" href="guia-granada-en-2-dias.html"><img src="img/albaicin.webp" alt="Granada en 2 días" loading="lazy" decoding="async"><div class="bc-body"><div class="bc-k"><span lc="es">🗓️ Itinerario</span><span lc="en">🗓️ Itinerary</span></div><div class="bc-t"><span lc="es">Granada en 2 días</span><span lc="en">Granada in 2 days</span></div><div class="bc-d"><span lc="es">El plan perfecto para tu primera visita.</span><span lc="en">The perfect plan for your first visit.</span></div></div></a>
+        <a class="blog-card rv-a" href="guia-aparcar-en-granada.html"><img src="img/centro.webp" alt="Dónde aparcar en Granada" loading="lazy" decoding="async"><div class="bc-body"><div class="bc-k"><span lc="es">🅿️ Práctico</span><span lc="en">🅿️ Practical</span></div><div class="bc-t"><span lc="es">Dónde aparcar en Granada</span><span lc="en">Where to park</span></div><div class="bc-d"><span lc="es">ZBE, calles con cámaras y parkings baratos.</span><span lc="en">Low Emission Zone, cameras and cheap car parks.</span></div></div></a>
+        <a class="blog-card rv-a" href="guia-tapas-granada.html"><img src="img/catedral.webp" alt="Tapas en Granada" loading="lazy" decoding="async"><div class="bc-body"><div class="bc-k"><span lc="es">🍷 Gastronomía</span><span lc="en">🍷 Food</span></div><div class="bc-t"><span lc="es">Tapas en Granada</span><span lc="en">Tapas in Granada</span></div><div class="bc-d"><span lc="es">Tapa gratis con la bebida y las mejores zonas.</span><span lc="en">Free tapas with drinks and the best areas.</span></div></div></a>
+        <a class="blog-card rv-a" href="guia-granada-con-ninos.html"><img src="img/paseosalon.webp" alt="Granada con niños" loading="lazy" decoding="async"><div class="bc-body"><div class="bc-k"><span lc="es">👨‍👩‍👧 Familias</span><span lc="en">👨‍👩‍👧 Families</span></div><div class="bc-t"><span lc="es">Granada con niños</span><span lc="en">Granada with kids</span></div><div class="bc-d"><span lc="es">Ciencia, parques, castillos y nieve.</span><span lc="en">Science, parks, castles and snow.</span></div></div></a>
+        <a class="blog-card rv-a" href="guia-sierra-nevada-esqui.html"><img src="img/sierranevada.webp" alt="Esquiar en Sierra Nevada" loading="lazy" decoding="async"><div class="bc-body"><div class="bc-k"><span lc="es">⛷️ Nieve</span><span lc="en">⛷️ Snow</span></div><div class="bc-t"><span lc="es">Esquiar en Sierra Nevada</span><span lc="en">Skiing in Sierra Nevada</span></div><div class="bc-d"><span lc="es">Temporada, forfait y consejos, a 50 min.</span><span lc="en">Season, passes and tips, 50 min away.</span></div></div></a>
+        <a class="blog-card rv-a" href="visitar-granada-desde-churriana.html"><img src="img/sacromonte.jpg" alt="Visitar Granada desde Churriana" loading="lazy" decoding="async"><div class="bc-body"><div class="bc-k"><span lc="es">🚗 Cómo llegar</span><span lc="en">🚗 Getting there</span></div><div class="bc-t"><span lc="es">Visitar Granada desde Churriana</span><span lc="en">Visiting Granada from Churriana</span></div><div class="bc-d"><span lc="es">Coche, bus, taxi y metro.</span><span lc="en">Car, bus, taxi and metro.</span></div></div></a>
+        <a class="blog-card rv-a" href="alojamiento-churriana-de-la-vega.html"><img src="img/15-vistas-sierra.webp" alt="Alojarse en Churriana de la Vega" loading="lazy" decoding="async"><div class="bc-body"><div class="bc-k"><span lc="es">🏡 El pueblo</span><span lc="en">🏡 The town</span></div><div class="bc-t"><span lc="es">Alojarse en Churriana de la Vega</span><span lc="en">Staying in Churriana de la Vega</span></div><div class="bc-d"><span lc="es">Historia, distancias y por qué dormir aquí.</span><span lc="en">History, distances and why stay here.</span></div></div></a>
+        <a class="blog-card rv-a" href="apartamento-turistico-granada.html"><img src="img/01-salon-cocina.webp" alt="El apartamento" loading="lazy" decoding="async"><div class="bc-body"><div class="bc-k"><span lc="es">✦ Vega Granada</span><span lc="en">✦ Vega Granada</span></div><div class="bc-t"><span lc="es">El apartamento</span><span lc="en">The apartment</span></div><div class="bc-d"><span lc="es">3 habitaciones, 5 personas y parking incluido.</span><span lc="en">3 bedrooms, 5 guests and parking included.</span></div></div></a>
+      </div>
+    </div>
+
+    <!-- AGENDA POR TEMPORADAS (se rellena según la fecha) -->
+    <div class="g-section" id="agenda">
+      <p class="gs-label rv-a" lc="es">Agenda</p><p class="gs-label rv-a" lc="en">What's on</p>
+      <h2 class="gs-title rv-a"><span lc="es">Qué pasa en Granada <em>estas semanas</em></span><span lc="en">What's on in Granada <em>these weeks</em></span></h2>
+      <div class="agenda rv-a" id="agendaList"></div>
+      <p class="xmas-note" style="margin-top:.8rem" lc="es">Fechas según la programación anunciada; confírmalas antes de tu viaje.</p>
+      <p class="xmas-note" style="margin-top:.8rem" lc="en">Dates based on announced programmes; check them before your trip.</p>
+    </div>
+
     <!-- MONUMENTOS -->
     <div class="g-section" id="monumentos">
       <p class="gs-label rv-a" lc="es">Imprescindibles</p>
@@ -356,6 +409,7 @@ body.en [lc="en"]{display:revert}
           <div class="pc-body">
             <div class="pc-cat" lc="es">Patrimonio UNESCO · 20 min</div><div class="pc-cat" lc="en">UNESCO Heritage · 20 min</div>
             <div class="pc-name">La Alhambra</div>
+            <a class="pc-map" href="https://www.google.com/maps/search/?api=1&query=Alhambra%2C+Granada" target="_blank" rel="noopener"><span lc="es">📍 Ver en el mapa</span><span lc="en">📍 View on map</span></a>
             <p class="pc-desc" lc="es">El palacio nazarí más espectacular del mundo. Los Palacios Nazaríes, el Generalife y la Alcazaba son imprescindibles. Reserva con meses de antelación.</p>
             <p class="pc-desc" lc="en">The world's most spectacular Moorish palace. The Nasrid Palaces, Generalife and Alcazaba are unmissable. Book months in advance.</p>
             <div class="pc-tip" lc="es"><strong>Consejo:</strong> Reserva online en alhambra.org. Visita nocturna los viernes y sábados — mágica y menos masificada.</div>
@@ -368,6 +422,7 @@ body.en [lc="en"]{display:revert}
           <div class="pc-body">
             <div class="pc-cat" lc="es">Barrio histórico · 25 min</div><div class="pc-cat" lc="en">Historic quarter · 25 min</div>
             <div class="pc-name">El Albaicín</div>
+            <a class="pc-map" href="https://www.google.com/maps/search/?api=1&query=Mirador+de+San+Nicol%C3%A1s%2C+Granada" target="_blank" rel="noopener"><span lc="es">📍 Ver en el mapa</span><span lc="en">📍 View on map</span></a>
             <p class="pc-desc" lc="es">Barrio árabe medieval declarado Patrimonio de la Humanidad. Callejuelas empedradas, cármenes con jardines y las mejores vistas de la Alhambra desde el Mirador de San Nicolás.</p>
             <p class="pc-desc" lc="en">Medieval Arab quarter declared a World Heritage Site. Cobbled streets, traditional gardens and the best views of the Alhambra from the Mirador de San Nicolás.</p>
             <div class="pc-tip" lc="es"><strong>Consejo:</strong> Sube al mirador al atardecer. La Alhambra con el sol a sus espaldas es una imagen que no olvidarás.</div>
@@ -380,6 +435,7 @@ body.en [lc="en"]{display:revert}
           <div class="pc-body">
             <div class="pc-cat" lc="es">Centro · 20 min</div><div class="pc-cat" lc="en">City centre · 20 min</div>
             <div class="pc-name" lc="es">Catedral y Capilla Real</div><div class="pc-name" lc="en">Cathedral & Royal Chapel</div>
+            <a class="pc-map" href="https://www.google.com/maps/search/?api=1&query=Catedral+de+Granada" target="_blank" rel="noopener"><span lc="es">📍 Ver en el mapa</span><span lc="en">📍 View on map</span></a>
             <p class="pc-desc" lc="es">La catedral renacentista es la segunda más grande de España. Junto a ella, la Capilla Real guarda los sepulcros de los Reyes Católicos, Isabel y Fernando.</p>
             <p class="pc-desc" lc="en">The Renaissance cathedral is Spain's second largest. Next to it, the Royal Chapel houses the tombs of Catholic Monarchs Isabella and Ferdinand.</p>
             <div class="pc-tip" lc="es"><strong>Consejo:</strong> Visita los domingos gratis a las 13h con la misa. El órgano barroco es extraordinario.</div>
@@ -392,6 +448,7 @@ body.en [lc="en"]{display:revert}
           <div class="pc-body">
             <div class="pc-cat" lc="es">Barrio histórico · 25 min</div><div class="pc-cat" lc="en">Historic quarter · 25 min</div>
             <div class="pc-name">El Sacromonte</div>
+            <a class="pc-map" href="https://www.google.com/maps/search/?api=1&query=Sacromonte%2C+Granada" target="_blank" rel="noopener"><span lc="es">📍 Ver en el mapa</span><span lc="en">📍 View on map</span></a>
             <p class="pc-desc" lc="es">El barrio de las cuevas y el flamenco gitano. Las zambras en las cuevas son una experiencia única. La Abadía del Sacromonte ofrece vistas increíbles del Albaicín.</p>
             <p class="pc-desc" lc="en">The cave neighbourhood and Gypsy flamenco district. Zambra shows in the caves are a unique experience. Sacromonte Abbey offers incredible views of the Albaicín.</p>
             <div class="pc-tip" lc="es"><strong>Consejo:</strong> Reserva una zambra flamenca por la noche en Cueva de La Rocío o Cueva María La Canastera. Imprescindible.</div>
@@ -415,6 +472,7 @@ body.en [lc="en"]{display:revert}
           <div class="pc-body">
             <div class="pc-cat" lc="es">Compras y tapas</div><div class="pc-cat" lc="en">Shopping & tapas</div>
             <div class="pc-name" lc="es">Centro histórico</div><div class="pc-name" lc="en">Historic centre</div>
+            <a class="pc-map" href="https://www.google.com/maps/search/?api=1&query=Plaza+Bib-Rambla%2C+Granada" target="_blank" rel="noopener"><span lc="es">📍 Ver en el mapa</span><span lc="en">📍 View on map</span></a>
             <p class="pc-desc" lc="es">La Calle Reyes Católicos, Calle Mesones y los alrededores de la Catedral. Aquí está el mejor ambiente de tapas gratuitas y comercio local.</p>
             <p class="pc-desc" lc="en">Calle Reyes Católicos, Calle Mesones and around the Cathedral. Best free tapas atmosphere and local shops.</p>
             <a href="https://www.granadatur.com" target="_blank" class="pc-link">🔗 granadatur.com →</a>
@@ -425,6 +483,7 @@ body.en [lc="en"]{display:revert}
             <div class="pc-cat" lc="es">Relax y naturaleza</div><div class="pc-cat" lc="en">Relaxation & nature</div>
             <div class="pc-img"><img src="img/paseosalon.webp" alt="Paseo del Salón" loading="lazy" onerror="this.parentElement.innerHTML='<div class=pc-ph>🌿</div>'"></div>
             <div class="pc-name" lc="es">Paseo del Salón y Genil</div><div class="pc-name" lc="en">Paseo del Salón & Genil</div>
+            <a class="pc-map" href="https://www.google.com/maps/search/?api=1&query=Paseo+del+Sal%C3%B3n%2C+Granada" target="_blank" rel="noopener"><span lc="es">📍 Ver en el mapa</span><span lc="en">📍 View on map</span></a>
             <p class="pc-desc" lc="es">Paseo ribereño a orillas del Genil. Perfecto para correr, ir en bici o simplemente disfrutar de un vermut en las terrazas bajo los árboles.</p>
             <p class="pc-desc" lc="en">Riverside walk along the Genil. Perfect for running, cycling or simply enjoying a vermouth on the terraces under the trees.</p>
             <a href="https://maps.google.com/?q=Paseo+del+Salon+Granada" target="_blank" class="pc-link">🔗 Ver en Google Maps →</a>
@@ -499,6 +558,7 @@ body.en [lc="en"]{display:revert}
           <div class="pc-body">
             <div class="pc-cat" lc="es">50 min en coche</div><div class="pc-cat" lc="en">50 min by car</div>
             <div class="pc-name">Sierra Nevada</div>
+            <a class="pc-map" href="https://www.google.com/maps/search/?api=1&query=Pradollano%2C+Sierra+Nevada" target="_blank" rel="noopener"><span lc="es">📍 Ver en el mapa</span><span lc="en">📍 View on map</span></a>
             <p class="pc-desc" lc="es">La estación de esquí más al sur de Europa. En verano se convierte en un paraíso para el senderismo con vistas al Mediterráneo.</p>
             <p class="pc-desc" lc="en">The southernmost ski resort in Europe. In summer it becomes a hiking paradise with views of the Mediterranean.</p>
             <div class="pc-tip" lc="es"><strong>Tip:</strong> En invierno puedes esquiar y bañarte en la Costa Tropical el mismo día. Único en el mundo.</div>
@@ -511,6 +571,7 @@ body.en [lc="en"]{display:revert}
           <div class="pc-body">
             <div class="pc-cat" lc="es">50-60 min en coche</div><div class="pc-cat" lc="en">50-60 min by car</div>
             <div class="pc-name" lc="es">Costa Tropical</div><div class="pc-name" lc="en">Tropical Coast</div>
+            <a class="pc-map" href="https://www.google.com/maps/search/?api=1&query=Salobre%C3%B1a%2C+Granada" target="_blank" rel="noopener"><span lc="es">📍 Ver en el mapa</span><span lc="en">📍 View on map</span></a>
             <p class="pc-desc" lc="es">Almuñécar, Salobreña y La Herradura. El mar más cálido de la Península, con chirimoyos y aguacates en los acantilados.</p>
             <p class="pc-desc" lc="en">Almuñécar, Salobreña and La Herradura. The warmest sea on the Peninsula, with custard apple and avocado trees on the cliffs.</p>
             <div class="pc-tip" lc="es"><strong>Tip:</strong> Salobreña tiene una fortaleza árabe sobre el peñón con vistas increíbles al mar y a la vega.</div>
@@ -523,6 +584,7 @@ body.en [lc="en"]{display:revert}
           <div class="pc-body">
             <div class="pc-cat" lc="es">1h en coche</div><div class="pc-cat" lc="en">1h by car</div>
             <div class="pc-name" lc="es">Las Alpujarras</div><div class="pc-name" lc="en">The Alpujarras</div>
+            <a class="pc-map" href="https://www.google.com/maps/search/?api=1&query=Pampaneira%2C+Granada" target="_blank" rel="noopener"><span lc="es">📍 Ver en el mapa</span><span lc="en">📍 View on map</span></a>
             <p class="pc-desc" lc="es">Pueblos blancos colgados en las laderas de Sierra Nevada. Pampaneira, Bubión y Capileira forman un conjunto de arquitectura bereber única en Europa.</p>
             <p class="pc-desc" lc="en">White villages clinging to the slopes of Sierra Nevada. Pampaneira, Bubión and Capileira form a unique Berber-style architectural ensemble in Europe.</p>
             <a href="https://www.alpujarrasysierra.es" target="_blank" class="pc-link">🔗 alpujarrasysierra.es →</a>
@@ -533,6 +595,7 @@ body.en [lc="en"]{display:revert}
           <div class="pc-body">
             <div class="pc-cat" lc="es">1h 30min</div><div class="pc-cat" lc="en">1h 30min</div>
             <div class="pc-name" lc="es">Desierto de Tabernas</div><div class="pc-name" lc="en">Tabernas Desert</div>
+            <a class="pc-map" href="https://www.google.com/maps/search/?api=1&query=Desierto+de+Tabernas%2C+Almer%C3%ADa" target="_blank" rel="noopener"><span lc="es">📍 Ver en el mapa</span><span lc="en">📍 View on map</span></a>
             <p class="pc-desc" lc="es">El único desierto verdadero de Europa, en Almería. Escenario de los spaghetti westerns de Sergio Leone. Paisaje de otro mundo.</p>
             <a href="https://www.andalucia.org/es/tabernas" target="_blank" class="pc-link">🔗 andalucia.org →</a>
             <p class="pc-desc" lc="en">Europe's only true desert, in Almería. Setting for Sergio Leone's spaghetti westerns. An otherworldly landscape.</p>
@@ -590,6 +653,35 @@ const sl=localStorage.getItem('pvg_lang');if(sl)setLang(sl);
 function toggleMenu(){document.getElementById('ham').classList.toggle('open');document.getElementById('mobileMenu').classList.toggle('open');document.body.style.overflow=document.getElementById('mobileMenu').classList.contains('open')?'hidden':''}
 function closeMenu(){document.getElementById('ham').classList.remove('open');document.getElementById('mobileMenu').classList.remove('open');document.body.style.overflow=''}
 (function(){var n=document.getElementById('navidad');if(n&&new Date()>new Date(n.dataset.hasta)){n.remove();var t=document.querySelector('.toc-xmas');if(t)t.remove();}})();
+
+// ── Agenda por temporadas: muestra lo que está pasando y lo de las próximas semanas ──
+(function(){
+  var EV=[
+    {d:'2026-12-01',h:'2027-01-06',i:'🎄',es:['Navidad y Reyes','Belenes, mercadillo de Bib-Rambla, alumbrado y Cabalgata el 5 de enero. <a href="#navidad">Ver la ruta de belenes</a>.'],en:['Christmas and Epiphany','Nativity scenes, Bib-Rambla market, lights and the Three Kings parade on 5 January. <a href="#navidad">See the route</a>.']},
+    {d:'2026-12-06',h:'2027-04-25',i:'⛷️',es:['Temporada de esquí en Sierra Nevada','Apertura y cierre previstos según la nieve. <a href="guia-sierra-nevada-esqui.html">Guía de esquí</a>.'],en:['Ski season in Sierra Nevada','Planned dates, depending on snow. <a href="guia-sierra-nevada-esqui.html">Ski guide</a>.']},
+    {d:'2027-01-02',h:'2027-01-02',i:'🏰',es:['Día de la Toma','Granada conmemora el 2 de enero de 1492 con actos en el centro.'],en:['Día de la Toma','Granada commemorates 2 January 1492 with events in the centre.']},
+    {d:'2027-03-21',h:'2027-03-28',i:'✝️',es:['Semana Santa','Procesiones por el centro, el Albaicín y el Sacromonte. Hay mucha demanda: reserva con tiempo.'],en:['Holy Week','Processions through the centre, the Albaicín and the Sacromonte. High demand: book early.']},
+    {d:'2027-05-03',h:'2027-05-03',i:'🌸',es:['Día de la Cruz','Cruces de flores en plazas y patios de toda la ciudad.'],en:['Day of the Cross','Flower crosses in squares and courtyards all over the city.']},
+    {d:'2027-05-22',h:'2027-05-30',i:'🎡',es:['Corpus y Feria de Granada','Del 22 al 30 de mayo: alumbrado, casetas, Tarasca y la procesión del jueves 27.'],en:['Corpus and Granada Fair','22–30 May: lights, fair booths, the Tarasca and the procession on Thursday 27.']},
+    {d:'2027-06-11',h:'2027-07-12',i:'🎻',es:['Festival Internacional de Música y Danza','Conciertos en la Alhambra y otros escenarios (fechas provisionales).'],en:['International Music and Dance Festival','Concerts at the Alhambra and other venues (provisional dates).']}
+  ];
+  var el=document.getElementById('agendaList'); if(!el) return;
+  var hoy=new Date(); hoy.setHours(0,0,0,0);
+  var lim=new Date(hoy.getTime()+75*864e5);
+  var P=function(s){var a=s.split('-');return new Date(+a[0],a[1]-1,+a[2]);};
+  var lista=EV.filter(function(e){return P(e.h)>=hoy && P(e.d)<=lim;});
+  if(!lista.length) lista=EV.filter(function(e){return P(e.h)>=hoy;}).slice(0,2);
+  var f=function(s,l){return P(s).toLocaleDateString(l,{day:'numeric',month:'short'});};
+  if(!lista.length){var sec=document.getElementById('agenda'); if(sec) sec.style.display='none'; return;}
+  el.innerHTML=lista.map(function(e){
+    var ya=P(e.d)<=hoy;
+    var rango=function(l){return e.d===e.h?f(e.d,l):f(e.d,l)+' – '+f(e.h,l);};
+    return '<div class="ag-item"><div class="ag-ico">'+e.i+'</div><div>'
+      +'<div class="ag-when" lc="es">'+(ya?'<b>Ahora</b>':'')+rango('es-ES')+'</div><div class="ag-when" lc="en">'+(ya?'<b>Now</b>':'')+rango('en-GB')+'</div>'
+      +'<div class="ag-t" lc="es">'+e.es[0]+'</div><div class="ag-t" lc="en">'+e.en[0]+'</div>'
+      +'<div class="ag-d" lc="es">'+e.es[1]+'</div><div class="ag-d" lc="en">'+e.en[1]+'</div></div></div>';
+  }).join('');
+})();
 const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
 document.querySelectorAll('.rv-a').forEach(el=>obs.observe(el));
 </script>
