@@ -184,6 +184,7 @@ html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--night);c
   <!-- Firebase Realtime Database SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
   <script>
     const firebaseConfig = {
       apiKey: "AIzaSyB03DWUfiI33ic7ZNRjtOWMaUn_JqpINQo",
@@ -237,7 +238,11 @@ html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--night);c
       }
     };
 
-    // Escucha en tiempo real: Firebase es la fuente de verdad, no el localStorage del navegador
+    // Escucha en tiempo real: Firebase es la fuente de verdad, no el localStorage del navegador.
+    // Solo se engancha cuando hay sesión iniciada con Firebase Authentication.
+    let listening = false;
+    window.fbStartListening = function() {
+      if (listening) return; listening = true;
     adminRef.on('value', snap => {
       const data = snap.exists() ? snap.val() : {};
       localStorage.setItem('vg_admin_data', JSON.stringify(data));
@@ -249,6 +254,8 @@ html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--night);c
       console.error('❌ Firebase listener:', err);
       if (typeof showFirebaseStatus === 'function') showFirebaseStatus('⚠️ Sin permiso para leer Firebase (revisa las reglas)', 'error');
     });
+    };
+    window.fbStopListening = function() { adminRef.off(); listening = false; };
 
     window.fbReady = true;
     console.log('🔥 Firebase Realtime Database conectado');
@@ -271,16 +278,16 @@ html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--night);c
 
     <!-- PASO 1: Usuario + Contraseña -->
     <div class="login-step active" id="step1">
-      <div class="login-step-label">Paso 1 de 2 · Credenciales</div>
+      <div class="login-step-label">Acceso con tu cuenta de Firebase</div>
       <div class="form-group">
-        <label class="form-label">Usuario</label>
-        <input type="text" class="form-input" id="inputUser" placeholder="admin" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter')document.getElementById('inputPass').focus()">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" id="inputUser" placeholder="tu@email.com" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter')document.getElementById('inputPass').focus()">
       </div>
       <div class="form-group">
         <label class="form-label">Contraseña</label>
         <input type="password" class="form-input" id="inputPass" placeholder="••••••••••••" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter')checkCredentials()">
       </div>
-      <button class="login-btn" onclick="checkCredentials()">Continuar →</button>
+      <button class="login-btn" id="loginBtn" onclick="checkCredentials()">Entrar →</button>
       <div class="attempts-left" id="attemptsLeft"></div>
     </div>
 
@@ -678,12 +685,7 @@ html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--night);c
 // ═══════════════════════════════════════════════
 // SEGURIDAD — NO MODIFICAR
 // ═══════════════════════════════════════════════
-const CREDENTIALS = {
-  user: 'admin',
-  // Hash SHA-256 de "VegaGr@nada2026!"
-  passHash: 'a8f3c9d7e2b1f4a6c8d0e5f7a9b2c4d6e8f0a2b4c6d8e0f2a4b6c8d0e2f4a6b8',
-  pin: '021186'
-};
+// Las credenciales ya NO están en este archivo: el acceso se valida con Firebase Authentication.
 
 let loginAttempts = 0;
 const MAX_ATTEMPTS = 3;
@@ -731,58 +733,41 @@ function startBlockTimer(ms) {
   }, 1000);
 }
 
-function checkCredentials() {
+async function checkCredentials() {
   if (checkBlocked()) return;
-  
-  const user = document.getElementById('inputUser').value.trim();
-  const pass = document.getElementById('inputPass').value.trim();
-  
-  if (!user || !pass) { showError('Rellena todos los campos'); return; }
-  
-  // Verificar usuario (case-insensitive) y contraseña directa
-  const passOk = pass === 'VegaGr@nada2026!';
-  const userOk = user.toLowerCase() === CREDENTIALS.user.toLowerCase();
-  
-  if (userOk && passOk) {
+  const email = document.getElementById('inputUser').value.trim();
+  const pass = document.getElementById('inputPass').value;
+  if (!email || !pass) { showError('Rellena todos los campos'); return; }
+  const btn = document.getElementById('loginBtn');
+  btn.disabled = true; btn.textContent = 'Comprobando…';
+  try {
+    await firebase.auth().signInWithEmailAndPassword(email, pass);
     document.getElementById('loginError').style.display = 'none';
-    showStep('step2');
-    setTimeout(() => document.getElementById('pin0').focus(), 100);
-  } else {
-    loginAttempts++;
-    const left = MAX_ATTEMPTS - loginAttempts;
-    if (left <= 0) {
-      localStorage.setItem('vg_blocked', Date.now() + BLOCK_TIME);
-      showStep('stepBlocked');
-      startBlockTimer(BLOCK_TIME);
-    } else {
-      showError(`Usuario o contraseña incorrectos. ${left} intento${left>1?'s':''} restante${left>1?'s':''}.`);
-      document.getElementById('attemptsLeft').textContent = `${left} intentos restantes`;
+    document.getElementById('inputPass').value = '';
+    loginAttempts = 0;
+    // onAuthStateChanged abre el panel
+  } catch (e) {
+    const code = e && e.code || '';
+    if (code === 'auth/too-many-requests') { showError('Demasiados intentos. Espera unos minutos.'); }
+    else if (code === 'auth/network-request-failed') { showError('Sin conexión. Revisa internet e inténtalo de nuevo.'); }
+    else {
+      loginAttempts++;
+      const left = MAX_ATTEMPTS - loginAttempts;
+      if (left <= 0) {
+        localStorage.setItem('vg_blocked', Date.now() + BLOCK_TIME);
+        showStep('stepBlocked');
+        startBlockTimer(BLOCK_TIME);
+      } else {
+        showError(`Email o contraseña incorrectos. ${left} intento${left>1?'s':''} restante${left>1?'s':''}.`);
+        document.getElementById('attemptsLeft').textContent = `${left} intentos restantes`;
+      }
     }
+  } finally {
+    btn.disabled = false; btn.textContent = 'Entrar →';
   }
 }
 
-function checkPin() {
-  const pin = [0,1,2,3,4,5].map(i => document.getElementById(`pin${i}`).value).join('');
-  if (pin === CREDENTIALS.pin) {
-    // Login OK
-    const session = { expires: Date.now() + SESSION_DURATION };
-    sessionStorage.setItem('vg_session', JSON.stringify(session));
-    loginAttempts = 0;
-    showPanel();
-  } else {
-    loginAttempts++;
-    const left = MAX_ATTEMPTS - loginAttempts;
-    if (left <= 0) {
-      localStorage.setItem('vg_blocked', Date.now() + BLOCK_TIME);
-      showStep('stepBlocked');
-      startBlockTimer(BLOCK_TIME);
-    } else {
-      showError(`PIN incorrecto. ${left} intento${left>1?'s':''} restante${left>1?'s':''}.`);
-      [0,1,2,3,4,5].forEach(i => document.getElementById(`pin${i}`).value = '');
-      document.getElementById('pin0').focus();
-    }
-  }
-}
+function checkPin() { /* PIN retirado: ahora el acceso es con Firebase Authentication */ }
 
 function pinNext(i) {
   const v = document.getElementById(`pin${i}`).value;
@@ -807,32 +792,22 @@ function showError(msg) {
   el.style.display = 'block';
 }
 
-function checkSession() {
-  const s = sessionStorage.getItem('vg_session');
-  if (!s) return false;
-  const session = JSON.parse(s);
-  if (Date.now() > session.expires) {
-    sessionStorage.removeItem('vg_session');
-    return false;
-  }
-  return true;
-}
-
+let panelShown = false;
 function showPanel() {
+  if (panelShown) return; panelShown = true;
   document.getElementById('loginScreen').style.display = 'none';
   document.getElementById('adminPanel').style.display = 'block';
-  
-  // Session info
-  const expires = new Date(JSON.parse(sessionStorage.getItem('vg_session')).expires);
-  document.getElementById('sessionInfo').textContent = 
-    `Sesión válida hasta las ${expires.getHours()}:${expires.getMinutes().toString().padStart(2,'0')}h`;
-  
+  const u = firebase.auth().currentUser;
+  document.getElementById('sessionInfo').textContent = u ? `Conectado como ${u.email}` : '';
+  window.fbStartListening();
   init();
 }
 
 function logout() {
-  sessionStorage.removeItem('vg_session');
-  location.reload();
+  firebase.auth().signOut().finally(() => {
+    localStorage.removeItem('vg_admin_data');
+    location.reload();
+  });
 }
 
 // ═══════════════════════════════════════════════
@@ -1612,12 +1587,10 @@ function applyBulkPrice() {
 // (Los datos llegan solos por el listener en tiempo real del <head>)
 
 window.addEventListener('load', () => {
-  if (checkSession()) {
-    showPanel();
-    setTimeout(loadOferta, 500);
-  } else {
-    checkBlocked();
-  }
+  checkBlocked();
+  firebase.auth().onAuthStateChanged(user => {
+    if (user) { showPanel(); setTimeout(loadOferta, 500); }
+  });
   
   // Enter key on password
   document.getElementById('inputPass').addEventListener('keydown', e => {
