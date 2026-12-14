@@ -281,8 +281,8 @@ canvas#sigCanvas{display:block;width:100%;cursor:crosshair;touch-action:none}
           <h4>CONTRATO DE ARRENDAMIENTO TURÍSTICO — VEGA GRANADA</h4>
           <p>En Churriana de la Vega, Granada, entre <strong>Raquel</strong> (en adelante, el ARRENDADOR) y el ARRENDATARIO cuyos datos figuran en este formulario, se acuerda el siguiente contrato de arrendamiento de uso turístico:</p>
           <p><strong>1. OBJETO.</strong> El arrendador cede temporalmente el uso del apartamento turístico situado en C/ Sevilla esquina C/ Alicante, Churriana de la Vega, Granada, para uso exclusivamente turístico.</p>
-          <p><strong>2. DURACIÓN.</strong> La estancia comprende las fechas indicadas en el check-in. La hora de entrada es a las 16:00h y la de salida a las 11:00h.</p>
-          <p><strong>3. PRECIO Y PAGO.</strong> El precio acordado se abonará según lo pactado en la reserva. Se retendrá una fianza de 150€ que será devuelta en un plazo máximo de 48h tras la salida, siempre que no existan desperfectos.</p>
+          <p><strong>2. DURACIÓN.</strong> La estancia comprende las fechas indicadas en el check-in. La hora de entrada es a partir de las 16:30h y la de salida como máximo a las 11:00h.</p>
+          <p><strong>3. PRECIO Y PAGO.</strong> El precio acordado se abonará según lo pactado en la reserva. Se retendrá una fianza de 100€ que será devuelta en un plazo máximo de 48h tras la salida, siempre que no existan desperfectos.</p>
           <p><strong>4. CAPACIDAD.</strong> El alojamiento tiene una capacidad máxima de 5 personas. No se permite superar este número bajo ningún concepto.</p>
           <p><strong>5. NORMAS DE USO.</strong> Queda prohibido: fumar en el interior, celebrar fiestas o eventos, causar molestias a los vecinos, introducir mascotas sin autorización previa del arrendador.</p>
           <p><strong>6. RESPONSABILIDAD.</strong> El arrendatario responderá de los daños causados en el alojamiento durante su estancia. El arrendador no se responsabiliza de objetos olvidados o robados.</p>
@@ -558,7 +558,7 @@ function showSuccess(data) {
   document.getElementById('successSummary').innerHTML = `
     <div class="success-item"><span class="success-item-label">Huésped</span><span class="success-item-value">${data.nombre} ${data.apellidos}</span></div>
     <div class="success-item"><span class="success-item-label">Documento</span><span class="success-item-value">${data.tipoDoc.toUpperCase()} ${data.numDoc}</span></div>
-    <div class="success-item"><span class="success-item-label">Entrada</span><span class="success-item-value">${fmtDate(data.entrada)} · 16:00h</span></div>
+    <div class="success-item"><span class="success-item-label">Entrada</span><span class="success-item-value">${fmtDate(data.entrada)} · 16:30h</span></div>
     <div class="success-item"><span class="success-item-label">Salida</span><span class="success-item-value">${fmtDate(data.salida)} · 11:00h</span></div>
     <div class="success-item"><span class="success-item-label">Personas</span><span class="success-item-value">${data.personas}</span></div>
   `;
