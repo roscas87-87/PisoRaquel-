@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<meta name="robots" content="noindex,nofollow">
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0"/>
 <title>Vega Granada · Panel de Administración</title>
@@ -215,6 +216,17 @@ html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--night);c
       }
     };
 
+    // Cambia el estado de una solicitud de la web (pendiente / confirmada / rechazada)
+    window.fbSetEstado = async function(id, estado) {
+      try {
+        await adminRef.child('reservas').child(id).child('estado').set(estado);
+        return true;
+      } catch(e) {
+        console.error('❌ Error cambiando estado:', e);
+        return false;
+      }
+    };
+
     window.fbLoadData = async function() {
       try {
         const snap = await adminRef.get();
@@ -333,7 +345,7 @@ html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--night);c
     <div class="tabs">
       <button class="tab active" onclick="showTab('calendario')">📅 Calendario</button>
       <button class="tab" onclick="showTab('precios')">💰 Precios</button>
-      <button class="tab" onclick="showTab('reservas')">📋 Reservas</button>
+      <button class="tab" id="tabReservasBtn" onclick="showTab('reservas')">📋 Reservas</button>
       <button class="tab" onclick="showTab('ical')">🔗 iCal / Sync</button>
       <button class="tab" onclick="showTab('ofertas')">🏷️ Ofertas</button>
     </div>
@@ -504,6 +516,13 @@ html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--night);c
     <div class="tab-content" id="tab-reservas">
       <div class="section-title">Reservas y bloqueos</div>
       <div class="section-sub">Lista de todas las fechas bloqueadas o con reserva. Puedes eliminar bloqueos manuales.</div>
+
+      <div class="card" id="solicitudesCard">
+        <div class="card-title">Solicitudes de la web <span id="solCount" style="color:var(--stone)"></span></div>
+        <div id="solicitudesList">
+          <div style="color:var(--stone);font-size:.8rem;text-align:center;padding:1.5rem">No hay solicitudes pendientes</div>
+        </div>
+      </div>
 
       <div class="card">
         <div class="card-title">Añadir reserva manual</div>
@@ -851,6 +870,7 @@ window.onRemoteData = function(first) {
   if (calYear === undefined) return;
   renderCal();
   renderReservations();
+  renderSolicitudes();
   updateStats();
   if (first) {
     renderPrices();
@@ -885,7 +905,7 @@ function showTab(id) {
   document.getElementById(`tab-${id}`).classList.add('active');
   event.target.classList.add('active');
   if (id === 'calendario') renderCal();
-  if (id === 'reservas') renderReservations();
+  if (id === 'reservas') { renderSolicitudes(); renderReservations(); }
   if (id === 'precios') renderPrices();
   if (id === 'ical') renderIcal();
 }
@@ -1072,12 +1092,99 @@ function renderReservations() {
     <div class="reserva-item ${r.platform === 'manual' ? 'manual' : 'blocked'}">
       <div>
         <div class="reserva-dates">${formatDateES(r.from)} → ${formatDateES(r.to)}</div>
-        <div class="reserva-info">${r.note || ''}</div>
+        <div class="reserva-info">${esc(r.note || '')}</div>
       </div>
-      <span class="reserva-platform ${r.platform}">${r.platform === 'manual' ? 'Directa' : r.platform}</span>
-      <button class="reserva-del" onclick="deleteReservation(${r.id})" title="Eliminar">✕</button>
+      <span class="reserva-platform ${esc(r.platform)}">${r.platform === 'manual' ? 'Directa' : esc(r.platform)}</span>
+      <button class="reserva-del" onclick="deleteReservation(${Number(r.id)})" title="Eliminar">✕</button>
     </div>
   `).join('');
+}
+
+// ── SOLICITUDES DE LA WEB ──
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// Noches de una estancia: desde la entrada hasta el día ANTES de la salida
+function nightsBetween(ci, co) {
+  const out = [];
+  const d = new Date(ci + 'T12:00:00');
+  const end = new Date(co + 'T12:00:00');
+  if (isNaN(d) || isNaN(end) || d >= end) return out;
+  for (; d < end; d.setDate(d.getDate() + 1)) out.push(formatDate(d));
+  return out;
+}
+
+function solicitudesPendientes() {
+  const data = getData();
+  return Object.entries(data.reservas || {})
+    .map(([id, r]) => Object.assign({ id }, r))
+    .filter(r => (r.estado || 'pendiente') === 'pendiente')
+    .sort((a, b) => String(a.checkin) > String(b.checkin) ? 1 : -1);
+}
+
+function renderSolicitudes() {
+  const list = document.getElementById('solicitudesList');
+  if (!list) return;
+  const pend = solicitudesPendientes();
+  const btn = document.getElementById('tabReservasBtn');
+  if (btn) btn.textContent = '📋 Reservas' + (pend.length ? ` · ${pend.length} nueva${pend.length > 1 ? 's' : ''}` : '');
+  const cnt = document.getElementById('solCount');
+  if (cnt) cnt.textContent = pend.length ? `(${pend.length})` : '';
+
+  if (!pend.length) {
+    list.innerHTML = '<div style="color:var(--stone);font-size:.8rem;text-align:center;padding:1.5rem">No hay solicitudes pendientes</div>';
+    return;
+  }
+  list.innerHTML = pend.map(r => {
+    const noches = nightsBetween(r.checkin, r.checkout).length;
+    const metodo = r.metodo === 'bizum' ? 'Bizum' : 'Consulta';
+    return `
+    <div class="reserva-item manual">
+      <div style="flex:1;min-width:200px">
+        <div class="reserva-dates">${esc(formatDateES(r.checkin))} → ${esc(formatDateES(r.checkout))} · ${noches} noche${noches === 1 ? '' : 's'}</div>
+        <div class="reserva-info"><strong style="color:var(--ink)">${esc(r.nombre)}</strong> · ${esc(r.huespedes)} huésp. · ${esc(r.importe)}€ · ${metodo}</div>
+        <div class="reserva-info">${esc(r.telefono)} · ${esc(r.email)}</div>
+      </div>
+      <button class="add-btn" data-id="${esc(r.id)}" onclick="confirmarSolicitud(this.dataset.id)">✓ Confirmar</button>
+      <button class="reserva-del" data-id="${esc(r.id)}" onclick="rechazarSolicitud(this.dataset.id)" title="Rechazar">✕</button>
+    </div>`;
+  }).join('');
+}
+
+async function confirmarSolicitud(id) {
+  const data = getData();
+  const r = (data.reservas || {})[id];
+  if (!r) { alert('No se encuentra la solicitud.'); return; }
+  const noches = nightsBetween(r.checkin, r.checkout);
+  if (!noches.length) { alert('Las fechas de esta solicitud no son válidas.'); return; }
+
+  const ocupadas = noches.filter(d => (data.blocked || []).includes(d) || (data.icalBlocked || []).includes(d));
+  let msg = `¿Confirmar la reserva de ${r.nombre} (${formatDateES(r.checkin)} → ${formatDateES(r.checkout)}) y bloquear ${noches.length} noche(s)?`;
+  if (ocupadas.length) msg = `⚠️ Atención: ${ocupadas.length} de esas noches ya figuran ocupadas (${ocupadas.slice(0, 3).join(', ')}${ocupadas.length > 3 ? '…' : ''}).\n\n` + msg;
+  if (!confirm(msg)) return;
+
+  if (!data.blocked) data.blocked = [];
+  noches.forEach(d => { if (!data.blocked.includes(d)) data.blocked.push(d); });
+  if (!data.reservations) data.reservations = [];
+  data.reservations.push({
+    from: r.checkin, to: r.checkout,
+    note: `${r.nombre} · ${r.huespedes} huésp. · ${r.metodo === 'bizum' ? 'Bizum' : 'Directa'}`,
+    platform: 'manual', id: Date.now()
+  });
+  if (saveData(data) === false) return;   // todavía cargando Firebase
+  const ok = await window.fbSetEstado(id, 'confirmada');
+  if (!ok) alert('Las fechas se han bloqueado, pero no se pudo marcar la solicitud como confirmada. Vuelve a intentarlo o recarga el panel.');
+  renderSolicitudes(); renderReservations(); renderCal(); updateStats();
+}
+
+async function rechazarSolicitud(id) {
+  const r = (getData().reservas || {})[id];
+  if (!r) return;
+  if (!confirm(`¿Rechazar la solicitud de ${r.nombre}? No se bloqueará ninguna fecha.`)) return;
+  const ok = await window.fbSetEstado(id, 'rechazada');
+  if (!ok) alert('No se pudo rechazar la solicitud.');
+  renderSolicitudes();
 }
 
 // ── PRECIOS ──
@@ -1086,7 +1193,7 @@ function renderPrices() {
   document.getElementById('priceAlta').value = data.prices?.alta || 90;
   document.getElementById('priceMedia').value = data.prices?.media || 70;
   document.getElementById('priceBaja').value = data.prices?.baja || 50;
-  document.getElementById('priceFianza').value = data.fianza || 150;
+  document.getElementById('priceFianza').value = data.fianza ?? 100;
   document.getElementById('priceLateCheckIn').value = data.lateCheckin || 0;
   updateExportCode();
 }
