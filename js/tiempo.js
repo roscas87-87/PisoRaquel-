@@ -4,7 +4,7 @@
 (function () {
   var LAT = 37.1460, LON = -3.6402;               // Churriana de la Vega (máx. 4 decimales)
   var URL = 'https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=' + LAT + '&lon=' + LON;
-  var KEY = 'vg_tiempo_v1', TTL = 3600 * 1000, DIAS = 5;
+  var KEY = 'vg_tiempo_v2', TTL = 3600 * 1000, DIAS = 5;
 
   var SIM = {
     clearsky: ['☀️', 'Despejado', 'Clear'], fair: ['🌤️', 'Poco nuboso', 'Fair'],
@@ -38,9 +38,9 @@
       var o = dias[k], t = p.data.instant.details.air_temperature;
       if (t < o.min) o.min = t; if (t > o.max) o.max = t;
       var n1 = p.data.next_1_hours, n6 = p.data.next_6_hours;
+      // Tramo horario: suma la lluvia de cada hora. Tramo de 6 h (días lejanos): suma cada bloque de 6 h.
       if (n1 && n1.details) o.lluvia += n1.details.precipitation_amount || 0;
-      else if (n6 && n6.details && !o._h1) o.lluvia += n6.details.precipitation_amount || 0;
-      if (n1) o._h1 = true;
+      else if (n6 && n6.details) o.lluvia += n6.details.precipitation_amount || 0;
       var s = (n6 && n6.summary && n6.summary.symbol_code) || (n1 && n1.summary && n1.summary.symbol_code);
       var dist = Math.abs(h - 12);                    // icono del día: el más cercano a mediodía
       if (s && dist < o.simDist) { o.sim = s; o.simDist = dist; }
