@@ -76,40 +76,46 @@ async function logSync(msg) {
 }
 
 // ── Main ──
+// Cada plataforma se guarda por separado (icalBySource). Si una falla, se conservan SUS fechas
+// anteriores y se actualizan las demás: así nunca se "liberan" noches por un fallo puntual.
 async function main() {
   console.log('🔄 Iniciando sincronización iCal...');
 
-  const airbnbUrl  = process.env.ICAL_AIRBNB;
-  const bookingUrl = process.env.ICAL_BOOKING;
+  const fuentes = [
+    ['airbnb', 'Airbnb', process.env.ICAL_AIRBNB],
+    ['booking', 'Booking', process.env.ICAL_BOOKING],
+  ];
 
-  let allDates = [];
-  let fallo = false;
+  const prevSnap = await db.ref('vegagranada/admin/icalBySource').once('value');
+  const prev = prevSnap.val() || {};
+  const porFuente = {};
+  const fallos = [];
 
-  for (const [url, name] of [[airbnbUrl, 'Airbnb'], [bookingUrl, 'Booking']]) {
+  for (const [key, name, url] of fuentes) {
     if (!url) continue;
     const d = await fetchIcal(url, name);
-    if (d === null) fallo = true; else allDates = allDates.concat(d);
+    if (d === null) {
+      fallos.push(name);
+      porFuente[key] = Array.isArray(prev[key]) ? prev[key] : [];
+      console.log(`↩️ ${name}: se mantienen ${porFuente[key].length} fechas guardadas anteriormente`);
+    } else {
+      porFuente[key] = [...new Set(d)].sort();
+    }
   }
 
-  // Si una plataforma falla, NO sobrescribimos: si no, se "liberarían" sus noches y habría riesgo de doble reserva
-  if (fallo) {
-    console.error('⚠️ Alguna plataforma ha fallado: se mantienen las fechas guardadas.');
-    process.exit(1);
-  }
-
-  // Deduplicar
-  const unique = [...new Set(allDates)].sort();
-
+  // Unión de todas las plataformas
+  const unique = [...new Set(Object.values(porFuente).flat())].sort();
   console.log(`📅 Total fechas ocupadas: ${unique.length}`);
 
-  // Guardar en Firebase
-  const ref = db.ref('vegagranada/admin/icalBlocked');
-  await ref.set(unique);
-
-  // Guardar timestamp de última sync
+  await db.ref('vegagranada/admin/icalBySource').set(porFuente);
+  await db.ref('vegagranada/admin/icalBlocked').set(unique);
   await db.ref('vegagranada/admin/icalSyncDate').set(new Date().toISOString());
-
   console.log('✅ Guardado en Firebase correctamente');
+
+  if (fallos.length) {
+    console.error(`⚠️ Ha fallado: ${fallos.join(', ')}. Revisa su enlace iCal en los secretos de GitHub.`);
+    process.exit(1); // la ejecución sale en rojo en GitHub para que se vea el aviso
+  }
   process.exit(0);
 }
 
