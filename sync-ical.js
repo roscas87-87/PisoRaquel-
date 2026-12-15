@@ -81,10 +81,15 @@ async function logSync(msg) {
 async function main() {
   console.log('🔄 Iniciando sincronización iCal...');
 
+  // Enlaces: primero los guardados en el panel admin (pestaña iCal / Sync); si no hay, los secretos de GitHub
+  const adminIcal = (await db.ref('vegagranada/admin/ical').once('value')).val() || {};
+  const valido = u => typeof u === 'string' && /^https:\/\/[^\s]+$/.test(u.trim());
+  const elegir = (desdeAdmin, desdeSecreto) => valido(desdeAdmin) ? desdeAdmin.trim() : desdeSecreto;
   const fuentes = [
-    ['airbnb', 'Airbnb', process.env.ICAL_AIRBNB],
-    ['booking', 'Booking', process.env.ICAL_BOOKING],
+    ['airbnb', 'Airbnb', elegir(adminIcal.airbnb, process.env.ICAL_AIRBNB)],
+    ['booking', 'Booking', elegir(adminIcal.booking, process.env.ICAL_BOOKING)],
   ];
+  console.log(`🔗 Enlaces: Airbnb desde ${valido(adminIcal.airbnb) ? 'admin' : 'GitHub'}, Booking desde ${valido(adminIcal.booking) ? 'admin' : 'GitHub'}`);
 
   const prevSnap = await db.ref('vegagranada/admin/icalBySource').once('value');
   const prev = prevSnap.val() || {};
@@ -113,7 +118,7 @@ async function main() {
   console.log('✅ Guardado en Firebase correctamente');
 
   if (fallos.length) {
-    console.error(`⚠️ Ha fallado: ${fallos.join(', ')}. Revisa su enlace iCal en los secretos de GitHub.`);
+    console.error(`⚠️ Ha fallado: ${fallos.join(', ')}. Revisa su enlace en admin → iCal / Sync.`);
     process.exit(1); // la ejecución sale en rojo en GitHub para que se vea el aviso
   }
   process.exit(0);
