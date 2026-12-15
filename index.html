@@ -625,6 +625,31 @@ body.en [lc="en"]{display:revert}
 @keyframes introLine{to{width:min(240px,55vw)}}
 @keyframes introTxt{to{opacity:.9}}
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
+
+/* PREVISIÓN DEL TIEMPO */
+.wx-sec{background:#0e0c09;padding:2rem 2rem 2.2rem;border-bottom:1px solid rgba(201,168,76,.12)}
+.wx-inner{max-width:1000px;margin:0 auto}
+.wx-box{background:linear-gradient(160deg,#1d150b,#120e08);border:1px solid rgba(201,168,76,.2);border-radius:2px;padding:1.4rem 1.5rem 1rem;min-height:180px}
+.wx-loading{color:var(--stone);font-size:.8rem;padding:2.5rem 0;text-align:center}
+.wx-head{display:flex;align-items:baseline;gap:.8rem;margin-bottom:1rem}
+.wx-now{font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:var(--gold);line-height:1}
+.wx-place{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--stone)}
+.wx-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem}
+.wx-day{background:rgba(14,12,9,.55);border:1px solid rgba(201,168,76,.1);border-radius:2px;padding:.8rem .4rem;text-align:center}
+.wx-today{border-color:rgba(201,168,76,.45)}
+.wx-name{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.wx-ico{font-size:1.9rem;margin:.35rem 0 .15rem}
+.wx-desc{font-size:.62rem;color:var(--stone);min-height:2.2em;line-height:1.3}
+.wx-temp{font-size:.95rem;color:var(--ink);margin-top:.3rem}
+.wx-temp span{color:var(--stone);font-size:.8rem}
+.wx-rain{font-size:.62rem;color:#8fb8d8;margin-top:.25rem}
+.wx-dry{color:transparent}
+.wx-credit{font-size:.58rem;color:var(--stone);margin-top:.9rem;text-align:right}
+.wx-credit a{color:var(--gold)}
+@media (prefers-reduced-motion:no-preference){.wx-ico{animation:wxFloat 3s ease-in-out infinite}.wx-day:nth-child(2) .wx-ico{animation-delay:.4s}.wx-day:nth-child(3) .wx-ico{animation-delay:.8s}.wx-day:nth-child(4) .wx-ico{animation-delay:1.2s}.wx-day:nth-child(5) .wx-ico{animation-delay:1.6s}}
+@keyframes wxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(max-width:700px){.wx-sec{padding:1.6rem 1rem}.wx-box{padding:1.1rem .8rem .8rem}.wx-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:.35rem}.wx-day{padding:.6rem .15rem}.wx-ico{font-size:1.5rem}.wx-desc{display:none}.wx-name{font-size:.52rem;letter-spacing:.08em}.wx-temp{font-size:.8rem}}
+.loc-section .wx-sec{background:transparent;padding:1.6rem 0 0;border:0}.loc-section .road-title{text-align:left;font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--ink);margin-bottom:.8rem}.loc-section .road-title em{color:var(--gold)}
 </style>
 
 </head>
@@ -833,6 +858,14 @@ setTimeout(close,2200);i.addEventListener('click',close);})();</script>
         <li class="loc-item rv-a"><div class="loc-dot"></div><span lc="es">Supermercado</span><span lc="en">Supermarket</span><span class="loc-dist">2 min</span></li>
         <li class="loc-item rv-a"><div class="loc-dot"></div><span lc="es">Costa Tropical</span><span lc="en">Tropical Coast</span><span class="loc-dist">45 min</span></li>
       </ul>
+<!-- PREVISIÓN DEL TIEMPO -->
+<section class="wx-sec" aria-label="Previsión del tiempo">
+  <div class="wx-inner">
+    <div class="road-title"><span lc="es">El tiempo en Churriana <em>los próximos días</em></span><span lc="en">Weather in Churriana <em>the next few days</em></span></div>
+    <div class="wx-box" data-tiempo><div class="wx-loading"><span lc="es">Cargando la previsión…</span><span lc="en">Loading forecast…</span></div></div>
+  </div>
+</section>
+
     </div>
     <div class="loc-map">
       <iframe src="https://maps.google.com/maps?q=Calle+Sevilla,+Churriana+de+la+Vega,+Granada&output=embed&z=15" loading="lazy" title="Mapa ubicación"></iframe>
@@ -2374,5 +2407,6 @@ window.addEventListener('load', initCookieBanner);
   }catch(e){}
 })();
 </script>
+<script src="js/tiempo.js" defer></script>
 </body>
 </html>
