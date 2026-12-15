@@ -518,7 +518,7 @@ html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--night);c
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
           <div>
             <label class="add-form-label">Fianza (€)</label>
-            <input type="number" class="add-form-input" id="priceFianza" value="150">
+            <input type="number" class="add-form-input" id="priceFianza" value="100">
           </div>
           <div>
             <label class="add-form-label">Check-in tardío (€)</label>
@@ -1295,7 +1295,7 @@ function savePrices() {
 
 function saveExtras() {
   const data = getData();
-  data.fianza = parseInt(document.getElementById('priceFianza').value) || 150;
+  data.fianza = parseInt(document.getElementById('priceFianza').value) || 100;
   data.lateCheckin = parseInt(document.getElementById('priceLateCheckIn').value) || 0;
   saveData(data);
   updateExportCode();
@@ -1312,7 +1312,7 @@ function updateExportCode() {
     media: ${p.media}, // Abr, May, Jun, Sep, Oct
     baja:  ${p.baja},  // Ene, Feb, Mar, Nov, Dic
   },
-  FIANZA: ${data.fianza || 150},`;
+  FIANZA: ${data.fianza || 100},`;
   document.getElementById('exportCode').value = code;
 }
 
