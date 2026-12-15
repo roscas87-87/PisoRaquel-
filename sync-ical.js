@@ -48,14 +48,18 @@ function fmt(d) {
 // ── Fetch iCal ──
 async function fetchIcal(url, name) {
   try {
-    const res = await fetch(url, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; calendar-reader/1.0)',
-        'Accept': 'text/calendar, */*'
-      },
-      timeout: 15000
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    // Algunas plataformas rechazan peticiones sin cabeceras de navegador: se prueba con dos perfiles
+    const perfiles = [
+      { 'User-Agent': 'Mozilla/5.0 (compatible; calendar-reader/1.0)', 'Accept': 'text/calendar, */*' },
+      { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', 'Accept': 'text/calendar,text/plain;q=0.9,*/*;q=0.8', 'Accept-Language': 'es-ES,es;q=0.9' },
+    ];
+    let res, detalle = '';
+    for (const headers of perfiles) {
+      res = await fetch(url, { headers, redirect: 'follow' });
+      if (res.ok) break;
+      detalle = (await res.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 160);
+    }
+    if (!res.ok) throw new Error(`HTTP ${res.status}${detalle ? ' — ' + detalle : ''}`);
     const text = await res.text();
     if (!text.includes('VCALENDAR')) throw new Error('Respuesta no es un iCal válido');
     const dates = parseIcal(text);
