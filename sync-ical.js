@@ -84,21 +84,25 @@ async function main() {
   // Enlaces: primero los guardados en el panel admin (pestaña iCal / Sync); si no hay, los secretos de GitHub
   const adminIcal = (await db.ref('vegagranada/admin/ical').once('value')).val() || {};
   const valido = u => typeof u === 'string' && /^https:\/\/[^\s]+$/.test(u.trim());
-  const elegir = (desdeAdmin, desdeSecreto) => valido(desdeAdmin) ? desdeAdmin.trim() : desdeSecreto;
+  // Para cada plataforma se prueban los enlaces en orden (admin y luego GitHub) y se usa el primero que funcione
+  const candidatos = (desdeAdmin, desdeSecreto) => [...new Set([valido(desdeAdmin) ? desdeAdmin.trim() : null, desdeSecreto].filter(Boolean))];
   const fuentes = [
-    ['airbnb', 'Airbnb', elegir(adminIcal.airbnb, process.env.ICAL_AIRBNB)],
-    ['booking', 'Booking', elegir(adminIcal.booking, process.env.ICAL_BOOKING)],
+    ['airbnb', 'Airbnb', candidatos(adminIcal.airbnb, process.env.ICAL_AIRBNB)],
+    ['booking', 'Booking', candidatos(adminIcal.booking, process.env.ICAL_BOOKING)],
   ];
-  console.log(`🔗 Enlaces: Airbnb desde ${valido(adminIcal.airbnb) ? 'admin' : 'GitHub'}, Booking desde ${valido(adminIcal.booking) ? 'admin' : 'GitHub'}`);
 
   const prevSnap = await db.ref('vegagranada/admin/icalBySource').once('value');
   const prev = prevSnap.val() || {};
   const porFuente = {};
   const fallos = [];
 
-  for (const [key, name, url] of fuentes) {
-    if (!url) continue;
-    const d = await fetchIcal(url, name);
+  for (const [key, name, urls] of fuentes) {
+    if (!urls.length) continue;
+    let d = null;
+    for (const [i, url] of urls.entries()) {
+      d = await fetchIcal(url, name + (urls.length > 1 ? (i === 0 && valido(adminIcal[key]) ? ' (enlace de admin)' : ' (enlace de GitHub)') : ''));
+      if (d !== null) break;
+    }
     if (d === null) {
       fallos.push(name);
       porFuente[key] = Array.isArray(prev[key]) ? prev[key] : [];
