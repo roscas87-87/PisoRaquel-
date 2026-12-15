@@ -192,6 +192,38 @@ footer{background:#161209;border-top:1px solid rgba(201,168,76,.12);color:rgba(2
 @media(max-width:1100px){.blog-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.blog-grid{grid-template-columns:1fr}}
 
+
+/* CARRETERA ANIMADA: de casa a la Alhambra */
+.road-sec{background:#0e0c09;padding:2.2rem 2rem 1.6rem;border-bottom:1px solid rgba(201,168,76,.12)}
+.road-inner{max-width:1000px;margin:0 auto}
+.road-title{text-align:center;font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--ink);margin-bottom:1.2rem}
+.road-title em{color:var(--gold)}
+.road{position:relative;height:74px;display:flex;align-items:center}
+.road-end{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:.25rem;width:92px;z-index:2}
+.road-end .re-ico{font-size:1.7rem;line-height:1}
+.road-end .re-lbl{font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-align:center}
+.road-track{position:relative;flex:1;height:30px;background:#1d1810;border-radius:15px;border:1px solid rgba(201,168,76,.18);overflow:visible}
+.road-track::before{left:12px!important;right:12px!important}
+.road-track::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,rgba(201,168,76,.55) 0 14px,transparent 14px 28px)}
+.road-car{position:absolute;top:50%;left:0;width:58px;height:30px;margin-top:-22px;z-index:3}
+.road-car svg{width:58px;height:30px;overflow:visible}
+.road-time{position:absolute;left:50%;top:-6px;transform:translateX(-50%);font-size:.6rem;letter-spacing:.16em;color:var(--stone);text-transform:uppercase;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){
+  .road-track::before{animation:roadDash .6s linear infinite}
+  .road-car{animation:drive 7s cubic-bezier(.45,.05,.4,1) infinite}
+  .road-car svg{animation:bump .35s ease-in-out infinite alternate}
+  .road-car .wheel{animation:spin .5s linear infinite;transform-box:fill-box;transform-origin:center}
+  .road-car .exhaust{animation:puff 1.2s ease-out infinite}
+  .road-end.dest .re-ico{animation:arrive 7s ease-in-out infinite}
+}
+@keyframes roadDash{to{background-position:-28px 0}}
+@keyframes drive{0%{left:0;opacity:0}6%{opacity:1}80%{left:calc(100% - 58px);opacity:1}92%,100%{left:calc(100% - 58px);opacity:0}}
+@keyframes bump{from{transform:translateY(0)}to{transform:translateY(-1.5px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes puff{0%{opacity:.7;transform:translateX(0) scale(.6)}100%{opacity:0;transform:translateX(-14px) scale(1.4)}}
+@keyframes arrive{0%,78%{transform:scale(1)}84%{transform:scale(1.25)}92%,100%{transform:scale(1)}}
+@media(max-width:600px){.road-sec{padding:1.8rem 1rem 1.3rem}.road-end{width:64px}.road-end .re-lbl{font-size:.5rem}.road-title{font-size:1.15rem}}
+
 /* Reveal */
 .rv-a{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
 .rv-a.in{opacity:1;transform:none}
@@ -274,6 +306,28 @@ body.en [lc="en"]{display:revert}
 </div>
 
 <!-- BODY -->
+
+<!-- CARRETERA ANIMADA -->
+<section class="road-sec" aria-label="Del apartamento a la Alhambra en unos 20 minutos">
+  <div class="road-inner">
+    <div class="road-title"><span lc="es">De tu apartamento a la Alhambra en <em>unos 20 minutos</em></span><span lc="en">From your apartment to the Alhambra in <em>about 20 minutes</em></span></div>
+    <div class="road">
+      <div class="road-end"><div class="re-ico">🏡</div><div class="re-lbl">Vega Granada</div></div>
+      <div class="road-track">
+        <div class="road-car"><svg viewBox="0 0 58 30" aria-hidden="true">
+            <circle class="exhaust" cx="2" cy="22" r="2.5" fill="rgba(201,168,76,.35)"/>
+            <path d="M6 22 L6 16 Q6 13 9 13 L16 12 L22 5 Q24 3 27 3 L39 3 Q42 3 44 5 L50 12 Q55 13 55 17 L55 22 Z" fill="#c9a84c" stroke="#e8c96a" stroke-width="1"/>
+            <path d="M24 6 Q25 5 27 5 L32 5 L32 12 L19 12 Z" fill="#1d1810"/>
+            <path d="M34 5 L39 5 Q41 5 42 6 L47 12 L34 12 Z" fill="#1d1810"/>
+            <rect x="51" y="15" width="4" height="2.5" rx="1" fill="#fff6d6"/>
+            <g class="wheel"><circle cx="16" cy="23" r="5" fill="#0e0c09" stroke="#e8c96a" stroke-width="1.5"/><path d="M16 19.5 V26.5 M12.5 23 H19.5" stroke="#e8c96a" stroke-width="1"/></g>
+            <g class="wheel"><circle cx="44" cy="23" r="5" fill="#0e0c09" stroke="#e8c96a" stroke-width="1.5"/><path d="M44 19.5 V26.5 M40.5 23 H47.5" stroke="#e8c96a" stroke-width="1"/></g>
+          </svg></div>
+      </div>
+      <div class="road-end dest"><div class="re-ico">🕌</div><div class="re-lbl">Alhambra</div></div>
+    </div>
+  </div>
+</section>
 <div class="guide-body">
 
   <!-- SIDEBAR -->
