@@ -113,6 +113,13 @@ async function main() {
       console.log(`↩️ ${name}: se mantienen ${porFuente[key].length} fechas guardadas anteriormente`);
     } else {
       porFuente[key] = [...new Set(d)].sort();
+      // Aviso si una plataforma pasa de golpe a tener muchísimas más noches ocupadas
+      // (suele ser un anuncio pausado o un calendario bloqueado por error)
+      const antes = Array.isArray(prev[key]) ? prev[key].length : 0;
+      const ahora = porFuente[key].length;
+      if (ahora >= 150 && ahora > antes * 3 + 30) {
+        await logSync(`⚠️ ${name} marca de golpe ${ahora} noches ocupadas (antes ${antes}). ¿Has pausado el anuncio o bloqueado el calendario en ${name}? Tu web y las demás plataformas también las verán ocupadas.`);
+      }
     }
   }
 
