@@ -967,12 +967,13 @@ function renderEstado() {
   } else checks.push('⚠️ No consta ninguna sincronización de calendarios.');
   // Noches ocupadas que llegan de cada plataforma (para detectar calendarios bloqueados por error)
   const hoyISO = new Date().toISOString().slice(0, 10);
-  const fut = arr => (Array.isArray(arr) ? arr : Object.values(arr || {})).filter(d => d && d >= hoyISO).length;
+  const limISO = new Date(Date.now() + 365 * 864e5).toISOString().slice(0, 10);
+  const fut = arr => (Array.isArray(arr) ? arr : Object.values(arr || {})).filter(d => d && d >= hoyISO && d < limISO).length;
   const src = data.icalBySource || {};
   [['airbnb', 'Airbnb'], ['booking', 'Booking']].forEach(([k, n]) => {
     if (!(k in src)) return;
     const c = fut(src[k]);
-    checks.push(c >= 150 ? `🔴 ${n} marca ${c} noches ocupadas desde hoy: casi todo bloqueado. Revisa que el anuncio no esté pausado ni el calendario bloqueado en ${n}.` : `✅ ${n}: ${c} noches ocupadas desde hoy`);
+    checks.push(c >= 150 ? `🔴 ${n} marca ${c} noches ocupadas en los próximos 12 meses: casi todo bloqueado. Revisa que el anuncio no esté pausado ni el calendario bloqueado en ${n}.` : `✅ ${n}: ${c} noches ocupadas en los próximos 12 meses`);
   });
   const libres60 = (() => { const occ = new Set([...(Array.isArray(data.blocked) ? data.blocked : []), ...(Array.isArray(data.icalBlocked) ? data.icalBlocked : [])]); let n = 0; for (let i = 0; i < 60; i++) { const d = new Date(Date.now() + i * 864e5).toISOString().slice(0, 10); if (!occ.has(d)) n++; } return n; })();
   checks.push(libres60 === 0 ? '🔴 La web no muestra ninguna noche libre en los próximos 60 días.' : `📅 Noches libres en la web en los próximos 60 días: ${libres60}`);

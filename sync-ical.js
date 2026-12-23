@@ -115,10 +115,14 @@ async function main() {
       porFuente[key] = [...new Set(d)].sort();
       // Aviso si una plataforma pasa de golpe a tener muchísimas más noches ocupadas
       // (suele ser un anuncio pausado o un calendario bloqueado por error)
-      const antes = Array.isArray(prev[key]) ? prev[key].length : 0;
-      const ahora = porFuente[key].length;
+      // Solo cuentan los próximos 12 meses: Airbnb marca como ocupado todo lo que queda fuera de su ventana de reservas
+      const hoy = new Date().toISOString().slice(0, 10);
+      const limite = new Date(Date.now() + 365 * 864e5).toISOString().slice(0, 10);
+      const enAnio = a => (Array.isArray(a) ? a : []).filter(x => x >= hoy && x < limite).length;
+      const antes = enAnio(prev[key]);
+      const ahora = enAnio(porFuente[key]);
       if (ahora >= 150 && ahora > antes * 3 + 30) {
-        await logSync(`⚠️ ${name} marca de golpe ${ahora} noches ocupadas (antes ${antes}). ¿Has pausado el anuncio o bloqueado el calendario en ${name}? Tu web y las demás plataformas también las verán ocupadas.`);
+        await logSync(`⚠️ ${name} marca de golpe ${ahora} noches ocupadas en los próximos 12 meses (antes ${antes}). ¿Has pausado el anuncio o bloqueado el calendario en ${name}? Tu web y las demás plataformas también las verán ocupadas.`);
       }
     }
   }
