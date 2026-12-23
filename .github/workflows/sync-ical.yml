@@ -2,7 +2,7 @@ name: Sync iCal → Firebase
 
 on:
   schedule:
-    - cron: '0 * * * *'   # cada hora
+    - cron: '17,47 * * * *'   # dos veces por hora (en minutos poco saturados de GitHub)
   workflow_dispatch:        # también manual desde GitHub
 
 jobs:
